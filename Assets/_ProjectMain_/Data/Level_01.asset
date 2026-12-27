@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ab728b9372ebbe46a428ce65383fa4d, type: 3}
   m_Name: Level_01
   m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.LevelDefinition
+  number: 1
   displayName: "Ye\u015Fil Vadi, 1. b\xF6l\xFCm"
   forks:
   - left: 3
@@ -22,19 +23,33 @@ MonoBehaviour:
     right: 3
   - left: 1
     right: 7
-  - left: 4
+  - left: 10
     right: 8
   - left: 1
     right: 2
+  - left: 4
+    right: 1
   - left: 6
     right: 3
+  - left: 11
+    right: 12
   - left: 8
     right: 1
   - left: 5
     right: 7
+  - left: 13
+    right: 6
   - left: 2
     right: 1
-  - left: 4
-    right: 6
   - left: 7
     right: 1
+  - left: 9
+    right: 1
+  - left: 6
+    right: 4
+  - left: 1
+    right: 8
+  - left: 7
+    right: 1
+  arrivalTitle: "K\xF6pr\xFCba\u015F\u0131'na vard\u0131n"
+  completionReward: 100

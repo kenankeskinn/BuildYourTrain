@@ -1,3 +1,4 @@
+using BuildYourTrain.Core;
 using BuildYourTrain.Gameplay;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -9,6 +10,7 @@ namespace BuildYourTrain.UI
         [Header("References")]
         [SerializeField] private UIDocument document;
         [SerializeField] private Journey journey;
+        [SerializeField] private PowerUps powerUps;
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private GameObject levelFailed;
         [SerializeField] private GameObject levelComplete;
@@ -25,6 +27,10 @@ namespace BuildYourTrain.UI
         private Label armorValue;
         private Label ironValue;
         private Label cargoValue;
+        private VisualElement power;
+        private VisualElement powerFill;
+        private Label powerName;
+        private Label powerTime;
         private VisualElement routeDone;
         private VisualElement routeTrain;
 
@@ -39,11 +45,16 @@ namespace BuildYourTrain.UI
             cargoValue = root.Q<Label>("cargoValue");
             armor = root.Q("armor");
             armorValue = root.Q<Label>("armorValue");
-            root.Q("power").style.display = DisplayStyle.None;
+            power = root.Q("power");
+            powerFill = root.Q("powerFill");
+            powerName = root.Q<Label>("powerName");
+            powerTime = root.Q<Label>("powerTime");
+            ShowPowerUp();
             routeDone = root.Q("routeDone");
             routeTrain = root.Q("routeTrain");
             root.Q<Button>("pauseButton").clicked += OpenPauseMenu;
 
+            powerUps.Changed += ShowPowerUp;
             journey.CargoChanged += UpdateCounters;
             journey.Failed += ShowFailure;
             journey.Completed += ScheduleResult;
@@ -51,6 +62,7 @@ namespace BuildYourTrain.UI
 
         private void OnDisable()
         {
+            powerUps.Changed -= ShowPowerUp;
             journey.CargoChanged -= UpdateCounters;
             journey.Failed -= ShowFailure;
             journey.Completed -= ScheduleResult;
@@ -67,6 +79,41 @@ namespace BuildYourTrain.UI
             fuel.EnableInClassList("fuel--low", journey.FuelRatio <= lowFuelRatio);
             routeDone.style.width = Length.Percent(journey.Progress * 100f);
             routeTrain.style.left = Length.Percent(journey.Progress * 100f);
+            if (powerUps.Duration > 0f) UpdatePowerTime();
+        }
+
+        private void UpdatePowerTime()
+        {
+            powerTime.text = $"{Mathf.CeilToInt(powerUps.TimeLeft)} sn";
+            powerFill.style.width = Length.Percent(100f * powerUps.TimeLeft / powerUps.Duration);
+        }
+
+        private void ShowPowerUp()
+        {
+            BranchContent active = powerUps.Active;
+            power.style.display = active == BranchContent.None ? DisplayStyle.None : DisplayStyle.Flex;
+            power.EnableInClassList("power--turbo", active == BranchContent.Turbo);
+            power.EnableInClassList("power--magnet", active == BranchContent.Magnet);
+            power.EnableInClassList("power--shield", active == BranchContent.Shield);
+            power.EnableInClassList("power--cargo", active == BranchContent.CargoGuard);
+            power.EnableInClassList("power--rewind", active == BranchContent.Rewind);
+            power.EnableInClassList("power--ending", powerUps.IsEnding);
+            powerName.text = GetName(active);
+            powerTime.text = "Hazır";
+            powerFill.style.width = Length.Percent(100f);
+        }
+
+        private string GetName(BranchContent powerUp)
+        {
+            switch (powerUp)
+            {
+                case BranchContent.Turbo: return "Turbo";
+                case BranchContent.Magnet: return "Mıknatıs";
+                case BranchContent.Shield: return "Kalkan";
+                case BranchContent.CargoGuard: return "Yük koruması";
+                case BranchContent.Rewind: return "Geri sarma";
+                default: return string.Empty;
+            }
         }
 
         private void UpdateCounters()
@@ -75,9 +122,9 @@ namespace BuildYourTrain.UI
             cargoValue.text = $"{journey.CrateCount}/{journey.CrateCapacity}";
             armorValue.text = journey.Armor.ToString();
             armor.style.display = journey.MaxArmor > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            iron.EnableInClassList("counter--lost", journey.IronCapacity == 0);
-            cargo.EnableInClassList("counter--lost", journey.CrateCapacity == 0);
-            cargo.EnableInClassList("cargo--full", journey.CrateCapacity > 0 && journey.CrateCount == journey.CrateCapacity);
+            iron.EnableInClassList("counter--lost", journey.IronCapacity + journey.IronCount == 0);
+            cargo.EnableInClassList("counter--lost", journey.CrateCapacity + journey.CrateCount == 0);
+            cargo.EnableInClassList("cargo--full", journey.CrateCapacity > 0 && journey.CrateCount >= journey.CrateCapacity);
         }
 
         private void OpenPauseMenu()

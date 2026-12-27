@@ -323,6 +323,10 @@
     background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/rock.png");
 }
 
+.icon-rewind {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/rewind.svg");
+}
+
 .icon-shield {
     background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/shield.png");
 }

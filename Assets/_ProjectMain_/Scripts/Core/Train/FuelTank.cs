@@ -27,6 +27,11 @@ namespace BuildYourTrain.Core
             Amount = Math.Min(Amount + amount, capacity);
         }
 
+        public void Restore(float amount)
+        {
+            Amount = Math.Min(amount, capacity);
+        }
+
         public void Consume(float amount)
         {
             Amount = Math.Max(Amount - amount, 0f);

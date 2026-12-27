@@ -462,7 +462,9 @@ Geçici güçlendirmeler ray üzerinden toplanır ve **alınır alınmaz çalı�
 | Mıknatıs | Seçilmeyen koldaki kaynakları da çeker | Kapasite sınırını kaldırmaz |
 | Koruma Kalkanı | Bir çarpışmayı engeller | Kullanılana kadar veya süresi dolana kadar kalır |
 | Zamanı Geri Sarma | Vagon koparan veya bölümü bitiren çarpışmada treni son birkaç saniyenin başına döndürür | Bir kez çalışır; kopan vagon ve yükü geri gelir |
-| Yük Koruması | Süre boyunca kopan vagonun yükü diğer vagonlardaki boş yere aktarılır | Çok yük taşırken değerlidir |
+| Yük Koruması | Süre boyunca kopan vagonun yükü güvene alınır ve istasyonda teslim edilir | Son vagon doluyken değerlidir |
+
+Süreler: Turbo 4 sn (hız ×1,5), Mıknatıs 8 sn, Koruma Kalkanı 15 sn, Yük Koruması 12 sn. Zamanı Geri Sarma kullanılana kadar bekler ve treni en fazla 3,5 saniye geri götürür.
 
 ## 10.2 Kullanım Kuralları
 
@@ -672,7 +674,7 @@ Sıralama seçenekleri:
 
 Önerilen sınıflar:
 
-- `MinHeap<TItem, TPriority>`
+- `MinHeap<T>`
 - `EventScheduler`
 - `ScheduledEvent`
 
@@ -691,8 +693,8 @@ En yakın zamanlı olay Heap'in tepesinde tutulur. Geçersiz kalan olaylar (ör.
 
 **Kullanım alanı:** Yolculuk sırasında trenin son birkaç saniyelik durumunu sabit bellekle saklamak.
 
-- `RewindBuffer<T>`: Sabit kapasiteli iki uçlu halka. Doluyken en eski kaydın üzerine yazar, geri sararken en yeniyi verir.
-- `TimeRewind`: Mesafe, makas seçimleri, yakıt, vagon ve yük durumunu kaydeder ve geri yükler.
+- `RingBuffer<T>`: Sabit kapasiteli halka. `Overwrite` doluyken en eski kaydın üzerine yazar, `DequeueRear` geri sararken en yeniyi verir.
+- `TimeRewind`: Güçlendirme aktifken mesafe, hız, yakıt ve yük sayılarını kaydeder. Geri sarınca vagon kopmaz; makaslar ve kollardaki nesneler mesafeye göre yeniden açılır.
 
 **Karmaşıklık hedefi:** Kayıt ekleme ve geri alma O(1); yolculuk sırasında bellek ayırımı yok.
 

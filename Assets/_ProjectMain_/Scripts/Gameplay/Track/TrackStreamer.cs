@@ -28,6 +28,7 @@ namespace BuildYourTrain.Gameplay
 
         public event Action<BranchContent> ContentReached;
 
+        public Transform MagnetTarget { get; set; }
         public LevelDefinition Level => level;
         public float EndDistance => firstSwitchDistance + level.Forks.Count * TrackGeometry.SegmentLength;
 
@@ -85,7 +86,28 @@ namespace BuildYourTrain.Gameplay
 
                 BranchContent content = node.value.TakeContent();
                 if (content != BranchContent.None) ContentReached?.Invoke(content);
+                if (MagnetTarget != null) PullOtherContent(node.value);
                 return;
+            }
+        }
+
+        private void PullOtherContent(TrackSegment segment)
+        {
+            BranchContent content = segment.PullOtherContent(MagnetTarget);
+            if (content != BranchContent.None) ContentReached?.Invoke(content);
+        }
+
+        public void Rewind(float distance)
+        {
+            for (Node<TrackSegment> node = activeSegments.Front; node != null; node = node.next)
+            {
+                TrackSegment segment = node.value;
+                float contentStart = segment.StartDistance + contentDistance;
+                if (contentStart <= distance) continue;
+
+                nextContentDistance = Mathf.Min(nextContentDistance, contentStart);
+                segment.RestoreContent();
+                if (segment.StartDistance - distance > lockDistance) segment.Unlock();
             }
         }
 

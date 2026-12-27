@@ -178,7 +178,7 @@
     position: absolute;
     right: 36px;
     top: 50%;
-    width: 132px;
+    width: 200px;
     translate: 0 -50%;
     align-items: center;
 }
@@ -190,8 +190,13 @@
     -unity-background-scale-mode: scale-to-fit;
 }
 
+.power__name {
+    font-size: 30px;
+    -unity-font-definition: var(--font-heavy);
+}
+
 .power__time {
-    margin-top: 4px;
+    margin-top: 0;
     font-size: 36px;
     -unity-font-definition: var(--font-heavy);
 }
@@ -215,7 +220,8 @@
 .power--turbo .power__turbo,
 .power--magnet .power__magnet,
 .power--shield .power__shield,
-.power--cargo .power__cargo {
+.power--cargo .power__cargo,
+.power--rewind .power__rewind {
     display: flex;
 }
 

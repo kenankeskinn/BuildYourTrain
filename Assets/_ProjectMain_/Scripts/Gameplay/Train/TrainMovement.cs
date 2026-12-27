@@ -30,12 +30,17 @@ namespace BuildYourTrain.Gameplay
         private float currentSpeed;
         private bool isStopped;
         private bool isKnockedBack;
+        private bool isRewinding;
 
         public event Action Stopped;
         public event Action KnockbackEnded;
         public event Action Arrived;
 
         public FuelTank Fuel { get; set; }
+        public float Distance => distance;
+        public float CurrentSpeed => currentSpeed;
+        public float SpeedMultiplier { get; set; } = 1f;
+        public bool IsDriving => !isKnockedBack && !isStopped && !isRewinding;
         public float Progress => Mathf.Clamp01(distance / StopDistance);
 
         private float StopDistance => track.EndDistance + stationStopOffset;
@@ -43,7 +48,7 @@ namespace BuildYourTrain.Gameplay
         private void Update()
         {
             if (isKnockedBack) SlideBack();
-            else if (!isStopped) Drive();
+            else if (IsDriving) Drive();
 
             chain.Follow(distance, currentSpeed);
         }
@@ -60,6 +65,24 @@ namespace BuildYourTrain.Gameplay
             isKnockedBack = true;
         }
 
+        public void BeginRewind()
+        {
+            isRewinding = true;
+            currentSpeed = 0f;
+        }
+
+        public void RewindTo(float newDistance)
+        {
+            distance = newDistance;
+            track.PlaceVehicle(locomotive, distance, halfWheelBase);
+        }
+
+        public void EndRewind(float restoredSpeed)
+        {
+            isRewinding = false;
+            currentSpeed = restoredSpeed;
+        }
+
         public void Halt()
         {
             currentSpeed = 0f;
@@ -71,7 +94,7 @@ namespace BuildYourTrain.Gameplay
         {
             currentSpeed = Fuel.IsEmpty
                 ? Mathf.MoveTowards(currentSpeed, 0f, coastDeceleration * Time.deltaTime)
-                : Mathf.MoveTowards(currentSpeed, speed, recoverAcceleration * Time.deltaTime);
+                : Mathf.MoveTowards(currentSpeed, speed * SpeedMultiplier, recoverAcceleration * Time.deltaTime);
 
             float remaining = StopDistance - distance;
             currentSpeed = Mathf.Min(currentSpeed, Mathf.Sqrt(2f * stationDeceleration * remaining));

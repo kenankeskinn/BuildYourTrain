@@ -10,6 +10,11 @@ namespace BuildYourTrain.Core
         RareCrate,
         Rock,
         Log,
-        Barrier
+        Barrier,
+        Turbo,
+        Magnet,
+        Shield,
+        CargoGuard,
+        Rewind
     }
 }

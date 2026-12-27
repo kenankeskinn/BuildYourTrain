@@ -19,21 +19,34 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private float lockedArrowScale = 1f;
 
         private readonly SwitchState switchState = new SwitchState();
+        private LevelDefinition.Fork fork;
 
         public float StartDistance { get; private set; }
         public float EndDistance => StartDistance + TrackGeometry.SegmentLength;
         public bool IsLocked => switchState.IsLocked;
         public Collider SwitchCollider => switchCollider;
 
-        public void Place(float startDistance, TrackSide side, LevelDefinition.Fork fork)
+        public void Place(float startDistance, TrackSide side, LevelDefinition.Fork newFork)
         {
             StartDistance = startDistance;
-            leftSlot.Show(fork.left);
-            rightSlot.Show(fork.right);
+            fork = newFork;
+            RestoreContent();
             transform.localPosition = new Vector3(0f, 0f, startDistance);
             switchState.Reset(side);
             arrow.localScale = Vector3.one * arrowScale;
             ShowSide();
+        }
+
+        public void RestoreContent()
+        {
+            leftSlot.Show(fork.left);
+            rightSlot.Show(fork.right);
+        }
+
+        public void Unlock()
+        {
+            switchState.Unlock();
+            arrow.localScale = Vector3.one * arrowScale;
         }
 
         public void Toggle()
@@ -50,6 +63,17 @@ namespace BuildYourTrain.Gameplay
         public BranchContent TakeContent()
         {
             return (switchState.Side == TrackSide.Left ? leftSlot : rightSlot).Take();
+        }
+
+        public BranchContent PullOtherContent(Transform target)
+        {
+            ContentSlot slot = switchState.Side == TrackSide.Left ? rightSlot : leftSlot;
+            return IsResource(slot.Content) ? slot.PullTo(target) : BranchContent.None;
+        }
+
+        private bool IsResource(BranchContent content)
+        {
+            return content >= BranchContent.Coal && content <= BranchContent.RareCrate;
         }
 
         public float GetOffset(float distance)
