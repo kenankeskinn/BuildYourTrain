@@ -46,6 +46,18 @@ namespace BuildYourTrain.Gameplay
             return true;
         }
 
+        public void RemoveIron()
+        {
+            IronCount--;
+            ShowIron();
+        }
+
+        public BranchContent RemoveCrate()
+        {
+            CrateCount--;
+            return crateSlots[CrateCount].Take();
+        }
+
         public BranchContent GetCrate(int index)
         {
             return crateSlots[index].Content;

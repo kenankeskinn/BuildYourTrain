@@ -12,6 +12,8 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private TrainMovement movement;
         [SerializeField] private TrainChain chain;
         [SerializeField] private TrainUpgrades upgrades;
+        [SerializeField] private PowerUps powerUps;
+        [SerializeField] private TimeRewind timeRewind;
         [SerializeField] private TapInput tapInput;
         [SerializeField] private FollowCamera followCamera;
         [SerializeField] private Transform workshopView;
@@ -50,6 +52,7 @@ namespace BuildYourTrain.Gameplay
             movement.KnockbackEnded += TakeHit;
             movement.Stopped += Fail;
             movement.Arrived += Complete;
+            timeRewind.Ended += NotifyCargoChanged;
         }
 
         private void OnDisable()
@@ -58,6 +61,12 @@ namespace BuildYourTrain.Gameplay
             movement.KnockbackEnded -= TakeHit;
             movement.Stopped -= Fail;
             movement.Arrived -= Complete;
+            timeRewind.Ended -= NotifyCargoChanged;
+        }
+
+        private void NotifyCargoChanged()
+        {
+            CargoChanged?.Invoke();
         }
 
         private void Start()
@@ -99,6 +108,7 @@ namespace BuildYourTrain.Gameplay
         private void Complete()
         {
             IsCompleted = true;
+            powerUps.Clear();
             tapInput.enabled = false;
             Manifest = new CargoManifest(chain.GetCrates());
             CompletionReward = upgrades.Progress.TryCompleteLevel(track.Level.Number) ? track.Level.CompletionReward : 0;
@@ -130,7 +140,14 @@ namespace BuildYourTrain.Gameplay
                 case BranchContent.Rock:
                 case BranchContent.Log:
                 case BranchContent.Barrier:
-                    movement.KnockBack();
+                    if (!powerUps.TryBlockCrash()) movement.KnockBack();
+                    break;
+                case BranchContent.Turbo:
+                case BranchContent.Magnet:
+                case BranchContent.Shield:
+                case BranchContent.CargoGuard:
+                case BranchContent.Rewind:
+                    powerUps.Activate(content);
                     break;
             }
         }
@@ -139,9 +156,16 @@ namespace BuildYourTrain.Gameplay
         {
             if (Armor > 0)
             {
+                powerUps.Protect();
                 upgrades.BreakChassis();
                 Armor = upgrades.GetValue(UpgradeCategory.Chassis);
                 CargoChanged?.Invoke();
+                return;
+            }
+
+            if (powerUps.Active == BranchContent.Rewind)
+            {
+                timeRewind.Begin();
                 return;
             }
 
@@ -152,7 +176,9 @@ namespace BuildYourTrain.Gameplay
                 return;
             }
 
+            powerUps.Protect();
             Wagon wagon = chain.DetachLast();
+            if (powerUps.Active == BranchContent.CargoGuard) chain.SecureCargo(wagon);
             WagonsLost++;
             CratesLost += wagon.CrateCount;
             movement.Fuel.RemoveCapacity(wagon.FuelCapacity);
@@ -162,6 +188,7 @@ namespace BuildYourTrain.Gameplay
         private void Fail()
         {
             IsFailed = true;
+            powerUps.Clear();
             tapInput.enabled = false;
             Bank(0);
             Failed?.Invoke();

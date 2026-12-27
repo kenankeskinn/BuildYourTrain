@@ -17,6 +17,8 @@ namespace BuildYourTrain.Gameplay
         private readonly DoublyLinkedList<Wagon> wagons = new DoublyLinkedList<Wagon>();
         private readonly Queue<Wagon> detachedWagons = new Queue<Wagon>();
         private readonly Queue<Wagon> ownedWagons = new Queue<Wagon>();
+        private readonly Queue<BranchContent> securedCrates = new Queue<BranchContent>();
+        private int securedIron;
 
         public int Count => wagons.Count;
 
@@ -73,6 +75,8 @@ namespace BuildYourTrain.Gameplay
         {
             wagons.Clear();
             detachedWagons.Clear();
+            securedCrates.Clear();
+            securedIron = 0;
 
             for (Node<Wagon> node = ownedWagons.Front; node != null; node = node.next)
             {
@@ -98,7 +102,7 @@ namespace BuildYourTrain.Gameplay
 
         public int GetCrateCount()
         {
-            int crateCount = 0;
+            int crateCount = securedCrates.Count;
 
             for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
             {
@@ -121,12 +125,17 @@ namespace BuildYourTrain.Gameplay
                 }
             }
 
+            for (Node<BranchContent> node = securedCrates.Front; node != null; node = node.next)
+            {
+                crates[index++] = node.value;
+            }
+
             return crates;
         }
 
         public int GetIronCount()
         {
-            int ironCount = 0;
+            int ironCount = securedIron;
 
             for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
             {
@@ -178,6 +187,25 @@ namespace BuildYourTrain.Gameplay
             }
 
             return false;
+        }
+
+        public void SecureCargo(Wagon wagon)
+        {
+            for (int i = 0; i < wagon.CrateCount; i++) securedCrates.Enqueue(wagon.GetCrate(i));
+            securedIron += wagon.IronCount;
+            wagon.Unload();
+        }
+
+        public void TrimCargo(int crateCount, int ironCount)
+        {
+            int extraCrates = GetCrateCount() - crateCount;
+            int extraIron = GetIronCount() - ironCount;
+
+            for (DLNode<Wagon> node = wagons.Tail; node != null; node = node.prev)
+            {
+                for (; extraCrates > 0 && node.value.CrateCount > 0; extraCrates--) node.value.RemoveCrate();
+                for (; extraIron > 0 && node.value.IronCount > 0; extraIron--) node.value.RemoveIron();
+            }
         }
 
         public float GetFuelCapacity()

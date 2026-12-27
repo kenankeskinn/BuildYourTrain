@@ -33,6 +33,8 @@
       <ui:VisualElement class="power__icon power__magnet icon-magnet" picking-mode="Ignore" />
       <ui:VisualElement class="power__icon power__shield icon-shield" picking-mode="Ignore" />
       <ui:VisualElement class="power__icon power__cargo icon-cargo-guard" picking-mode="Ignore" />
+      <ui:VisualElement class="power__icon power__rewind icon-rewind" picking-mode="Ignore" />
+      <ui:Label name="powerName" class="power__name" text="Mıknatıs" picking-mode="Ignore" />
       <ui:Label name="powerTime" class="power__time" text="6 sn" picking-mode="Ignore" />
       <ui:VisualElement class="power__bar" picking-mode="Ignore">
         <ui:VisualElement name="powerFill" class="power__fill" picking-mode="Ignore" />

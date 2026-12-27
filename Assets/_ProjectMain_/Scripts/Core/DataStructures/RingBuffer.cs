@@ -28,6 +28,25 @@ namespace BuildYourTrain.Core.DataStructures
             length++;
         }
 
+        public void Overwrite(T value)
+        {
+            if (length == arr.Length) Dequeue();
+
+            Enqueue(value);
+        }
+
+        public T DequeueRear()
+        {
+            if (length == 0) throw new Exception("Ring Buffer is empty");
+
+            rearIndex = (rearIndex - 1 + arr.Length) % arr.Length;
+            T value = arr[rearIndex];
+            arr[rearIndex] = default;
+            length--;
+
+            return value;
+        }
+
         public T Dequeue()
         {
             if (length == 0) throw new Exception("Ring Buffer is empty");

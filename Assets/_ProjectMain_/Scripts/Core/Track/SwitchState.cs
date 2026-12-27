@@ -18,6 +18,11 @@ namespace BuildYourTrain.Core
             IsLocked = true;
         }
 
+        public void Unlock()
+        {
+            IsLocked = false;
+        }
+
         public void Reset(TrackSide side)
         {
             Side = side;

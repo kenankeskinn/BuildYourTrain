@@ -1585,6 +1585,8 @@ GameObject:
   m_Component:
   - component: {fileID: 439566116}
   - component: {fileID: 439566117}
+  - component: {fileID: 439566119}
+  - component: {fileID: 439566118}
   m_Layer: 0
   m_Name: Journey
   m_TagString: Untagged
@@ -1626,11 +1628,54 @@ MonoBehaviour:
   movement: {fileID: 492245570}
   chain: {fileID: 492245571}
   upgrades: {fileID: 492245572}
+  powerUps: {fileID: 439566119}
+  timeRewind: {fileID: 439566118}
   tapInput: {fileID: 177266950}
   followCamera: {fileID: 330585548}
   workshopView: {fileID: 105222164}
   fuelPerCoal: 25
   startingFuelRatio: 0.6
+--- !u!114 &439566118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439566115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d6f7c0b8bf35948990e1477cb88749, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.TimeRewind
+  powerUps: {fileID: 439566119}
+  movement: {fileID: 492245570}
+  chain: {fileID: 492245571}
+  track: {fileID: 1900251781}
+  duration: 3.5
+  recordInterval: 0.05
+  rewindSpeed: 20
+--- !u!114 &439566119
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439566115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81290f9ed7cb9524e8985c86d465bd36, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.PowerUps
+  movement: {fileID: 492245570}
+  track: {fileID: 1900251781}
+  magnetTarget: {fileID: 1705154517}
+  turboDuration: 4
+  magnetDuration: 8
+  shieldDuration: 15
+  cargoGuardDuration: 12
+  warningTime: 2
+  protectionDuration: 1.5
+  turboSpeedMultiplier: 1.5
 --- !u!1001 &488540844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2293,6 +2338,79 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1ba467d0a76bea344a8f8aa75474074d, type: 3}
   m_PrefabInstance: {fileID: 577737038}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &611577412
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1900251782}
+    m_Modifications:
+    - target: {fileID: 3797712517150039447, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_Name
+      value: TrackSegment_6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 168
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+--- !u!4 &611577413 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+  m_PrefabInstance: {fileID: 611577412}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &611577414 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 220409196232760812, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+  m_PrefabInstance: {fileID: 611577412}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 062f467b5001a0242a0c03122d112df3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.TrackSegment
 --- !u!1001 &622221519
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2538,6 +2656,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: BuildYourTrain.UI::BuildYourTrain.UI.JourneyHud
   document: {fileID: 736102602}
   journey: {fileID: 439566117}
+  powerUps: {fileID: 439566119}
   pauseMenu: {fileID: 1697160724}
   levelFailed: {fileID: 239307553}
   levelComplete: {fileID: 384147010}
@@ -2782,6 +2901,79 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 9067971702653799678, guid: 7119d0eee02c24f4c992e7b4f1b37d1d, type: 3}
   m_PrefabInstance: {fileID: 1705154516}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &826339941
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1900251782}
+    m_Modifications:
+    - target: {fileID: 3797712517150039447, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_Name
+      value: TrackSegment_7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 192
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+--- !u!4 &826339942 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+  m_PrefabInstance: {fileID: 826339941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &826339943 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 220409196232760812, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
+  m_PrefabInstance: {fileID: 826339941}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 062f467b5001a0242a0c03122d112df3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.TrackSegment
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -5274,11 +5466,13 @@ MonoBehaviour:
   - {fileID: 1007596935}
   - {fileID: 1478677020}
   - {fileID: 90247416}
+  - {fileID: 611577414}
+  - {fileID: 826339943}
   level: {fileID: 11400000, guid: a956c04f452f4904f818ead879757390, type: 2}
   station: {fileID: 751265360}
   firstSwitchDistance: 24
   lockDistance: 4
-  keepBehindDistance: 20
+  keepBehindDistance: 62
   contentDistance: 8.2
 --- !u!4 &1900251782
 Transform:
@@ -5300,6 +5494,8 @@ Transform:
   - {fileID: 1007596936}
   - {fileID: 1478677021}
   - {fileID: 90247417}
+  - {fileID: 611577413}
+  - {fileID: 826339942}
   - {fileID: 751265360}
   m_Father: {fileID: 439566116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
