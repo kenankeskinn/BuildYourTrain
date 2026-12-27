@@ -1,0 +1,47 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="PauseMenu.uss" />
+  <ui:VisualElement name="pauseMenu" class="screen screen--dimmed">
+    <ui:VisualElement class="dialog">
+      <ui:VisualElement class="panel">
+        <ui:VisualElement class="row pause__route">
+          <ui:VisualElement class="pause__route-icon icon-station" />
+          <ui:Label name="levelName" class="section-title" text="Yeşil Vadi, 2. bölüm" />
+        </ui:VisualElement>
+        <ui:VisualElement name="goals" class="inset">
+          <ui:Label class="section-title" text="Hedefler" />
+          <ui:VisualElement class="goal">
+            <ui:VisualElement class="goal__icon icon-station" />
+            <ui:Label class="goal__text" text="Köprübaşı'na ulaş" />
+          </ui:VisualElement>
+          <ui:VisualElement class="goal">
+            <ui:VisualElement class="goal__icon icon-iron" />
+            <ui:Label class="goal__text" text="20 demir topla" />
+            <ui:Label class="goal__value" text="24/20" />
+          </ui:VisualElement>
+          <ui:VisualElement class="goal">
+            <ui:VisualElement class="goal__icon icon-wagon" />
+            <ui:Label class="goal__text" text="Hiç vagon kaybetme" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="actions">
+          <ui:Button name="resumeButton" class="button button--primary">
+            <ui:VisualElement class="button__icon icon-play" picking-mode="Ignore" />
+            <ui:Label text="Devam et" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Button name="restartButton" class="button">
+            <ui:VisualElement class="button__icon icon-restart" picking-mode="Ignore" />
+            <ui:Label text="Yeniden başla" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Button name="mapButton" class="button ">
+            <ui:VisualElement class="button__icon icon-map" picking-mode="Ignore" />
+            <ui:Label text="Haritaya dön" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="sign">
+        <ui:Label class="sign__title" text="Mola" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

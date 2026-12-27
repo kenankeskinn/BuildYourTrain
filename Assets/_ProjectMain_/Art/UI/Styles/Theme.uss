@@ -1,0 +1,294 @@
+:root {
+    --surface: #f7f9fb;
+    --text: #1e2a3e;
+    --text-soft: #55637a;
+    --text-hud: #ffffff;
+    --line: #dbe2ea;
+    --track: rgba(30, 42, 62, 0.6);
+    --primary: #f2b632;
+    --primary-pressed: #d99c17;
+    --secondary: #e3e9f0;
+    --secondary-pressed: #cbd5e1;
+    --alert: #c93a2b;
+    --font-bold: url("project://database/Assets/_ProjectMain_/Art/UI/Fonts/Manrope-Bold.asset");
+    --font-heavy: url("project://database/Assets/_ProjectMain_/Art/UI/Fonts/Manrope-ExtraBold.asset");
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    color: var(--text);
+    font-size: 36px;
+    -unity-font-definition: var(--font-bold);
+}
+
+.unity-label {
+    margin: 0;
+    padding: 0;
+}
+
+.screen--dimmed {
+    padding: 84px 48px 48px 48px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(30, 42, 62, 0.55);
+}
+
+.row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.grow {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.panel {
+    width: 100%;
+    max-width: 940px;
+    padding: 52px 52px 48px 52px;
+    flex-shrink: 1;
+    background-color: var(--surface);
+    border-radius: 28px;
+}
+
+.panel__scroll {
+    flex-shrink: 1;
+}
+
+.header {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.header__text {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.header__image {
+    width: 260px;
+    height: 260px;
+    margin: -20px 0 -20px 16px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.title {
+    font-size: 56px;
+    white-space: normal;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.title--alert {
+    color: var(--alert);
+}
+
+.detail {
+    color: var(--text-soft);
+    font-size: 34px;
+    white-space: normal;
+}
+
+.section-title {
+    -unity-font-definition: var(--font-heavy);
+}
+
+.divider {
+    height: 2px;
+    margin: 28px 0 20px 0;
+    background-color: var(--line);
+}
+
+.actions {
+    flex-shrink: 0;
+    margin-top: 36px;
+}
+
+.button {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    min-height: 128px;
+    margin: 18px 0 0 0;
+    padding: 0 24px;
+    color: var(--text);
+    font-size: 38px;
+    -unity-font-definition: var(--font-heavy);
+    background-color: var(--secondary);
+    border-width: 0;
+    border-radius: 18px;
+    transition-duration: 0.07s;
+}
+
+.button:hover {
+    background-color: var(--secondary);
+}
+
+.button:active {
+    background-color: var(--secondary-pressed);
+    scale: 0.97;
+}
+
+.button--primary {
+    min-height: 148px;
+    margin-top: 0;
+    font-size: 46px;
+    background-color: var(--primary);
+}
+
+.button--primary:hover {
+    background-color: var(--primary);
+}
+
+.button--primary:active {
+    background-color: var(--primary-pressed);
+}
+
+.button--split {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin-right: 18px;
+}
+
+.button--last {
+    margin-right: 0;
+}
+
+.button__icon {
+    width: 44px;
+    height: 44px;
+    margin-right: 16px;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: var(--text);
+}
+
+.goal {
+    flex-direction: row;
+    align-items: center;
+    min-height: 68px;
+}
+
+.goal__icon {
+    width: 44px;
+    height: 44px;
+    margin-right: 20px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.goal__text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.goal__value {
+    margin-left: 16px;
+    color: var(--text-soft);
+}
+
+.goal--missed {
+    color: var(--text-soft);
+}
+
+.icon-armor {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/armor.svg");
+}
+
+.icon-arrow-right {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/arrow-right.svg");
+}
+
+.icon-cargo-guard {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/cargo-guard.png");
+}
+
+.icon-check {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/check.svg");
+}
+
+.icon-coal {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/coal.png");
+}
+
+.icon-crate-common {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/crate-common.png");
+}
+
+.icon-crate-rare {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/crate-rare.png");
+}
+
+.icon-crate-valuable {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/crate-valuable.png");
+}
+
+.icon-gold {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/gold.svg");
+}
+
+.icon-iron {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/iron.png");
+}
+
+.icon-locomotive {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/locomotive.png");
+}
+
+.icon-magnet {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/magnet.png");
+}
+
+.icon-map {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/map.svg");
+}
+
+.icon-missed {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/missed.svg");
+}
+
+.icon-pause {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/pause.svg");
+}
+
+.icon-play {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/play.svg");
+}
+
+.icon-restart {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/restart.svg");
+}
+
+.icon-rock {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/rock.png");
+}
+
+.icon-shield {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/shield.png");
+}
+
+.icon-station {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/station.png");
+}
+
+.icon-turbo {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/turbo.png");
+}
+
+.icon-unlock {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/unlock.svg");
+}
+
+.icon-wagon {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/wagon.png");
+}
+
+.icon-workshop {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/workshop.svg");
+}

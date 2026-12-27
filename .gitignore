@@ -112,3 +112,22 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Python cache (ArtSource scripts)
+__pycache__/
+*.pyc
+
+# Windows files
+Thumbs.db
+[Dd]esktop.ini
+
+# Claude Code
+CLAUDE.md
+CLAUDE.md.meta
+CLAUDE.local.md
+CLAUDE.local.md.meta
+.claude/
+.mcp.json
+
+# Art source files
+/ArtSource/

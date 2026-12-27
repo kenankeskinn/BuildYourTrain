@@ -169,3 +169,7 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# Binary .asset files: must not get line ending conversion or YAML merge
+NavMesh-*.asset        binary
+*TerrainData*.asset    binary

@@ -1,0 +1,250 @@
+.hud {
+    padding: 36px 36px 0 36px;
+    align-items: center;
+    color: var(--text-hud);
+    text-shadow: 0 3px 6px rgba(30, 42, 62, 0.85);
+}
+
+.hud__shade {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 460px;
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/top-shade.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.pause-button {
+    width: 104px;
+    min-height: 104px;
+    margin-top: 0;
+    padding: 0;
+    position: absolute;
+    top: 138px;
+    right: 36px;
+    background-color: var(--surface);
+    border-radius: 52px;
+}
+
+.pause-button:hover {
+    background-color: var(--surface);
+}
+
+.pause-button:active {
+    background-color: var(--secondary-pressed);
+}
+
+.pause-button__icon {
+    width: 54px;
+    height: 54px;
+    -unity-background-image-tint-color: var(--text);
+}
+
+.fuel {
+    position: absolute;
+    top: 52px;
+    left: 50%;
+    width: 640px;
+    height: 72px;
+    translate: -50% 0;
+    justify-content: center;
+}
+
+.fuel__icon {
+    position: absolute;
+    left: -44px;
+    top: -4px;
+    width: 80px;
+    height: 80px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.fuel__bar {
+    height: 40px;
+    padding: 5px;
+    background-color: rgba(247, 249, 251, 0.9);
+    border-radius: 20px;
+}
+
+.fuel__fill {
+    width: 68%;
+    height: 100%;
+    transition-property: width;
+    transition-duration: 0.2s;
+    background-color: #2f3038;
+    border-radius: 15px;
+}
+
+.fuel__warning {
+    display: none;
+    position: absolute;
+    right: 22px;
+    top: 0;
+    bottom: 0;
+    color: #a82a1b;
+    font-size: 28px;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    -unity-text-align: middle-right;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.fuel--low .fuel__warning {
+    display: flex;
+}
+
+.fuel--low .fuel__fill {
+    width: 18%;
+    background-color: #ef4a38;
+}
+
+.route {
+    position: absolute;
+    left: 120px;
+    right: 120px;
+    bottom: 72px;
+    height: 88px;
+}
+
+.route__done {
+    width: 42%;
+    height: 100%;
+    background-color: var(--text-hud);
+    border-radius: 5px;
+}
+
+.counters {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    max-width: 1080px;
+    margin-top: 124px;
+}
+
+.counter {
+    flex-direction: row;
+    align-items: center;
+    height: 60px;
+    margin-right: 36px;
+}
+
+.counter__icon {
+    width: 56px;
+    height: 56px;
+    margin-right: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.armor > .counter__icon {
+    width: 48px;
+    height: 48px;
+}
+
+.counter__value {
+    font-size: 36px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.cargo__full {
+    display: none;
+    margin-left: 12px;
+    padding: 2px 14px;
+    color: var(--text);
+    font-size: 28px;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    -unity-font-definition: var(--font-heavy);
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+.cargo--full .counter__value {
+    color: #ffd163;
+}
+
+.cargo--full .cargo__full {
+    display: flex;
+}
+
+.power {
+    position: absolute;
+    right: 36px;
+    top: 50%;
+    width: 132px;
+    translate: 0 -50%;
+    align-items: center;
+}
+
+.power__icon {
+    display: none;
+    width: 108px;
+    height: 108px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.power__time {
+    margin-top: 4px;
+    font-size: 36px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.power__bar {
+    width: 100%;
+    height: 18px;
+    margin-top: 4px;
+    padding: 4px;
+    background-color: var(--track);
+    border-radius: 9px;
+}
+
+.power__fill {
+    width: 60%;
+    height: 100%;
+    background-color: var(--text-hud);
+    border-radius: 5px;
+}
+
+.power--turbo .power__turbo,
+.power--magnet .power__magnet,
+.power--shield .power__shield,
+.power--cargo .power__cargo {
+    display: flex;
+}
+
+.power--ending .power__time {
+    color: #ffd163;
+}
+
+.power--ending .power__fill {
+    width: 18%;
+    background-color: #ef4a38;
+}
+
+.route__line {
+    position: absolute;
+    left: 0;
+    right: 84px;
+    bottom: 8px;
+    height: 18px;
+    padding: 4px;
+    background-color: var(--track);
+    border-radius: 9px;
+}
+
+.route__train {
+    position: absolute;
+    left: 42%;
+    bottom: 0;
+    width: 96px;
+    height: 96px;
+    translate: -50% 16px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.route__station {
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    width: 96px;
+    height: 96px;
+    -unity-background-scale-mode: scale-to-fit;
+}

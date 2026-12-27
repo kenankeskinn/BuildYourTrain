@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="LevelResult.uss" />
+  <ui:VisualElement name="levelFailed" class="screen screen--dimmed">
+    <ui:VisualElement class="dialog">
+      <ui:VisualElement class="panel">
+        <ui:ScrollView class="result__scroll" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+          <ui:VisualElement class="fail__icon fail__fuel icon-coal" />
+          <ui:VisualElement class="fail__icon fail__crash icon-crash" />
+          <ui:Label class="subtitle fail__tip fail__fuel" text="Tren istasyona varamadan durdu. Gösterge azaldığında kömürlü kolu seç." />
+          <ui:Label class="subtitle fail__tip fail__crash" text="Lokomotifi koruyacak vagon kalmamıştı. Engelsiz kolu seç." />
+          <ui:VisualElement class="inset kept">
+            <ui:VisualElement class="kept__icon icon-iron" />
+            <ui:Label name="ironKept" class="kept__text" text="Topladığın 24 demir sende kaldı." />
+          </ui:VisualElement>
+          <ui:VisualElement class="stats">
+            <ui:VisualElement class="stat">
+              <ui:VisualElement class="row">
+                <ui:VisualElement class="icon icon-gold" />
+                <ui:Label class="stat__value" text="0" />
+              </ui:VisualElement>
+              <ui:Label class="stat__name" text="Altın" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat">
+              <ui:VisualElement class="row">
+                <ui:VisualElement class="icon icon-wagon" />
+                <ui:Label class="stat__value" text="2" />
+              </ui:VisualElement>
+              <ui:Label class="stat__name" text="Kopan vagon" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat stat--last">
+              <ui:VisualElement class="row">
+                <ui:VisualElement class="icon icon-crate-common" />
+                <ui:Label class="stat__value" text="3" />
+              </ui:VisualElement>
+              <ui:Label class="stat__name" text="Kayıp kasa" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:ScrollView>
+        <ui:VisualElement class="actions">
+          <ui:Button name="retryButton" class="button button--primary">
+            <ui:VisualElement class="button__icon icon-restart" picking-mode="Ignore" />
+            <ui:Label text="Yeniden dene" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:VisualElement class="row">
+            <ui:Button name="workshopButton" class="button button--split">
+              <ui:VisualElement class="button__icon icon-workshop" picking-mode="Ignore" />
+              <ui:Label text="Atölye" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="mapButton" class="button button--split button--last">
+              <ui:VisualElement class="button__icon icon-map" picking-mode="Ignore" />
+              <ui:Label text="Haritaya dön" picking-mode="Ignore" />
+            </ui:Button>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="sign sign--alert">
+        <ui:Label class="sign__title fail__fuel" text="Kömür bitti" />
+        <ui:Label class="sign__title fail__crash" text="Tren çarptı" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

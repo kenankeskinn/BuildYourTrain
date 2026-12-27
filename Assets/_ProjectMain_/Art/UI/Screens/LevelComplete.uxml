@@ -1,0 +1,117 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="LevelResult.uss" />
+  <ui:VisualElement name="levelComplete" class="screen screen--dimmed">
+    <ui:VisualElement class="panel">
+      <ui:ScrollView class="panel__scroll" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
+        <ui:VisualElement class="header">
+          <ui:VisualElement class="header__text">
+            <ui:Label class="title" text="Köprübaşı'na vardın" />
+            <ui:VisualElement class="row gold">
+              <ui:VisualElement class="gold__icon icon-gold" />
+              <ui:Label name="goldValue" class="gold__value" text="380" />
+            </ui:VisualElement>
+            <ui:Label name="goldDetail" class="detail" text="Yük 280 + bölüm ödülü 100" />
+          </ui:VisualElement>
+          <ui:VisualElement class="header__image icon-station" />
+        </ui:VisualElement>
+        <ui:VisualElement class="divider" />
+        <ui:VisualElement name="manifest">
+          <ui:VisualElement class="row">
+            <ui:Label class="section-title grow" text="Teslim edilen yük" />
+            <ui:VisualElement class="sort">
+              <ui:Button name="sortByValue" class="sort__option sort__option--selected" text="Değer" />
+              <ui:Button name="sortByOrder" class="sort__option" text="Toplanma" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement class="crates">
+            <ui:VisualElement class="crate">
+              <ui:VisualElement class="crate__icon icon-crate-rare" />
+              <ui:Label class="crate__name" text="1 nadir" />
+              <ui:VisualElement class="row">
+                <ui:VisualElement class="crate__coin icon-gold" />
+                <ui:Label class="crate__gold" text="120" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="crate">
+              <ui:VisualElement class="crate__icon icon-crate-valuable" />
+              <ui:Label class="crate__name" text="2 değerli" />
+              <ui:VisualElement class="row">
+                <ui:VisualElement class="crate__coin icon-gold" />
+                <ui:Label class="crate__gold" text="100" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="crate">
+              <ui:VisualElement class="crate__icon icon-crate-common" />
+              <ui:Label class="crate__name" text="3 sıradan" />
+              <ui:VisualElement class="row">
+                <ui:VisualElement class="crate__coin icon-gold" />
+                <ui:Label class="crate__gold" text="60" />
+              </ui:VisualElement>
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="divider" />
+        <ui:VisualElement name="goals">
+          <ui:VisualElement class="goal">
+            <ui:VisualElement class="goal__icon icon-check" />
+            <ui:Label class="goal__text" text="Köprübaşı'na ulaş" />
+          </ui:VisualElement>
+          <ui:VisualElement class="goal">
+            <ui:VisualElement class="goal__icon icon-check" />
+            <ui:Label class="goal__text" text="20 demir topla" />
+            <ui:Label class="goal__value" text="24/20" />
+          </ui:VisualElement>
+          <ui:VisualElement class="goal goal--missed">
+            <ui:VisualElement class="goal__icon icon-missed" />
+            <ui:Label class="goal__text" text="Hiç vagon kaybetme" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="divider" />
+        <ui:VisualElement class="tallies">
+          <ui:VisualElement class="tally">
+            <ui:VisualElement class="tally__icon icon-iron" />
+            <ui:VisualElement class="grow">
+              <ui:Label class="tally__value" text="+24" />
+              <ui:Label class="tally__name" text="Demir" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement class="tally">
+            <ui:VisualElement class="tally__icon icon-wagon" />
+            <ui:VisualElement class="grow">
+              <ui:Label class="tally__value" text="1" />
+              <ui:Label class="tally__name" text="Kopan vagon" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+          <ui:VisualElement class="tally">
+            <ui:VisualElement class="tally__icon icon-crate-common" />
+            <ui:VisualElement class="grow">
+              <ui:Label class="tally__value" text="2" />
+              <ui:Label class="tally__name" text="Kayıp kasa" />
+            </ui:VisualElement>
+          </ui:VisualElement>
+        </ui:VisualElement>
+      </ui:ScrollView>
+      <ui:VisualElement class="actions">
+        <ui:VisualElement name="unlock" class="unlock">
+          <ui:VisualElement class="unlock__icon icon-unlock" />
+          <ui:Label text="3. bölüm açıldı" />
+        </ui:VisualElement>
+        <ui:Button name="nextButton" class="button button--primary">
+          <ui:VisualElement class="button__icon icon-arrow-right" picking-mode="Ignore" />
+          <ui:Label text="Sonraki bölüm" picking-mode="Ignore" />
+        </ui:Button>
+        <ui:VisualElement class="row">
+          <ui:Button name="workshopButton" class="button button--split">
+            <ui:VisualElement class="button__icon icon-workshop" picking-mode="Ignore" />
+            <ui:Label text="Atölye" picking-mode="Ignore" />
+          </ui:Button>
+          <ui:Button name="replayButton" class="button button--split button--last">
+            <ui:VisualElement class="button__icon icon-restart" picking-mode="Ignore" />
+            <ui:Label text="Tekrar oyna" picking-mode="Ignore" />
+          </ui:Button>
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,142 @@
+.gold {
+    margin: 8px 0 4px 0;
+}
+
+.gold__icon {
+    width: 88px;
+    height: 88px;
+    margin-right: 20px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gold__value {
+    font-size: 116px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.sort {
+    flex-direction: row;
+}
+
+.sort__option {
+    height: 88px;
+    margin: 0;
+    padding: 0 20px;
+    color: var(--text-soft);
+    font-size: 32px;
+    -unity-font-definition: var(--font-bold);
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    border-radius: 14px;
+    transition-duration: 0.1s;
+}
+
+.sort__option:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.sort__option:active {
+    background-color: var(--secondary-pressed);
+}
+
+.sort__option--selected {
+    color: var(--text);
+    background-color: var(--secondary);
+}
+
+.sort__option--selected:hover {
+    background-color: var(--secondary);
+}
+
+.crates {
+    flex-direction: row;
+    margin-top: 16px;
+}
+
+.crate {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+}
+
+.crate__icon {
+    width: 148px;
+    height: 148px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.crate__name {
+    margin-top: 8px;
+    color: var(--text-soft);
+    font-size: 32px;
+}
+
+.crate__coin {
+    width: 38px;
+    height: 38px;
+    margin-right: 10px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.crate__gold {
+    font-size: 42px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.tallies {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.tally {
+    flex-direction: row;
+    align-items: center;
+}
+
+.tally__icon {
+    width: 76px;
+    height: 76px;
+    margin-right: 14px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.tally__value {
+    font-size: 40px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.tally__name {
+    color: var(--text-soft);
+    font-size: 28px;
+}
+
+.unlock {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.unlock__icon {
+    width: 44px;
+    height: 44px;
+    margin-right: 14px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.reason {
+    margin-top: 12px;
+}
+
+.fail__crash {
+    display: none;
+}
+
+.fail--crash .fail__crash {
+    display: flex;
+}
+
+.fail--crash .fail__fuel {
+    display: none;
+}

@@ -1,0 +1,49 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="JourneyHUD.uss" />
+  <ui:VisualElement name="journeyHud" class="screen hud" picking-mode="Ignore">
+    <ui:VisualElement class="hud__shade" picking-mode="Ignore" />
+    <ui:Button name="pauseButton" class="button pause-button">
+      <ui:VisualElement class="pause-button__icon icon-pause" picking-mode="Ignore" />
+    </ui:Button>
+    <ui:VisualElement name="fuel" class="fuel" picking-mode="Ignore">
+      <ui:VisualElement class="fuel__bar" picking-mode="Ignore">
+        <ui:VisualElement name="fuelFill" class="fuel__fill" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:VisualElement class="fuel__icon icon-coal" picking-mode="Ignore" />
+      <ui:Label class="fuel__warning" text="Kömür az" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement class="counters" picking-mode="Ignore">
+      <ui:VisualElement name="iron" class="counter iron" picking-mode="Ignore">
+        <ui:VisualElement class="counter__icon icon-iron" picking-mode="Ignore" />
+        <ui:Label name="ironValue" class="counter__value" text="24" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:VisualElement name="cargo" class="counter cargo" picking-mode="Ignore">
+        <ui:VisualElement class="counter__icon icon-crate-common" picking-mode="Ignore" />
+        <ui:Label name="cargoValue" class="counter__value" text="3/8" picking-mode="Ignore" />
+        <ui:Label class="cargo__full" text="Dolu" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:VisualElement name="armor" class="counter armor" picking-mode="Ignore">
+        <ui:VisualElement class="counter__icon icon-armor" picking-mode="Ignore" />
+        <ui:Label name="armorValue" class="counter__value" text="2" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="power" class="power power--magnet" picking-mode="Ignore">
+      <ui:VisualElement class="power__icon power__turbo icon-turbo" picking-mode="Ignore" />
+      <ui:VisualElement class="power__icon power__magnet icon-magnet" picking-mode="Ignore" />
+      <ui:VisualElement class="power__icon power__shield icon-shield" picking-mode="Ignore" />
+      <ui:VisualElement class="power__icon power__cargo icon-cargo-guard" picking-mode="Ignore" />
+      <ui:Label name="powerTime" class="power__time" text="6 sn" picking-mode="Ignore" />
+      <ui:VisualElement class="power__bar" picking-mode="Ignore">
+        <ui:VisualElement name="powerFill" class="power__fill" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement class="route" picking-mode="Ignore">
+      <ui:VisualElement class="route__line" picking-mode="Ignore">
+        <ui:VisualElement name="routeDone" class="route__done" picking-mode="Ignore" />
+        <ui:VisualElement name="routeTrain" class="route__train icon-locomotive" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:VisualElement class="route__station icon-station" picking-mode="Ignore" />
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>
