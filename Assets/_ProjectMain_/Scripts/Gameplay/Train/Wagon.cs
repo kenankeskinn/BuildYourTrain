@@ -12,6 +12,7 @@ namespace BuildYourTrain.Gameplay
         [Header("Settings")]
         [SerializeField] private string displayName;
         [SerializeField] private string iconClass;
+        [SerializeField] private int arrangeOrder;
         [SerializeField] private int ironCapacity;
         [SerializeField] private float fuelCapacity;
         [SerializeField] private float length = 2.6f;
@@ -21,6 +22,7 @@ namespace BuildYourTrain.Gameplay
 
         public string DisplayName => displayName;
         public string IconClass => iconClass;
+        public int ArrangeOrder => arrangeOrder;
         public float Length => length;
         public float Distance { get; private set; }
         public float FollowDistance { get; set; }

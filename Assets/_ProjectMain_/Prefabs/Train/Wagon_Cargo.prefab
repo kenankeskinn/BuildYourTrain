@@ -345,6 +345,7 @@ MonoBehaviour:
   ironLoad: {fileID: 0}
   displayName: "Y\xFCk"
   iconClass: icon-crate-common
+  arrangeOrder: 1
   ironCapacity: 0
   fuelCapacity: 0
   length: 2.6

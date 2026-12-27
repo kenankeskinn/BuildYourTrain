@@ -1,3 +1,4 @@
+using System;
 using BuildYourTrain.Gameplay;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -11,16 +12,26 @@ namespace BuildYourTrain.UI
         private const long HintDuration = 350;
 
         private readonly VisualElement container;
+        private readonly Button undoButton;
+        private readonly Button redoButton;
         private readonly TrainUpgrades upgrades;
         private VisualElement[] tiles;
         private VisualElement dragged;
+        private Wagon[] orderBeforeDrag;
+        private int dragStartIndex;
         private float grabOffset;
-        private bool hasDragged;
+        private bool hasEdited;
 
-        public WagonOrderStrip(VisualElement container, TrainUpgrades upgrades)
+        public WagonOrderStrip(VisualElement page, TrainUpgrades upgrades)
         {
-            this.container = container;
             this.upgrades = upgrades;
+            container = page.Q("order");
+            undoButton = page.Q<Button>("undoButton");
+            redoButton = page.Q<Button>("redoButton");
+            undoButton.clicked += () => Edit(upgrades.UndoWagonOrder);
+            redoButton.clicked += () => Edit(upgrades.RedoWagonOrder);
+            page.Q<Button>("arrangeButton").clicked += () => Edit(upgrades.ArrangeWagons);
+            page.Q<Button>("reverseButton").clicked += () => Edit(upgrades.ReverseWagons);
             Rebuild();
             container.schedule.Execute(ShowHint).Every(HintInterval);
         }
@@ -29,8 +40,8 @@ namespace BuildYourTrain.UI
 
         public void Rebuild()
         {
-            container.Clear();
             dragged = null;
+            container.Clear();
             Wagon[] wagons = upgrades.GetWagons();
             tiles = new VisualElement[wagons.Length];
 
@@ -43,9 +54,21 @@ namespace BuildYourTrain.UI
             Arrange();
         }
 
+        private void Edit(Action edit)
+        {
+            if (dragged != null) return;
+
+            hasEdited = true;
+            edit();
+            VisualElement[] current = tiles;
+            tiles = Array.ConvertAll(
+                upgrades.GetWagons(), wagon => Array.Find(current, tile => (Wagon)tile.userData == wagon));
+            Arrange();
+        }
+
         private VisualElement CreateTile(Wagon wagon)
         {
-            var tile = new VisualElement();
+            var tile = new VisualElement { userData = wagon };
             tile.AddToClassList("wagon-tile");
 
             var body = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -73,7 +96,9 @@ namespace BuildYourTrain.UI
             if (dragged != null) return;
 
             dragged = tile;
-            hasDragged = true;
+            hasEdited = true;
+            orderBeforeDrag = upgrades.GetWagons();
+            dragStartIndex = Array.IndexOf(tiles, tile);
             grabOffset = evt.position.x - tile.layout.x;
             tile.BringToFront();
             tile.AddToClassList("wagon-tile--dragged");
@@ -87,7 +112,7 @@ namespace BuildYourTrain.UI
             float left = Mathf.Clamp(evt.position.x - grabOffset, 0f, (tiles.Length - 1) * SlotWidth);
             dragged.style.left = left;
 
-            int from = System.Array.IndexOf(tiles, dragged);
+            int from = Array.IndexOf(tiles, dragged);
             int to = Mathf.RoundToInt(left / SlotWidth);
             if (from == to) return;
 
@@ -103,10 +128,11 @@ namespace BuildYourTrain.UI
         {
             if (dragged == null) return;
 
+            bool hasMoved = Array.IndexOf(tiles, dragged) != dragStartIndex;
             dragged.RemoveFromClassList("wagon-tile--dragged");
             dragged = null;
+            if (hasMoved) upgrades.CommitWagonOrder(orderBeforeDrag);
             Arrange();
-            upgrades.SaveWagonOrder();
         }
 
         private void Arrange()
@@ -116,11 +142,14 @@ namespace BuildYourTrain.UI
                 tiles[i].EnableInClassList("wagon-tile--last", i == tiles.Length - 1);
                 if (tiles[i] != dragged) tiles[i].style.left = Length.Percent(100f * i / SlotCount);
             }
+
+            undoButton.SetEnabled(upgrades.CanUndo);
+            redoButton.SetEnabled(upgrades.CanRedo);
         }
 
         private void ShowHint()
         {
-            if (hasDragged) return;
+            if (hasEdited) return;
 
             VisualElement tile = tiles[tiles.Length - 1];
             tile.AddToClassList("wagon-tile--hint");

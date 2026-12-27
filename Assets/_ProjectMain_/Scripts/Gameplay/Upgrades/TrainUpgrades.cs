@@ -39,6 +39,10 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private float popDuration = 0.35f;
         [SerializeField] private float popScale = 1.25f;
 
+        private readonly EditHistory<Wagon[]> history = new EditHistory<Wagon[]>();
+
+        public bool CanUndo => history.CanUndo;
+        public bool CanRedo => history.CanRedo;
         public IReadOnlyList<UpgradeDefinition> Definitions => definitions;
         public PlayerProgress Progress { get; private set; }
 
@@ -72,7 +76,54 @@ namespace BuildYourTrain.Gameplay
             chain.Move(from, to);
         }
 
-        public void SaveWagonOrder()
+        public void CommitWagonOrder(Wagon[] previous)
+        {
+            history.Record(previous);
+            SaveWagonOrder();
+        }
+
+        public void ReverseWagons()
+        {
+            Wagon[] previous = chain.GetWagons();
+            chain.Reverse();
+            CommitWagonOrder(previous);
+        }
+
+        public void ArrangeWagons()
+        {
+            Wagon[] previous = chain.GetWagons();
+            Wagon[] sorted = chain.GetWagons();
+            int[] keys = Array.ConvertAll(sorted, wagon => wagon.ArrangeOrder);
+            new MergeSort().Sort(sorted, keys);
+            if (IsSameOrder(previous, sorted)) return;
+
+            chain.SetOrder(sorted);
+            CommitWagonOrder(previous);
+        }
+
+        public void UndoWagonOrder()
+        {
+            chain.SetOrder(history.Undo(chain.GetWagons()));
+            SaveWagonOrder();
+        }
+
+        public void RedoWagonOrder()
+        {
+            chain.SetOrder(history.Redo(chain.GetWagons()));
+            SaveWagonOrder();
+        }
+
+        private bool IsSameOrder(Wagon[] first, Wagon[] second)
+        {
+            for (int i = 0; i < first.Length; i++)
+            {
+                if (first[i] != second[i]) return false;
+            }
+
+            return true;
+        }
+
+        private void SaveWagonOrder()
         {
             Progress.WagonOrder = Array.ConvertAll(
                 chain.GetWagons(), wagon => Array.FindIndex(wagons, unlock => unlock.wagon == wagon));
@@ -115,6 +166,7 @@ namespace BuildYourTrain.Gameplay
                 if (unlock.category != definition.Category || unlock.level != level + 1) continue;
 
                 chain.AddLast(unlock.wagon);
+                history.Clear();
                 StartCoroutine(Pop(unlock.wagon.transform));
             }
 
