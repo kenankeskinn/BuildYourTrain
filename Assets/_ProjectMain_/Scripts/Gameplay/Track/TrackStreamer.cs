@@ -1,3 +1,4 @@
+using System;
 using BuildYourTrain.Core;
 using BuildYourTrain.Core.DataStructures;
 using UnityEngine;
@@ -10,19 +11,33 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private TapInput tapInput;
         [SerializeField] private Camera viewCamera;
         [SerializeField] private TrackSegment[] segments;
+        [SerializeField] private LevelDefinition level;
 
         [Header("Settings")]
         [SerializeField] private float firstSwitchDistance = 24f;
         [SerializeField] private float lockDistance = 4f;
         [SerializeField] private float keepBehindDistance = 20f;
+        [SerializeField] private float contentDistance = 8.2f;
 
         private readonly Queue<TrackSegment> activeSegments = new Queue<TrackSegment>();
+        private readonly Queue<LevelDefinition.Fork> upcomingForks = new Queue<LevelDefinition.Fork>();
         private float nextStartDistance;
+        private float nextContentDistance;
         private TrackSide nextSide = TrackSide.Left;
+
+        public event Action<BranchContent> ContentReached;
+
+        public LevelDefinition Level => level;
 
         private void Awake()
         {
             nextStartDistance = firstSwitchDistance;
+            nextContentDistance = firstSwitchDistance + contentDistance;
+
+            foreach (LevelDefinition.Fork fork in level.Forks)
+            {
+                upcomingForks.Enqueue(fork);
+            }
 
             foreach (TrackSegment segment in segments)
             {
@@ -52,6 +67,22 @@ namespace BuildYourTrain.Gameplay
                 TrackSegment segment = node.value;
                 if (segment.StartDistance - distance > lockDistance) break;
                 if (!segment.IsLocked) segment.Lock();
+            }
+
+            if (distance >= nextContentDistance) ReachContent(distance);
+        }
+
+        private void ReachContent(float distance)
+        {
+            nextContentDistance += TrackGeometry.SegmentLength;
+
+            for (Node<TrackSegment> node = activeSegments.Front; node != null; node = node.next)
+            {
+                if (distance >= node.value.EndDistance) continue;
+
+                BranchContent content = node.value.TakeContent();
+                if (content != BranchContent.None) ContentReached?.Invoke(content);
+                return;
             }
         }
 
@@ -92,7 +123,9 @@ namespace BuildYourTrain.Gameplay
 
         private void Append(TrackSegment segment)
         {
-            segment.Place(nextStartDistance, nextSide);
+            LevelDefinition.Fork fork = upcomingForks.Dequeue();
+            upcomingForks.Enqueue(fork);
+            segment.Place(nextStartDistance, nextSide, fork);
             activeSegments.Enqueue(segment);
             nextStartDistance += TrackGeometry.SegmentLength;
             nextSide = nextSide == TrackSide.Left ? TrackSide.Right : TrackSide.Left;

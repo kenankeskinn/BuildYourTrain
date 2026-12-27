@@ -145,6 +145,15 @@
     -unity-font-definition: var(--font-heavy);
 }
 
+.counter--lost {
+    color: #000000;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.counter--lost > .counter__icon {
+    -unity-background-image-tint-color: #000000;
+}
+
 .cargo__full {
     display: none;
     margin-left: 12px;

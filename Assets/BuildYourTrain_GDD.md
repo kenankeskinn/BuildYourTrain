@@ -309,14 +309,19 @@ Oyunda **üç adet toplanabilir kaynak türü** bulunur.
 - Tren durursa bölüm başarısız olur.
 - Süzülme başladığında görsel ve sesli uyarı verilir.
 - Kazan geliştirmeleri ve kömür vagonu yakıt kapasitesini veya verimliliği artırır.
+- Yakıt, lokomotif deposu ve kömür vagonlarına kapasiteleri oranında dağılmış sayılır. Kömür vagonu koparsa içindeki pay gider.
+- Yolculuk deponun %60 dolu hâliyle başlar.
+- Yakıt göstergesi yolculuk başındaki dolu depoya göre çizilir; kömür vagonu kopunca hem yakıt hem doldurulabilecek üst sınır azalır.
+- Başlangıç değerleri: lokomotif 60, kömür vagonu 40, tüketim metrede 0,5, bir kömür +20. Başlangıç yakıtı bölümü bitirmeye yetmez; kömürlerin çoğu toplanmalıdır.
 
 Süzülme süresi, hatayı düzeltme fırsatı verecek kadar uzun olmalıdır.
 
 ## 7.3 Demir — Geliştirme Malzemesi
 
-- Demir yolculukta toplanır ve kalıcı envantere eklenir; kapasite sınırı yoktur.
-- Bölüm başarısız olsa bile toplanan demir oyuncuda kalır.
-- Maden vagonu toplanan demir miktarını artırır.
+- Demir maden vagonunda taşınır; yük kasalarının yerini kullanmaz. Başlangıç kapasitesi 6'dır.
+- Demir toplandıkça vagondaki yığın büyür. Kapasite dolduğunda yeni demir alınamaz.
+- Maden vagonu koparsa içindeki demir kaybedilir.
+- Yolculuk bitince, başarısız olsa bile, trende kalan demir kalıcı envantere eklenir.
 - Lokomotif parçaları, vagon üretimi ve yükseltmeler demir gerektirir.
 
 ## 7.4 Yük Kasası — Teslimat ve Altın
@@ -362,7 +367,7 @@ Vagonlar trenin arkasına fiziksel olarak bağlanır. Yeni vagon eklendiğinde t
 |---|---|
 | Yük Vagonu | Taşınabilecek yük kasası kapasitesini artırır |
 | Kömür Vagonu | Yakıt kapasitesini artırır |
-| Maden Vagonu | Toplanan demir miktarını artırır |
+| Maden Vagonu | Toplanan demiri taşır |
 | Zırhlı Vagon | En sondayken bölüm başına bir darbeyi emer ve kopmaz |
 
 İlk MVP'de tüm vagon tiplerinin tamamlanması gerekmez. Yük vagonu ve bir destek vagonu ile başlamak yeterlidir.
@@ -371,17 +376,17 @@ Vagonlar trenin arkasına fiziksel olarak bağlanır. Yeni vagon eklendiğinde t
 
 | Motor seviyesi | Takılabilecek vagon |
 |---|---|
-| 1 | 2 |
-| 2 | 3 |
-| 3 | 4 |
-| 4 | 5 |
+| 1 | 3 |
+| 2 | 4 |
+| 3 | 5 |
+| 4 | 6 |
 
-Oyuncu 1 yük ve 1 kömür vagonuyla başlar. Takılı olmayan vagonlar depoda durur.
+Oyuncu 1 yük, 1 maden ve 1 kömür vagonuyla başlar. Takılı olmayan vagonlar depoda durur.
 
 ## 8.4 Vagon Kopması
 
 - Lokomotif engele çarptığında **en arkadaki vagon** yüküyle birlikte kopar.
-- Kopan vagonun sağladığı kapasite bölüm boyunca kaybolur; kapasiteyi aşan yakıt da gider.
+- Kopan vagonun sağladığı kapasite bölüm boyunca kaybolur; kömür vagonu yakıttaki payını da götürür (bkz. 7.2).
 - Vagon kalıcı olarak silinmez; bölüm sonunda geri gelir.
 - Vagonsuz lokomotif çarparsa bölüm başarısız olur.
 
@@ -505,7 +510,7 @@ Her darbeden sonra kısa bir dokunulmazlık süresi verilir; art arda engeller t
 ## 11.4 Bölüm Başarısızlığı
 
 - İki koşul vardır: **vagonsuz lokomotifin çarpması** veya **kömürsüz trenin durması.**
-- Toplanan demir kalır; altın verilmez.
+- Trende kalan demir oyuncuda kalır; altın verilmez.
 - Toplanan kaynakların ve kaybedilen yüklerin özeti gösterilir.
 - Oyuncu uzun menülerden geçmeden yeniden deneyebilir.
 
@@ -539,7 +544,7 @@ Tamamlanan yolculuklar teslim edilen yükün değerine göre puan alır ve harit
 |---|---|
 | Üst | Kömür/yakıt göstergesi, bölüm ilerleme çubuğu |
 | Üst köşe | Duraklatma butonu |
-| Üst bölümün altı | Demir miktarı, yük kasası sayısı / kapasite |
+| Üst bölümün altı | Trendeki demir / kapasite, yük kasası sayısı / kapasite |
 | Üst bölümün altı | Aktif güçlendirme simgesi ve kalan süre, şasi darbe hakkı |
 | Dünya içinde | Sıradaki makasın yön oku ve kilit durumu |
 | Alt | Boş; dokunma ve tren görünümü için |
@@ -932,7 +937,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 
 | Risk | Etkisi | Önlem |
 |---|---|---|
-| Uzun tren dikey ekrana sığmaz | Kuyruk görünmez, kopma fark edilmez | En fazla 5 vagon; kopma efekti ve HUD bildirimi |
+| Uzun tren dikey ekrana sığmaz | Kuyruk görünmez, kopma fark edilmez | En fazla 6 vagon; kopma efekti ve HUD bildirimi |
 | Küçük makas hedefi ıskalanır | Oyuncu haksız çarptığını düşünür | Dokunma alanını geniş tutmak ve cihazda test etmek |
 | Vagonlar çatallarda doğal görünmez | Görsel kalite düşer | İz takibini Sprint 2'de erken prototiplemek |
 | Art arda çatallar okunmaz | Yanlış kol seçilir | Yön oku, net kol içerikleri, yeterli makas aralığı |

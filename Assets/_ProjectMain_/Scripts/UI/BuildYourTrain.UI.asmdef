@@ -1,0 +1,8 @@
+{
+    "name": "BuildYourTrain.UI",
+    "rootNamespace": "BuildYourTrain.UI",
+    "references": [
+        "BuildYourTrain.Gameplay"
+    ],
+    "autoReferenced": true
+}

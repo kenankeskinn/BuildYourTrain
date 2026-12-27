@@ -9,6 +9,8 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private Transform arrow;
         [SerializeField] private Transform lever;
         [SerializeField] private Collider switchCollider;
+        [SerializeField] private ContentSlot leftSlot;
+        [SerializeField] private ContentSlot rightSlot;
 
         [Header("Settings")]
         [SerializeField] private float arrowAngle = 35f;
@@ -23,9 +25,11 @@ namespace BuildYourTrain.Gameplay
         public bool IsLocked => switchState.IsLocked;
         public Collider SwitchCollider => switchCollider;
 
-        public void Place(float startDistance, TrackSide side)
+        public void Place(float startDistance, TrackSide side, LevelDefinition.Fork fork)
         {
             StartDistance = startDistance;
+            leftSlot.Show(fork.left);
+            rightSlot.Show(fork.right);
             transform.localPosition = new Vector3(0f, 0f, startDistance);
             switchState.Reset(side);
             arrow.localScale = Vector3.one * arrowScale;
@@ -41,6 +45,11 @@ namespace BuildYourTrain.Gameplay
         {
             switchState.Lock();
             arrow.localScale = Vector3.one * lockedArrowScale;
+        }
+
+        public BranchContent TakeContent()
+        {
+            return (switchState.Side == TrackSide.Left ? leftSlot : rightSlot).Take();
         }
 
         public float GetOffset(float distance)

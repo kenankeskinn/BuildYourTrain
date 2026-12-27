@@ -1,3 +1,4 @@
+using BuildYourTrain.Core;
 using BuildYourTrain.Core.DataStructures;
 using UnityEngine;
 
@@ -33,12 +34,91 @@ namespace BuildYourTrain.Gameplay
             UpdateFollowDistances();
         }
 
-        [ContextMenu("Detach Last Wagon")]
-        public void DetachLast()
+        public Wagon DetachLast()
         {
-            if (wagons.IsEmpty()) return;
+            Wagon wagon = wagons.RemoveLast();
+            detachedWagons.Enqueue(wagon);
+            return wagon;
+        }
 
-            detachedWagons.Enqueue(wagons.RemoveLast());
+        public int GetCrateCount()
+        {
+            int crateCount = 0;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                crateCount += node.value.CrateCount;
+            }
+
+            return crateCount;
+        }
+
+        public int GetIronCount()
+        {
+            int ironCount = 0;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                ironCount += node.value.IronCount;
+            }
+
+            return ironCount;
+        }
+
+        public int GetCrateCapacity()
+        {
+            int capacity = 0;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                capacity += node.value.CrateCapacity;
+            }
+
+            return capacity;
+        }
+
+        public int GetIronCapacity()
+        {
+            int capacity = 0;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                capacity += node.value.IronCapacity;
+            }
+
+            return capacity;
+        }
+
+        public bool TryLoadIron()
+        {
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                if (node.value.TryLoadIron()) return true;
+            }
+
+            return false;
+        }
+
+        public bool TryLoadCrate(BranchContent crate)
+        {
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                if (node.value.TryLoadCrate(crate)) return true;
+            }
+
+            return false;
+        }
+
+        public float GetFuelCapacity()
+        {
+            float capacity = 0f;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                capacity += node.value.FuelCapacity;
+            }
+
+            return capacity;
         }
 
         public void Follow(float locomotiveDistance, float speed)
