@@ -45,7 +45,38 @@
 }
 
 .page {
-    height: 624px;
+    height: 680px;
+}
+
+.order-tools {
+    flex-direction: row;
+    margin: 0 -5px 8px -5px;
+}
+
+.order-tool {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 88px;
+    margin: 0 5px;
+    padding: 0;
+    color: var(--text);
+    font-size: 30px;
+    -unity-font-definition: var(--font-heavy);
+    background-color: var(--secondary);
+    border-width: 0;
+    border-radius: 16px;
+}
+
+.order-tool:hover {
+    background-color: var(--secondary);
+}
+
+.order-tool:active {
+    background-color: var(--primary);
+}
+
+.order-tool:disabled {
+    opacity: 0.45;
 }
 
 .order-row {

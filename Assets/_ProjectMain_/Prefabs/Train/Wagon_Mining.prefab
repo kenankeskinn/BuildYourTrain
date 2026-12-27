@@ -81,6 +81,7 @@ MonoBehaviour:
   ironLoad: {fileID: 5332885363529530053}
   displayName: Maden
   iconClass: icon-iron
+  arrangeOrder: 2
   ironCapacity: 2
   fuelCapacity: 0
   length: 2.6

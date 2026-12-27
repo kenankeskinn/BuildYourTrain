@@ -39,7 +39,7 @@ namespace BuildYourTrain.UI
             wagonsTab = root.Q<Button>("wagonsTab");
             locomotiveTab.clicked += () => ShowPage(false);
             wagonsTab.clicked += () => ShowPage(true);
-            orderStrip = new WagonOrderStrip(root.Q("order"), upgrades);
+            orderStrip = new WagonOrderStrip(wagonsPage, upgrades);
 
             CreateCards();
             Refresh();

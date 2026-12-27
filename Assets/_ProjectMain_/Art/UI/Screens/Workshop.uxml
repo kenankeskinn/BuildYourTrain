@@ -20,7 +20,11 @@
       </ui:VisualElement>
       <ui:VisualElement name="locomotivePage" class="page" />
       <ui:VisualElement name="wagonsPage" class="page">
-        <ui:Label class="section-title" text="Vagon sırası" />
+        <ui:VisualElement class="row">
+          <ui:Label class="section-title grow" text="Vagon sırası" />
+          <ui:VisualElement class="legend" />
+          <ui:Label class="detail" text="İlk kopacak vagon" />
+        </ui:VisualElement>
         <ui:Label class="detail" text="Vagonu tut, sağa sola sürükle. Çarpınca en sondaki kopar." />
         <ui:VisualElement class="order-row">
           <ui:VisualElement class="order-row__locomotive">
@@ -29,9 +33,11 @@
           </ui:VisualElement>
           <ui:VisualElement name="order" class="order" />
         </ui:VisualElement>
-        <ui:VisualElement class="row">
-          <ui:VisualElement class="legend" />
-          <ui:Label class="detail" text="İlk kopacak vagon" />
+        <ui:VisualElement class="order-tools">
+          <ui:Button name="undoButton" class="order-tool" text="Geri al" />
+          <ui:Button name="redoButton" class="order-tool" text="Yinele" />
+          <ui:Button name="arrangeButton" class="order-tool" text="Otomatik diz" />
+          <ui:Button name="reverseButton" class="order-tool" text="Ters çevir" />
         </ui:VisualElement>
       </ui:VisualElement>
       <ui:VisualElement class="actions">

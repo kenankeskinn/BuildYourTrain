@@ -81,6 +81,7 @@ MonoBehaviour:
   ironLoad: {fileID: 0}
   displayName: "K\xF6m\xFCr"
   iconClass: icon-coal
+  arrangeOrder: 0
   ironCapacity: 0
   fuelCapacity: 40
   length: 2.6

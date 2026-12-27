@@ -42,6 +42,19 @@ namespace BuildYourTrain.Gameplay
             UpdateFollowDistances();
         }
 
+        public void Reverse()
+        {
+            wagons.Reverse();
+            UpdateFollowDistances();
+        }
+
+        public void SetOrder(Wagon[] order)
+        {
+            wagons.Clear();
+            foreach (Wagon wagon in order) wagons.AddLast(wagon);
+            UpdateFollowDistances();
+        }
+
         private DLNode<Wagon> GetNode(int index)
         {
             DLNode<Wagon> node = wagons.Head;

@@ -399,7 +399,7 @@ Bu yüzden **vagon sırası önemlidir:** oyuncu korumak istediği vagonu öne, 
 - Depodaki vagonu trene takabilir, takılı vagonu depoya alabilir ve sırayı değiştirebilir.
 - Takma, çıkarma ve sıralama işlemleri Undo/Redo ile geri alınabilir. Satın alma geri alınmaz.
 - Vagon düzeni değiştiğinde takip mesafeleri ve görsel bağlantılar yeniden hesaplanır.
-- **Otomatik Diz** vagonları koruma önceliğine göre sıralar; zırhlı vagon sona gider.
+- **Otomatik Diz** vagonları koruma önceliğine göre önden arkaya sıralar: kömür, yük, maden. Zırhlı vagon eklenirse sona gider.
 - **Ters Çevir** vagon sırasını baştan sona çevirir.
 - Otomatik Diz ve Ters Çevir de Undo/Redo ile geri alınabilir.
 
@@ -640,20 +640,11 @@ Bölüm başında olaylar kuyruğa eklenir. Tren ilgili mesafeye yaklaştığın
 Sınıflar:
 
 - `Stack<T>` (projede mevcut, düğüm tabanlı; ekran geçmişinde de kullanılır)
-- `ITrainEditCommand`
-- `TrainEditHistory`
+- `EditHistory<T>`
 
-İki stack tutulur: `UndoStack` ve `RedoStack`. Komutlar:
+İki stack tutulur: `undoStack` ve `redoStack`. Sürükleme, Otomatik Diz ve Ters Çevir işlemlerinden önceki vagon sırası `undoStack`'e eklenir ve `redoStack` temizlenir. Undo şu anki sırayı `redoStack`'e taşıyıp önceki sırayı geri yükler; Redo bunun tersini yapar. Satın alma geri alınmaz ve geçmişi temizler.
 
-- `AttachWagonCommand` (depodan trene)
-- `RemoveWagonCommand` (trenden depoya)
-- `MoveWagonCommand`
-- `ReverseTrainCommand`
-- `AutoArrangeCommand`
-
-Yeni bir düzenleme yapıldığında komut `UndoStack`'e eklenir ve `RedoStack` temizlenir. Undo son komutu geri alıp `RedoStack`'e taşır; Redo tekrar uygular. Satın alma işlemleri komut geçmişine girmez.
-
-**Karmaşıklık hedefi:** Push ve Pop O(1).
+**Karmaşıklık hedefi:** Push ve Pop O(1); sırayı geri yüklemek O(n).
 
 ## 13.5 Sorting — Atölye ve Yük Manifestosu
 
@@ -663,7 +654,7 @@ Yeni bir düzenleme yapıldığında komut `UndoStack`'e eklenir ve `RedoStack` 
 
 - `InsertionSort`: Küçük veya neredeyse sıralı listeler (yükseltme listesi).
 - `MergeSort`: Kararlı sıralama gereken yük manifestosu.
-- Bağlı liste üzerinde `MergeSort`: Atölyedeki Otomatik Diz; vagonları kopyalamadan düğümleri yeniden bağlar.
+- `MergeSort`: Atölyedeki Otomatik Diz; aynı türdeki vagonların kendi arasındaki sırası korunur.
 - Hibrit `QuickSort`: Skor tablosu.
 - Heap ile kısmi sıralama: En değerli beş kasa; O(n log k).
 
@@ -722,7 +713,7 @@ BFS kuyruk olarak `Queue`, Dijkstra öncelik kuyruğu olarak `MinHeap` kullanır
 |---|---|---|
 | Doubly Linked List | `TrainChain` | Vagon takma, sıralama ve kopma |
 | Queue | `TrackEventQueue`, `TrackStreamer` | Bölüm diziliminin ve rayların sırayla ortaya çıkması |
-| Stack | `TrainEditHistory` | Atölyede Undo / Redo |
+| Stack | `EditHistory` | Atölyede Undo / Redo |
 | Ring Buffer | `TimeRewind` | Zamanı Geri Sarma |
 | Sorting | `UpgradeBoard`, `CargoManifest`, `ScoreBoard`, `TrainChain` | Yükseltme, yük ve skor listeleri; Otomatik Diz |
 | Heap | `EventScheduler`, `CargoManifest` | Güçlendirme süreleri, uyarılar ve en değerli beş kasa |
