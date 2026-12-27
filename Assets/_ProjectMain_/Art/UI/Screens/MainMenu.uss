@@ -1,0 +1,27 @@
+.menu {
+    padding: 130px 52px 64px 52px;
+}
+
+.menu__title {
+    font-size: 150px;
+    -unity-text-align: upper-center;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.menu__actions {
+    flex-shrink: 0;
+}
+
+.menu__confirm {
+    display: none;
+}
+
+.menu__warning {
+    margin-top: 16px;
+}
+
+.menu__delete,
+.menu__delete:hover {
+    color: var(--text-hud);
+    background-color: var(--alert);
+}

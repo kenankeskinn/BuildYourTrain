@@ -2,7 +2,6 @@ using System;
 using BuildYourTrain.Core;
 using BuildYourTrain.Gameplay;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace BuildYourTrain.UI
@@ -12,6 +11,7 @@ namespace BuildYourTrain.UI
         [Header("References")]
         [SerializeField] private UIDocument document;
         [SerializeField] private RailMap map;
+        [SerializeField] private SceneFader fader;
 
         [Header("Settings")]
         [SerializeField] private float lineWidth = 12f;
@@ -40,6 +40,7 @@ namespace BuildYourTrain.UI
             routeInfo = root.Q<Label>("routeInfo");
             departButton = root.Q<Button>("departButton");
             departButton.clicked += Depart;
+            root.Q<Button>("menuButton").clicked += OpenMenu;
             new ScorePanel(root);
 
             progress = ProgressStorage.Load();
@@ -160,7 +161,12 @@ namespace BuildYourTrain.UI
         private void Depart()
         {
             Itinerary.Depart(route.Lines[0], route.Stations[0]);
-            SceneManager.LoadScene("Journey");
+            fader.Load(SceneFader.Journey);
+        }
+
+        private void OpenMenu()
+        {
+            fader.Load(SceneFader.MainMenu);
         }
 
         private void DrawLines(MeshGenerationContext context)

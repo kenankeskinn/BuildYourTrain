@@ -634,6 +634,74 @@ Transform:
   m_Children: []
   m_Father: {fileID: 439566116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &216823090
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2137351677029295350, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_Name
+      value: SceneFader
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3704690221867887147, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+--- !u!114 &216823091 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3855226084561496603, guid: ef17ba1c8a52e674db8c181a1c971684, type: 3}
+  m_PrefabInstance: {fileID: 216823090}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b318e790ee866ba47a8c986fdb3c8150, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.SceneFader
 --- !u!1 &239307553
 GameObject:
   m_ObjectHideFlags: 0
@@ -1634,8 +1702,10 @@ MonoBehaviour:
   tapInput: {fileID: 177266950}
   followCamera: {fileID: 330585548}
   workshopView: {fileID: 105222164}
+  fader: {fileID: 216823091}
   fuelPerCoal: 25
   startingFuelRatio: 0.6
+  rewindOfferDuration: 3
 --- !u!114 &439566118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2663,6 +2733,7 @@ MonoBehaviour:
   levelComplete: {fileID: 384147010}
   lowFuelRatio: 0.25
   resultDelay: 1.2
+  rewindPulseInterval: 0.45
 --- !u!114 &736102602
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6072,3 +6143,4 @@ SceneRoots:
   - {fileID: 832575519}
   - {fileID: 439566116}
   - {fileID: 1692748907}
+  - {fileID: 216823090}

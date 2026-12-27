@@ -532,6 +532,13 @@ Her darbeden sonra kısa bir dokunulmazlık süresi verilir; art arda engeller t
 5. Bölüm Sonucu
 6. Geliştirme / Ödül değerlendirmesi
 
+### Ana menü
+
+- Kayıt varsa "Devam et" ve "Yeni oyun", yoksa yalnızca "Oyna" görünür; ikisinde de "Çıkış" bulunur.
+- "Yeni oyun" onay ister; altın, demir, yükseltmeler ve açılan hatlar silinir, skor tablosu kalır.
+- Haritadaki "Ana Menü" butonu buraya döner.
+- Ekranlar arası sahne geçişleri kısa bir kararmayla yapılır.
+
 ### İstasyon haritası
 
 Bölümler düz bir liste değil, istasyonları birbirine bağlayan dallanan bir demiryolu ağıdır. Her hat bir bölümdür.

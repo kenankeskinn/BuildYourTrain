@@ -1,0 +1,28 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="MainMenu.uss" />
+  <ui:VisualElement name="mainMenu" class="screen menu">
+    <ui:Label class="menu__title" text="Build Your&#10;Train" />
+    <ui:VisualElement class="grow" picking-mode="Ignore" />
+    <ui:VisualElement class="menu__actions">
+      <ui:Button name="playButton" class="button button--primary">
+        <ui:VisualElement class="button__icon icon-play" picking-mode="Ignore" />
+        <ui:Label name="playText" text="Devam et" picking-mode="Ignore" />
+      </ui:Button>
+      <ui:VisualElement class="row">
+        <ui:Button name="newGameButton" class="button button--split" text="Yeni oyun" />
+        <ui:Button name="quitButton" class="button button--split button--last" text="Çıkış" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="confirm" class="screen screen--dimmed menu__confirm">
+      <ui:VisualElement class="panel">
+        <ui:Label class="title" text="Yeni oyuna başlansın mı?" />
+        <ui:Label class="detail menu__warning" text="Altının, demirin, yükseltmelerin ve açtığın hatlar silinir. Skor tablosu kalır." />
+        <ui:VisualElement class="row actions">
+          <ui:Button name="cancelButton" class="button button--split" text="Vazgeç" />
+          <ui:Button name="confirmButton" class="button button--split button--last menu__delete" text="Sil ve başla" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

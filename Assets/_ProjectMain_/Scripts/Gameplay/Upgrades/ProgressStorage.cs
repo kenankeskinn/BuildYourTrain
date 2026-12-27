@@ -13,6 +13,24 @@ namespace BuildYourTrain.Gameplay
         private const string UpgradeKey= "Progress.Upgrade.";
         private const string WagonOrderKey = "Progress.WagonOrder";
 
+        public static bool HasSave => PlayerPrefs.HasKey(GoldKey);
+
+        public static void Clear()
+        {
+            PlayerPrefs.DeleteKey(GoldKey);
+            PlayerPrefs.DeleteKey(IronKey);
+            PlayerPrefs.DeleteKey(CompletedLevelKey);
+            PlayerPrefs.DeleteKey(StationKey);
+            PlayerPrefs.DeleteKey(WagonOrderKey);
+
+            foreach (UpgradeCategory category in Enum.GetValues(typeof(UpgradeCategory)))
+            {
+                PlayerPrefs.DeleteKey(UpgradeKey + category);
+            }
+
+            PlayerPrefs.Save();
+        }
+
         public static PlayerProgress Load()
         {
             var progress = new PlayerProgress(

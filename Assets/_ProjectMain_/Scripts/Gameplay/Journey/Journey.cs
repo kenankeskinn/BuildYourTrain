@@ -1,7 +1,6 @@
 using System;
 using BuildYourTrain.Core;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace BuildYourTrain.Gameplay
 {
@@ -18,6 +17,7 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private TapInput tapInput;
         [SerializeField] private FollowCamera followCamera;
         [SerializeField] private Transform workshopView;
+        [SerializeField] private SceneFader fader;
 
         [Header("Settings")]
         [SerializeField] private float fuelPerCoal = 25f;
@@ -125,8 +125,7 @@ namespace BuildYourTrain.Gameplay
 
         public void OpenMap()
         {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene("StationMap");
+            fader.Load(SceneFader.StationMap);
         }
 
         public void Pause()
@@ -143,8 +142,7 @@ namespace BuildYourTrain.Gameplay
 
         public void Restart()
         {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            fader.Load(SceneFader.Journey);
         }
 
         public void EnterWorkshop()

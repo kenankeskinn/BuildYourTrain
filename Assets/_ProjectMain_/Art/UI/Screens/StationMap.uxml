@@ -11,7 +11,10 @@
         <ui:VisualElement class="button__icon icon-arrow-right" picking-mode="Ignore" />
         <ui:Label text="Yola çık" picking-mode="Ignore" />
       </ui:Button>
-      <ui:Button name="scoresButton" class="button" text="Skor Tablosu" />
+      <ui:VisualElement class="row">
+        <ui:Button name="scoresButton" class="button button--split" text="Skor Tablosu" />
+        <ui:Button name="menuButton" class="button button--split button--last" text="Ana Menü" />
+      </ui:VisualElement>
     </ui:VisualElement>
     <ui:VisualElement name="scores" class="scores">
       <ui:VisualElement class="panel">

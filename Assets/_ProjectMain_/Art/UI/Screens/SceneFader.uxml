@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="SceneFader.uss" />
+  <ui:VisualElement name="cover" class="screen cover" />
+</ui:UXML>
