@@ -1,0 +1,45 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="Workshop.uss" />
+  <ui:VisualElement name="workshop" class="screen workshop" picking-mode="Ignore">
+    <ui:VisualElement class="workshop__sheet">
+      <ui:VisualElement class="row">
+        <ui:Label class="title grow" text="Atölye" />
+        <ui:VisualElement class="row balance">
+          <ui:VisualElement class="balance__icon icon-gold" />
+          <ui:Label name="goldBalance" class="balance__value" text="210" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row balance">
+          <ui:VisualElement class="balance__icon icon-iron" />
+          <ui:Label name="ironBalance" class="balance__value" text="4" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="tabs">
+        <ui:Button name="locomotiveTab" class="tab tab--selected" text="Lokomotif" />
+        <ui:Button name="wagonsTab" class="tab" text="Vagonlar" />
+      </ui:VisualElement>
+      <ui:VisualElement name="locomotivePage" class="page" />
+      <ui:VisualElement name="wagonsPage" class="page">
+        <ui:Label class="section-title" text="Vagon sırası" />
+        <ui:Label class="detail" text="Vagonu tut, sağa sola sürükle. Çarpınca en sondaki kopar." />
+        <ui:VisualElement class="order-row">
+          <ui:VisualElement class="order-row__locomotive">
+            <ui:VisualElement class="order-row__icon icon-locomotive" />
+            <ui:Label class="wagon-tile__name" text="Ön" />
+          </ui:VisualElement>
+          <ui:VisualElement name="order" class="order" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row">
+          <ui:VisualElement class="legend" />
+          <ui:Label class="detail" text="İlk kopacak vagon" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:VisualElement class="actions">
+        <ui:Button name="departButton" class="button button--primary">
+          <ui:VisualElement class="button__icon icon-arrow-right" picking-mode="Ignore" />
+          <ui:Label text="Yola çık" picking-mode="Ignore" />
+        </ui:Button>
+      </ui:VisualElement>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

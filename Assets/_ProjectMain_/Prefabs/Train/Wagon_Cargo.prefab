@@ -190,9 +190,33 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8329221961421503306, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5968435051492074343, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -3341613545657263478, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -1900755911437117317, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
       propertyPath: m_Name
       value: Wagon_Cargo
+      objectReference: {fileID: 0}
+    - target: {fileID: 5092382426611613962, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5092382426611613962, guid: 6851ea93d476d0b449ce14163f77b6cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.48
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -318,9 +342,9 @@ MonoBehaviour:
   crateSlots:
   - {fileID: 5618866644050997756}
   - {fileID: 5780917275251063901}
-  - {fileID: 571886737934926437}
-  - {fileID: 6193890317618339930}
   ironLoad: {fileID: 0}
+  displayName: "Y\xFCk"
+  iconClass: icon-crate-common
   ironCapacity: 0
   fuelCapacity: 0
   length: 2.6

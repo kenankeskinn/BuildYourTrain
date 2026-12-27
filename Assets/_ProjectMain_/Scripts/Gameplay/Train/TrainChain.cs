@@ -8,7 +8,6 @@ namespace BuildYourTrain.Gameplay
     {
         [Header("References")]
         [SerializeField] private TrackStreamer track;
-        [SerializeField] private Wagon[] startingWagons;
 
         [Header("Settings")]
         [SerializeField] private float locomotiveBackLength = 1.75f;
@@ -17,21 +16,64 @@ namespace BuildYourTrain.Gameplay
 
         private readonly DoublyLinkedList<Wagon> wagons = new DoublyLinkedList<Wagon>();
         private readonly Queue<Wagon> detachedWagons = new Queue<Wagon>();
+        private readonly Queue<Wagon> ownedWagons = new Queue<Wagon>();
 
         public int Count => wagons.Count;
 
-        private void Awake()
+        public Wagon[] GetWagons()
         {
-            foreach (Wagon wagon in startingWagons)
+            Wagon[] result = new Wagon[wagons.Count];
+            int index = 0;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
             {
-                AddLast(wagon);
+                result[index++] = node.value;
             }
+
+            return result;
+        }
+
+        public void Move(int from, int to)
+        {
+            if (from == to) return;
+
+            DLNode<Wagon> target = to > from ? GetNode(to) : GetNode(to).prev;
+            wagons.MoveAfter(GetNode(from), target);
+            UpdateFollowDistances();
+        }
+
+        private DLNode<Wagon> GetNode(int index)
+        {
+            DLNode<Wagon> node = wagons.Head;
+            for (int i = 0; i < index; i++) node = node.next;
+            return node;
         }
 
         public void AddLast(Wagon wagon)
         {
-            wagons.AddLast(wagon);
+            ownedWagons.Enqueue(wagon);
+            Attach(wagon);
             UpdateFollowDistances();
+        }
+
+        public void Restore()
+        {
+            wagons.Clear();
+            detachedWagons.Clear();
+
+            for (Node<Wagon> node = ownedWagons.Front; node != null; node = node.next)
+            {
+                node.value.Unload();
+                Attach(node.value);
+            }
+
+            UpdateFollowDistances();
+        }
+
+        private void Attach(Wagon wagon)
+        {
+            wagon.gameObject.SetActive(true);
+            wagons.AddLast(wagon);
         }
 
         public Wagon DetachLast()
@@ -51,6 +93,22 @@ namespace BuildYourTrain.Gameplay
             }
 
             return crateCount;
+        }
+
+        public BranchContent[] GetCrates()
+        {
+            BranchContent[] crates = new BranchContent[GetCrateCount()];
+            int index = 0;
+
+            for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
+            {
+                for (int i = 0; i < node.value.CrateCount; i++)
+                {
+                    crates[index++] = node.value.GetCrate(i);
+                }
+            }
+
+            return crates;
         }
 
         public int GetIronCount()

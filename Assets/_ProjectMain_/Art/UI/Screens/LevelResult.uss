@@ -50,13 +50,15 @@
 
 .crates {
     flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
     margin-top: 16px;
 }
 
 .crate {
-    flex-grow: 1;
-    flex-basis: 0;
+    width: 25%;
     align-items: center;
+    margin-bottom: 16px;
 }
 
 .crate__icon {

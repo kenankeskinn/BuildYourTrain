@@ -2,6 +2,7 @@
     "name": "BuildYourTrain.UI",
     "rootNamespace": "BuildYourTrain.UI",
     "references": [
+        "BuildYourTrain.Core",
         "BuildYourTrain.Gameplay"
     ],
     "autoReferenced": true

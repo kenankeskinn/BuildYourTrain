@@ -11,48 +11,65 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private TrackStreamer track;
         [SerializeField] private TrainMovement movement;
         [SerializeField] private TrainChain chain;
+        [SerializeField] private TrainUpgrades upgrades;
         [SerializeField] private TapInput tapInput;
+        [SerializeField] private FollowCamera followCamera;
+        [SerializeField] private Transform workshopView;
 
         [Header("Settings")]
-        [SerializeField] private float locomotiveFuelCapacity = 60f;
-        [SerializeField] private float fuelPerCoal = 20f;
+        [SerializeField] private float fuelPerCoal = 25f;
         [SerializeField, Range(0f, 1f)] private float startingFuelRatio = 0.6f;
 
         private float fullFuel;
 
         public event Action CargoChanged;
         public event Action Failed;
+        public event Action Completed;
 
         public string LevelName => track.Level.DisplayName;
+        public string ArrivalTitle => track.Level.ArrivalTitle;
+        public float Progress => movement.Progress;
         public float FuelRatio => movement.Fuel.Amount / fullFuel;
         public int IronCount => chain.GetIronCount();
         public int IronCapacity => chain.GetIronCapacity();
         public int CrateCount => chain.GetCrateCount();
         public int CrateCapacity => chain.GetCrateCapacity();
+        public int MaxArmor { get; private set; }
+        public int Armor { get; private set; }
         public int WagonsLost { get; private set; }
         public int CratesLost { get; private set; }
+        public CargoManifest Manifest { get; private set; }
+        public int CompletionReward { get; private set; }
         public bool HasCrashed { get; private set; }
         public bool IsFailed { get; private set; }
+        public bool IsCompleted { get; private set; }
 
         private void OnEnable()
         {
             track.ContentReached += HandleContent;
-            movement.KnockbackEnded += LoseLastWagon;
+            movement.KnockbackEnded += TakeHit;
             movement.Stopped += Fail;
+            movement.Arrived += Complete;
         }
 
         private void OnDisable()
         {
             track.ContentReached -= HandleContent;
-            movement.KnockbackEnded -= LoseLastWagon;
+            movement.KnockbackEnded -= TakeHit;
             movement.Stopped -= Fail;
+            movement.Arrived -= Complete;
         }
 
         private void Start()
         {
-            fullFuel = locomotiveFuelCapacity + chain.GetFuelCapacity();
+            upgrades.Load();
+            MaxArmor = upgrades.GetValue(UpgradeCategory.Chassis);
+            Armor = MaxArmor;
+            movement.SetSpeed(upgrades.GetValue(UpgradeCategory.Engine));
+            fullFuel = upgrades.GetValue(UpgradeCategory.Boiler) + chain.GetFuelCapacity();
             movement.Fuel = new FuelTank(fullFuel);
             movement.Fuel.Consume(fullFuel * (1f - startingFuelRatio));
+            CargoChanged?.Invoke();
         }
 
         public void Pause()
@@ -71,6 +88,28 @@ namespace BuildYourTrain.Gameplay
         {
             Time.timeScale = 1f;
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        }
+
+        public void EnterWorkshop()
+        {
+            chain.Restore();
+            followCamera.MoveTo(workshopView);
+        }
+
+        private void Complete()
+        {
+            IsCompleted = true;
+            tapInput.enabled = false;
+            Manifest = new CargoManifest(chain.GetCrates());
+            CompletionReward = upgrades.Progress.TryCompleteLevel(track.Level.Number) ? track.Level.CompletionReward : 0;
+            Bank(Manifest.Gold + CompletionReward);
+            Completed?.Invoke();
+        }
+
+        private void Bank(int gold)
+        {
+            upgrades.Progress.Earn(gold, IronCount);
+            ProgressStorage.Save(upgrades.Progress);
         }
 
         private void HandleContent(BranchContent content)
@@ -96,8 +135,16 @@ namespace BuildYourTrain.Gameplay
             }
         }
 
-        private void LoseLastWagon()
+        private void TakeHit()
         {
+            if (Armor > 0)
+            {
+                upgrades.BreakChassis();
+                Armor = upgrades.GetValue(UpgradeCategory.Chassis);
+                CargoChanged?.Invoke();
+                return;
+            }
+
             if (chain.Count == 0)
             {
                 HasCrashed = true;
@@ -116,6 +163,7 @@ namespace BuildYourTrain.Gameplay
         {
             IsFailed = true;
             tapInput.enabled = false;
+            Bank(0);
             Failed?.Invoke();
         }
     }

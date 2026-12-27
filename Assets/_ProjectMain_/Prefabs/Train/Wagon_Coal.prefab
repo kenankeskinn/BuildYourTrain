@@ -78,6 +78,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.Wagon
   crateSlots: []
+  ironLoad: {fileID: 0}
+  displayName: "K\xF6m\xFCr"
+  iconClass: icon-coal
+  ironCapacity: 0
   fuelCapacity: 40
   length: 2.6
   halfWheelBase: 0.62

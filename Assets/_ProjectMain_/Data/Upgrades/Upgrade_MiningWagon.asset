@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9d455de4bf8194587b3a9b7176cf73, type: 3}
+  m_Name: Upgrade_MiningWagon
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.UpgradeDefinition
+  category: 4
+  displayName: Maden vagonu
+  effectName: "Demir s\u0131n\u0131r\u0131"
+  iconClass: icon-iron
+  levels:
+  - value: 2
+    goldCost: 0
+    ironCost: 0
+    note: 
+  - value: 4
+    goldCost: 200
+    ironCost: 3
+    note: Trene bir maden vagonu ekler

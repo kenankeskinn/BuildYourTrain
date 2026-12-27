@@ -10,6 +10,8 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private Transform ironLoad;
 
         [Header("Settings")]
+        [SerializeField] private string displayName;
+        [SerializeField] private string iconClass;
         [SerializeField] private int ironCapacity;
         [SerializeField] private float fuelCapacity;
         [SerializeField] private float length = 2.6f;
@@ -17,6 +19,8 @@ namespace BuildYourTrain.Gameplay
 
         private float speed;
 
+        public string DisplayName => displayName;
+        public string IconClass => iconClass;
         public float Length => length;
         public float Distance { get; private set; }
         public float FollowDistance { get; set; }
@@ -40,6 +44,11 @@ namespace BuildYourTrain.Gameplay
             return true;
         }
 
+        public BranchContent GetCrate(int index)
+        {
+            return crateSlots[index].Content;
+        }
+
         public bool TryLoadCrate(BranchContent crate)
         {
             foreach (ContentSlot slot in crateSlots)
@@ -52,6 +61,18 @@ namespace BuildYourTrain.Gameplay
             }
 
             return false;
+        }
+
+        public void Unload()
+        {
+            foreach (ContentSlot slot in crateSlots)
+            {
+                slot.Show(BranchContent.None);
+            }
+
+            CrateCount = 0;
+            IronCount = 0;
+            if (ironCapacity > 0) ShowIron();
         }
 
         public void Follow(TrackStreamer track, float locomotiveDistance, float locomotiveSpeed)
