@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace BuildYourTrain.Core.DataStructures
 {
@@ -44,15 +43,6 @@ namespace BuildYourTrain.Core.DataStructures
         public bool IsEmpty()
         {
             return length == 0;
-        }
-
-        public void PrintAllValues()
-        {
-            if (length == 0) throw new Exception("Ring Buffer is empty");
-
-            for (int i = 0; i < length; i++)
-                Debug.Log(arr[(frontIndex + i) % arr.Length]);
-            
         }
 
         public void Clear()
