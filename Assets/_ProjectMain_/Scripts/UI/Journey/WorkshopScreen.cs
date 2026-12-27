@@ -58,13 +58,15 @@ namespace BuildYourTrain.UI
         {
             definitions = new UpgradeDefinition[upgrades.Definitions.Count];
             cards = new VisualElement[definitions.Length];
+            int[] costs = new int[definitions.Length];
 
             for (int i = 0; i < definitions.Length; i++)
             {
                 definitions[i] = upgrades.Definitions[i];
+                costs[i] = GetNextCost(definitions[i]);
             }
 
-            new InsertionSort().Sort(definitions, (a, b) => GetNextCost(a).CompareTo(GetNextCost(b)));
+            new InsertionSort().Sort(definitions, costs);
 
             for (int i = 0; i < definitions.Length; i++)
             {

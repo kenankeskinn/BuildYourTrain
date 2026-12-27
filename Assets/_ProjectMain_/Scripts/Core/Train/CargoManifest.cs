@@ -43,7 +43,14 @@ namespace BuildYourTrain.Core
         public BranchContent[] ByValue()
         {
             BranchContent[] sorted = InPickupOrder();
-            new MergeSort().Sort(sorted, (a, b) => ValueOf(b).CompareTo(ValueOf(a)));
+            int[] keys = new int[sorted.Length];
+
+            for (int i = 0; i < sorted.Length; i++)
+            {
+                keys[i] = -ValueOf(sorted[i]);
+            }
+
+            new MergeSort().Sort(sorted, keys);
             return sorted;
         }
     }

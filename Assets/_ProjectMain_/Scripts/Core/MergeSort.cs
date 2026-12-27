@@ -4,32 +4,35 @@ namespace BuildYourTrain.Core
 {
     public class MergeSort
     {
-        public void Sort<T>(T[] arr, Comparison<T> comparison)
+        public void Sort<T>(T[] arr, int[] keys)
         {
-            Divide(arr, new T[arr.Length], 0, arr.Length, comparison);
+            Divide(arr, keys, new T[arr.Length], new int[keys.Length], 0, arr.Length);
         }
 
-        private void Divide<T>(T[] arr, T[] buffer, int start, int end, Comparison<T> comparison)
+        private void Divide<T>(T[] arr, int[] keys, T[] buffer, int[] keyBuffer, int start, int end)
         {
             if (end - start < 2) return;
 
             int middle = (start + end) / 2;
-            Divide(arr, buffer, start, middle, comparison);
-            Divide(arr, buffer, middle, end, comparison);
-            Merge(arr, buffer, start, middle, end, comparison);
+            Divide(arr, keys, buffer, keyBuffer, start, middle);
+            Divide(arr, keys, buffer, keyBuffer, middle, end);
+            Merge(arr, keys, buffer, keyBuffer, start, middle, end);
         }
 
-        private void Merge<T>(T[] arr, T[] buffer, int start, int middle, int end, Comparison<T> comparison)
+        private void Merge<T>(T[] arr, int[] keys, T[] buffer, int[] keyBuffer, int start, int middle, int end)
         {
             Array.Copy(arr, start, buffer, start, end - start);
+            Array.Copy(keys, start, keyBuffer, start, end - start);
 
             int left = start;
             int right = middle;
 
             for (int i = start; i < end; i++)
             {
-                bool takeLeft = left < middle && (right >= end || comparison(buffer[left], buffer[right]) <= 0);
-                arr[i] = takeLeft ? buffer[left++] : buffer[right++];
+                bool takeLeft = left < middle && (right >= end || keyBuffer[left] <= keyBuffer[right]);
+                int source = takeLeft ? left++ : right++;
+                arr[i] = buffer[source];
+                keys[i] = keyBuffer[source];
             }
         }
     }

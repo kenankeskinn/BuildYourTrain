@@ -10,7 +10,7 @@ namespace BuildYourTrain.Tests
         [TestCase(new[] { 5, 2, 9, 1, 5, 6 }, new[] { 1, 2, 5, 5, 6, 9 })]
         public void Sort_OrdersValues(int[] values, int[] expected)
         {
-            new MergeSort().Sort(values, (a, b) => a.CompareTo(b));
+            new MergeSort().Sort(values, (int[])values.Clone());
 
             Assert.That(values, Is.EqualTo(expected));
         }
@@ -20,7 +20,7 @@ namespace BuildYourTrain.Tests
         {
             string[] words = { "bb", "a", "cc", "d", "aa" };
 
-            new MergeSort().Sort(words, (a, b) => a.Length.CompareTo(b.Length));
+            new MergeSort().Sort(words, new[] { 2, 1, 2, 1, 2 });
 
             Assert.That(words, Is.EqualTo(new[] { "a", "d", "bb", "cc", "aa" }));
         }
