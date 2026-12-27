@@ -11,6 +11,15 @@
         <ui:VisualElement class="button__icon icon-arrow-right" picking-mode="Ignore" />
         <ui:Label text="Yola çık" picking-mode="Ignore" />
       </ui:Button>
+      <ui:Button name="scoresButton" class="button" text="Skor Tablosu" />
+    </ui:VisualElement>
+    <ui:VisualElement name="scores" class="scores">
+      <ui:VisualElement class="panel">
+        <ui:Label class="title scores__title" text="Skor Tablosu" />
+        <ui:Label class="detail scores__hint" text="Puan, teslim edilen yükün altın değeridir." />
+        <ui:VisualElement name="scoreRows" />
+        <ui:Button name="closeScoresButton" class="button button--primary scores__close" text="Kapat" />
+      </ui:VisualElement>
     </ui:VisualElement>
   </ui:VisualElement>
 </ui:UXML>

@@ -10,6 +10,13 @@ namespace BuildYourTrain.Tests
             BranchContent.CommonCrate, BranchContent.RareCrate, BranchContent.ValuableCrate, BranchContent.CommonCrate
         };
 
+        [TestCase(2, new[] { BranchContent.RareCrate, BranchContent.ValuableCrate })]
+        [TestCase(5, new[] { BranchContent.RareCrate, BranchContent.ValuableCrate, BranchContent.CommonCrate, BranchContent.CommonCrate })]
+        public void MostValuable_ReturnsTopCratesInDescendingValue(int limit, BranchContent[] expected)
+        {
+            Assert.That(new CargoManifest(Crates).MostValuable(limit), Is.EqualTo(expected));
+        }
+
         [Test]
         public void Gold_SumsCrateValues()
         {

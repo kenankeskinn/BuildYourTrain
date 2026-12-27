@@ -1,3 +1,5 @@
+using BuildYourTrain.Core.DataStructures;
+
 namespace BuildYourTrain.Core
 {
     public class CargoManifest
@@ -38,6 +40,21 @@ namespace BuildYourTrain.Core
         public BranchContent[] InPickupOrder()
         {
             return (BranchContent[])crates.Clone();
+        }
+
+        public BranchContent[] MostValuable(int limit)
+        {
+            var heap = new MinHeap<BranchContent>(limit + 1);
+
+            foreach (BranchContent crate in crates)
+            {
+                heap.Push(crate, ValueOf(crate));
+                if (heap.Count > limit) heap.Pop();
+            }
+
+            var result = new BranchContent[heap.Count];
+            for (int i = result.Length - 1; i >= 0; i--) result[i] = heap.Pop();
+            return result;
         }
 
         public BranchContent[] ByValue()
