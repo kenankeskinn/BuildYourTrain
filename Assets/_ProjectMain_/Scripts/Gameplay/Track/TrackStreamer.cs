@@ -12,6 +12,7 @@ namespace BuildYourTrain.Gameplay
         [SerializeField] private Camera viewCamera;
         [SerializeField] private TrackSegment[] segments;
         [SerializeField] private LevelDefinition level;
+        [SerializeField] private Transform station;
 
         [Header("Settings")]
         [SerializeField] private float firstSwitchDistance = 24f;
@@ -28,9 +29,11 @@ namespace BuildYourTrain.Gameplay
         public event Action<BranchContent> ContentReached;
 
         public LevelDefinition Level => level;
+        public float EndDistance => firstSwitchDistance + level.Forks.Count * TrackGeometry.SegmentLength;
 
         private void Awake()
         {
+            station.localPosition = new Vector3(0f, 0f, EndDistance);
             nextStartDistance = firstSwitchDistance;
             nextContentDistance = firstSwitchDistance + contentDistance;
 
@@ -57,7 +60,7 @@ namespace BuildYourTrain.Gameplay
 
         public void Advance(float distance)
         {
-            while (activeSegments.Front.value.EndDistance < distance - keepBehindDistance)
+            while (!activeSegments.IsEmpty() && activeSegments.Front.value.EndDistance < distance - keepBehindDistance)
             {
                 Append(activeSegments.Dequeue());
             }
@@ -123,9 +126,13 @@ namespace BuildYourTrain.Gameplay
 
         private void Append(TrackSegment segment)
         {
-            LevelDefinition.Fork fork = upcomingForks.Dequeue();
-            upcomingForks.Enqueue(fork);
-            segment.Place(nextStartDistance, nextSide, fork);
+            if (upcomingForks.IsEmpty())
+            {
+                segment.gameObject.SetActive(false);
+                return;
+            }
+
+            segment.Place(nextStartDistance, nextSide, upcomingForks.Dequeue());
             activeSegments.Enqueue(segment);
             nextStartDistance += TrackGeometry.SegmentLength;
             nextSide = nextSide == TrackSide.Left ? TrackSide.Right : TrackSide.Left;

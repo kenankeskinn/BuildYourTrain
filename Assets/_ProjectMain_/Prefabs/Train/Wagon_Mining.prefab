@@ -79,7 +79,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.Wagon
   crateSlots: []
   ironLoad: {fileID: 5332885363529530053}
-  ironCapacity: 6
+  displayName: Maden
+  iconClass: icon-iron
+  ironCapacity: 2
   fuelCapacity: 0
   length: 2.6
   halfWheelBase: 0.62

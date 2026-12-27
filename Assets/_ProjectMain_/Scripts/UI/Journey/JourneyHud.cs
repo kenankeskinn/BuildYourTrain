@@ -11,16 +11,22 @@ namespace BuildYourTrain.UI
         [SerializeField] private Journey journey;
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private GameObject levelFailed;
+        [SerializeField] private GameObject levelComplete;
 
         [Header("Settings")]
         [SerializeField] private float lowFuelRatio = 0.25f;
+        [SerializeField] private float resultDelay = 1.2f;
 
         private VisualElement fuel;
         private VisualElement fuelFill;
         private VisualElement iron;
         private VisualElement cargo;
+        private VisualElement armor;
+        private Label armorValue;
         private Label ironValue;
         private Label cargoValue;
+        private VisualElement routeDone;
+        private VisualElement routeTrain;
 
         private void OnEnable()
         {
@@ -31,19 +37,23 @@ namespace BuildYourTrain.UI
             cargo = root.Q("cargo");
             ironValue = root.Q<Label>("ironValue");
             cargoValue = root.Q<Label>("cargoValue");
-            root.Q("armor").style.display = DisplayStyle.None;
+            armor = root.Q("armor");
+            armorValue = root.Q<Label>("armorValue");
             root.Q("power").style.display = DisplayStyle.None;
-            root.Q(className: "route").style.display = DisplayStyle.None;
+            routeDone = root.Q("routeDone");
+            routeTrain = root.Q("routeTrain");
             root.Q<Button>("pauseButton").clicked += OpenPauseMenu;
 
             journey.CargoChanged += UpdateCounters;
             journey.Failed += ShowFailure;
+            journey.Completed += ScheduleResult;
         }
 
         private void OnDisable()
         {
             journey.CargoChanged -= UpdateCounters;
             journey.Failed -= ShowFailure;
+            journey.Completed -= ScheduleResult;
         }
 
         private void Start()
@@ -55,12 +65,16 @@ namespace BuildYourTrain.UI
         {
             fuelFill.style.width = Length.Percent(journey.FuelRatio * 100f);
             fuel.EnableInClassList("fuel--low", journey.FuelRatio <= lowFuelRatio);
+            routeDone.style.width = Length.Percent(journey.Progress * 100f);
+            routeTrain.style.left = Length.Percent(journey.Progress * 100f);
         }
 
         private void UpdateCounters()
         {
             ironValue.text = $"{journey.IronCount}/{journey.IronCapacity}";
             cargoValue.text = $"{journey.CrateCount}/{journey.CrateCapacity}";
+            armorValue.text = journey.Armor.ToString();
+            armor.style.display = journey.MaxArmor > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             iron.EnableInClassList("counter--lost", journey.IronCapacity == 0);
             cargo.EnableInClassList("counter--lost", journey.CrateCapacity == 0);
             cargo.EnableInClassList("cargo--full", journey.CrateCapacity > 0 && journey.CrateCount == journey.CrateCapacity);
@@ -68,7 +82,7 @@ namespace BuildYourTrain.UI
 
         private void OpenPauseMenu()
         {
-            if (journey.IsFailed) return;
+            if (journey.IsFailed || journey.IsCompleted) return;
 
             journey.Pause();
             pauseMenu.SetActive(true);
@@ -77,6 +91,16 @@ namespace BuildYourTrain.UI
         private void ShowFailure()
         {
             levelFailed.SetActive(true);
+        }
+
+        private void ScheduleResult()
+        {
+            Invoke(nameof(ShowResult), resultDelay);
+        }
+
+        private void ShowResult()
+        {
+            levelComplete.SetActive(true);
         }
     }
 }

@@ -117,7 +117,7 @@ Değerler Unity birimindedir (1 birim = 1 m). Modellerin önü +Z yönüne bakar
 - **Araçlar:** Pivot ray ekseninde, zemin seviyesindedir; araç ile ray aynı y değerine konur.
 - **Bağlantı noktaları:** Lokomotifte `Coupler_Back` z = -1,75; vagonlarda `Coupler_Front` z = +1,3 ve `Coupler_Back` z = -1,3. Lokomotif merkezi ile ilk vagon arası 3,05, vagonlar arası 2,6 birimdir.
 - **Hareketli parçalar:** Tekerlek dingilleri (`Wheels_*`) kendi merkezlerinden döner. Makas kolu (`Lever`) Z ekseninde sağa sola yatar.
-- **Yardımcı noktalar:** `SmokePoint` duman efekti içindir. Yük vagonundaki `Slot_0`–`Slot_3` kasa yerleridir.
+- **Yardımcı noktalar:** `SmokePoint` duman efekti içindir. Yük vagonundaki `Slot_0`–`Slot_3` kasa yerleridir; oyunda ilk üçü kullanılır.
 - **Vagon yükü:** Kömür ve maden vagonlarındaki `Load` nesnesi gizlenebilir veya ölçeklenebilir.
 - **Yön oku:** `Switch_Arrow` +Z yönünü gösterir; sağ ve sol için Y ekseninde döndürülür.
 - **İstasyon:** `Station_Platform` başlangıç pivotludur ve rayın sağına, x ≈ 1,7'ye konur. `Station_Building` rayın sağında Y ekseninde -90° döndürülerek raya baktırılır.
@@ -162,7 +162,7 @@ Geliştirme ve testte düşük ve orta seviye cihazları gözeten bir performans
 ## 4.2 Hareket Modeli
 
 - Tren tek ray üzerinde otomatik ilerler; oyuncu hız veya fren kontrolü yapmaz.
-- Hız her bölümün verisinde sabit olarak tanımlanır. Satın alınan yükseltmeler hızı artırmaz.
+- Yolculuk hızını motor seviyesi belirler. Hız artınca metre başına kömür tüketimi değişmez.
 - Vagonlar lokomotifin izini takip eder ve lokomotifin girdiği koldan geçer. Makas sonradan çevrilse de arkadaki vagonların yolu değişmez.
 - Çarpışma yalnızca lokomotif için hesaplanır.
 
@@ -227,7 +227,7 @@ Güçlendirmeler alınır alınmaz çalışır; güçlendirme butonu yoktur. Gir
 
 ### Uzun Vadeli İlerleme
 
-- Motoru yükselterek daha fazla vagon çekme.
+- Motoru yükselterek hızlanma, vagon yükseltmesiyle treni uzatma.
 - Yeni vagon tipleri açma ve trene ekleme.
 - Yakıt, şasi ve yük geliştirmeleri.
 - Yeni bölgeleri ve istasyonları açma.
@@ -312,13 +312,13 @@ Oyunda **üç adet toplanabilir kaynak türü** bulunur.
 - Yakıt, lokomotif deposu ve kömür vagonlarına kapasiteleri oranında dağılmış sayılır. Kömür vagonu koparsa içindeki pay gider.
 - Yolculuk deponun %60 dolu hâliyle başlar.
 - Yakıt göstergesi yolculuk başındaki dolu depoya göre çizilir; kömür vagonu kopunca hem yakıt hem doldurulabilecek üst sınır azalır.
-- Başlangıç değerleri: lokomotif 60, kömür vagonu 40, tüketim metrede 0,5, bir kömür +20. Başlangıç yakıtı bölümü bitirmeye yetmez; kömürlerin çoğu toplanmalıdır.
+- Başlangıç değerleri: lokomotif 60, kömür vagonu 40, tüketim metrede 0,5, bir kömür +25. Başlangıç yakıtı bölümü bitirmeye yetmez; kömürlerin çoğu toplanmalıdır.
 
 Süzülme süresi, hatayı düzeltme fırsatı verecek kadar uzun olmalıdır.
 
 ## 7.3 Demir — Geliştirme Malzemesi
 
-- Demir maden vagonunda taşınır; yük kasalarının yerini kullanmaz. Başlangıç kapasitesi 6'dır.
+- Demir maden vagonunda taşınır; yük kasalarının yerini kullanmaz. Başlangıç kapasitesi 3'tür.
 - Demir toplandıkça vagondaki yığın büyür. Kapasite dolduğunda yeni demir alınamaz.
 - Maden vagonu koparsa içindeki demir kaybedilir.
 - Yolculuk bitince, başarısız olsa bile, trende kalan demir kalıcı envantere eklenir.
@@ -326,7 +326,7 @@ Süzülme süresi, hatayı düzeltme fırsatı verecek kadar uzun olmalıdır.
 
 ## 7.4 Yük Kasası — Teslimat ve Altın
 
-- Yük kasaları yük vagonlarında taşınır; toplam kapasite takılı yük vagonlarına bağlıdır.
+- Yük kasaları yük vagonlarında taşınır; her yük vagonu 3 kasa taşır, toplam kapasite takılı yük vagonlarına bağlıdır.
 - Kasalar öndeki yük vagonundan başlayarak dolar.
 - Kapasite dolduğunda yeni kasa alınamaz.
 - Vagon koparsa içindeki kasalar kaybedilir.
@@ -356,7 +356,7 @@ Yük kasalarının **üç değer seviyesi** vardır (ör. sıradan, değerli, na
 
 ## 8.1 Tren Yapısı
 
-- **Lokomotif:** Yakıt tüketimini, darbe dayanımını ve trenin çekebileceği vagon sayısını belirler.
+- **Lokomotif:** Trenin hızını, yakıt deposunu ve darbe dayanımını belirler.
 - **Vagonlar:** Yük, yakıt veya özel fayda sağlar; aynı zamanda çarpışmalara karşı canın yerini tutar.
 
 Vagonlar trenin arkasına fiziksel olarak bağlanır. Yeni vagon eklendiğinde tren ekranda görünür biçimde uzar.
@@ -372,14 +372,14 @@ Vagonlar trenin arkasına fiziksel olarak bağlanır. Yeni vagon eklendiğinde t
 
 İlk MVP'de tüm vagon tiplerinin tamamlanması gerekmez. Yük vagonu ve bir destek vagonu ile başlamak yeterlidir.
 
-## 8.3 Vagon Sayısı ve Motor
+## 8.3 Motor ve Vagon Seviyeleri
 
-| Motor seviyesi | Takılabilecek vagon |
-|---|---|
-| 1 | 3 |
-| 2 | 4 |
-| 3 | 5 |
-| 4 | 6 |
+| Seviye | Motor: hız (m/sn) | Yük vagonu: sayı / kasa sınırı | Maden vagonu: sayı / demir sınırı |
+|---|---|---|---|
+| 1 | 8 | 1 / 2 | 1 / 2 |
+| 2 | 9 | 2 / 4 | 2 / 4 |
+| 3 | 10 | 3 / 6 | — |
+| 4 | 11 | — | — |
 
 Oyuncu 1 yük, 1 maden ve 1 kömür vagonuyla başlar. Takılı olmayan vagonlar depoda durur.
 
@@ -394,7 +394,8 @@ Bu yüzden **vagon sırası önemlidir:** oyuncu korumak istediği vagonu öne, 
 
 ## 8.5 Vagon Düzenleme
 
-- Oyuncu atölyede yeni vagon satın alabilir.
+- Oyuncu atölyede yük ve maden vagonlarını ayrı ayrı satın alabilir.
+- Vagon sırası atölyenin Vagonlar sekmesinde tutup sürükleyerek değiştirilir; ilk kopacak vagon işaretlenir ve sıra kaydedilir.
 - Depodaki vagonu trene takabilir, takılı vagonu depoya alabilir ve sırayı değiştirebilir.
 - Takma, çıkarma ve sıralama işlemleri Undo/Redo ile geri alınabilir. Satın alma geri alınmaz.
 - Vagon düzeni değiştiğinde takip mesafeleri ve görsel bağlantılar yeniden hesaplanır.
@@ -420,13 +421,15 @@ Kalıcı geliştirmeler istasyondaki atölyede yapılır ve sonraki bölümlerde
 
 | Kategori | Örnek geliştirme | Etkisi |
 |---|---|---|
-| Motor | Gelişmiş pistonlar | Çekme gücü artar; bir vagon daha takılabilir |
+| Motor | Gelişmiş pistonlar | Tren hızlanır; metre başına kömür tüketimi değişmez |
+| Yük vagonu | Ek yük vagonu | Trene bir yük vagonu eklenir; kasa sınırı 2 artar |
+| Maden vagonu | Ek maden vagonu | Trene bir maden vagonu eklenir; demir sınırı 2 artar |
 | Kazan | Verimli kazan | Kömür tüketimi azalır veya yakıt kapasitesi artar |
-| Şasi | Güçlendirilmiş gövde | Bölüm başına vagon kaybetmeden karşılanan darbe sayısı artar |
+| Şasi | Güçlendirilmiş gövde | Vagon kaybetmeden karşılanan darbe sayısı artar; her darbe bir seviyeyi kalıcı olarak kırar, yeniden satın alınır |
 | Yük Sistemi | Genişletilmiş yük alanı | Her yük vagonu daha fazla kasa taşır |
 | Vagon Üretimi | Yeni vagon modelleri | Yeni taşıma veya savunma işlevleri açılır |
 
-Hiçbir yükseltme tren hızını artırmaz.
+Tren hızını yalnızca motor yükseltmesi artırır.
 
 ## 9.2 Geliştirme Kuralları
 
@@ -493,7 +496,7 @@ Bir çarpışmada koruma şu sırayla uygulanır:
 1. Turbo aktifse engel parçalanır.
 2. Koruma kalkanı varsa darbeyi karşılar.
 3. En arkadaki vagon zırhlıysa ve hakkını kullanmadıysa darbeyi emer.
-4. Şasi darbe hakkı varsa bir hak harcanır.
+4. Şasi darbe hakkı varsa bir şasi seviyesi kalıcı olarak kırılır.
 5. Zamanı Geri Sarma aktifse tren geri sarılır ve güçlendirme biter.
 6. Aksi hâlde en arkadaki vagon kopar.
 7. Vagon yoksa bölüm başarısız olur.
@@ -943,7 +946,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 | Art arda çatallar okunmaz | Yanlış kol seçilir | Yön oku, net kol içerikleri, yeterli makas aralığı |
 | Tek hareket tekrara düşer | Oyun çabuk sıkar | Özel makaslar, yeni engeller ve güçlendirmelerle çeşitlendirmek |
 | Vagon kaybı fazla cezalandırır | Oyuncu oyunu bırakır | Darbe sonrası dokunulmazlık, zırh ve şasi hakları |
-| Motor yükseltmesi küçük hissedilir | İlerleme motivasyonu düşer | Her seviyede yeni vagonu görünür bir animasyonla takmak |
+| Yükseltmeler küçük hissedilir | İlerleme motivasyonu düşer | Motor hızını belirgin artırmak, yeni vagonu görünür bir animasyonla takmak |
 | Bölümler birbirine benzer | Tekrar oynama isteği azalır | Biyom, dizilim ve engelleri kontrollü biçimde çeşitlendirmek |
 | Ekonomi karmaşıklaşır | Oyuncu neyi neden topladığını anlayamaz | Üç kaynak sınırını korumak |
 | Mobil performans düşer | Akıcılık bozulur | Object Pool, sade materyal ve geometri, Profiler testi |
@@ -982,7 +985,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 4. Çarpışmada en arkadaki vagon kopar; vagonsuz çarpışma bölümü bitirir.
 5. Kömürsüz tren süzülüp durur.
 6. Güçlendirmeler alınır alınmaz çalışır.
-7. Motor çekme gücüdür; hız bölüme göre sabittir.
+7. Motor hızı artırır, kömür tüketimini değiştirmez; vagon sayısı ayrı bir yükseltmedir.
 8. İlk dikey dilim bir biyom ve üç kısa bölümden oluşur.
 9. Model kapsamı 31 temel model ve 9 lokomotif yükseltme parçasıdır: oynanış nesnelerinin tamamı ve Yeşil Vadi (bkz. 2.5).
 10. Modeller tek renk paleti dokusunu ve tek materyali paylaşır (bkz. 2.4).

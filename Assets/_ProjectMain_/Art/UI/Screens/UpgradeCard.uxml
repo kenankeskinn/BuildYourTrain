@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:VisualElement class="upgrade">
+    <ui:VisualElement name="icon" class="upgrade__icon" />
+    <ui:VisualElement class="grow">
+      <ui:VisualElement class="row">
+        <ui:Label name="name" class="upgrade__name" text="Kazan" />
+        <ui:Label name="level" class="upgrade__level" text="Seviye 1/4" />
+      </ui:VisualElement>
+      <ui:Label name="effect" class="upgrade__effect" text="Yakıt deposu 60 → 80" />
+      <ui:Label name="note" class="upgrade__note" text="" />
+    </ui:VisualElement>
+    <ui:Button name="buyButton" class="button upgrade__buy">
+      <ui:VisualElement name="cost" picking-mode="Ignore">
+        <ui:VisualElement class="row" picking-mode="Ignore">
+          <ui:VisualElement class="upgrade__coin icon-gold" picking-mode="Ignore" />
+          <ui:Label name="goldCost" class="upgrade__price" text="100" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="row" picking-mode="Ignore">
+          <ui:VisualElement class="upgrade__coin icon-iron" picking-mode="Ignore" />
+          <ui:Label name="ironCost" class="upgrade__price" text="2" picking-mode="Ignore" />
+        </ui:VisualElement>
+      </ui:VisualElement>
+      <ui:Label name="maxed" text="En üst" picking-mode="Ignore" />
+    </ui:Button>
+  </ui:VisualElement>
+</ui:UXML>

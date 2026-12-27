@@ -16,10 +16,16 @@ namespace BuildYourTrain.Gameplay
         }
 
         [Header("Settings")]
+        [SerializeField] private int number = 1;
         [SerializeField] private string displayName;
         [SerializeField] private Fork[] forks;
+        [SerializeField] private string arrivalTitle = "Köprübaşı'na vardın";
+        [SerializeField] private int completionReward = 100;
 
+        public int Number => number;
         public string DisplayName => displayName;
+        public string ArrivalTitle => arrivalTitle;
+        public int CompletionReward => completionReward;
         public IReadOnlyList<Fork> Forks => forks;
     }
 }

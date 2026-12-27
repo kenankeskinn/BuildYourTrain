@@ -6,7 +6,7 @@
       <ui:ScrollView class="panel__scroll" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Hidden">
         <ui:VisualElement class="header">
           <ui:VisualElement class="header__text">
-            <ui:Label class="title" text="Köprübaşı'na vardın" />
+            <ui:Label name="title" class="title" text="Köprübaşı'na vardın" />
             <ui:VisualElement class="row gold">
               <ui:VisualElement class="gold__icon icon-gold" />
               <ui:Label name="goldValue" class="gold__value" text="380" />
@@ -24,34 +24,9 @@
               <ui:Button name="sortByOrder" class="sort__option" text="Toplanma" />
             </ui:VisualElement>
           </ui:VisualElement>
-          <ui:VisualElement class="crates">
-            <ui:VisualElement class="crate">
-              <ui:VisualElement class="crate__icon icon-crate-rare" />
-              <ui:Label class="crate__name" text="1 nadir" />
-              <ui:VisualElement class="row">
-                <ui:VisualElement class="crate__coin icon-gold" />
-                <ui:Label class="crate__gold" text="120" />
-              </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement class="crate">
-              <ui:VisualElement class="crate__icon icon-crate-valuable" />
-              <ui:Label class="crate__name" text="2 değerli" />
-              <ui:VisualElement class="row">
-                <ui:VisualElement class="crate__coin icon-gold" />
-                <ui:Label class="crate__gold" text="100" />
-              </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement class="crate">
-              <ui:VisualElement class="crate__icon icon-crate-common" />
-              <ui:Label class="crate__name" text="3 sıradan" />
-              <ui:VisualElement class="row">
-                <ui:VisualElement class="crate__coin icon-gold" />
-                <ui:Label class="crate__gold" text="60" />
-              </ui:VisualElement>
-            </ui:VisualElement>
-          </ui:VisualElement>
+          <ui:VisualElement name="crates" class="crates" />
         </ui:VisualElement>
-        <ui:VisualElement class="divider" />
+        <ui:VisualElement name="goalsDivider" class="divider" />
         <ui:VisualElement name="goals">
           <ui:VisualElement class="goal">
             <ui:VisualElement class="goal__icon icon-check" />
@@ -72,21 +47,21 @@
           <ui:VisualElement class="tally">
             <ui:VisualElement class="tally__icon icon-iron" />
             <ui:VisualElement class="grow">
-              <ui:Label class="tally__value" text="+24" />
+              <ui:Label name="ironTally" class="tally__value" text="+24" />
               <ui:Label class="tally__name" text="Demir" />
             </ui:VisualElement>
           </ui:VisualElement>
           <ui:VisualElement class="tally">
             <ui:VisualElement class="tally__icon icon-wagon" />
             <ui:VisualElement class="grow">
-              <ui:Label class="tally__value" text="1" />
+              <ui:Label name="wagonTally" class="tally__value" text="1" />
               <ui:Label class="tally__name" text="Kopan vagon" />
             </ui:VisualElement>
           </ui:VisualElement>
           <ui:VisualElement class="tally">
             <ui:VisualElement class="tally__icon icon-crate-common" />
             <ui:VisualElement class="grow">
-              <ui:Label class="tally__value" text="2" />
+              <ui:Label name="crateTally" class="tally__value" text="2" />
               <ui:Label class="tally__name" text="Kayıp kasa" />
             </ui:VisualElement>
           </ui:VisualElement>
@@ -102,9 +77,9 @@
           <ui:Label text="Sonraki bölüm" picking-mode="Ignore" />
         </ui:Button>
         <ui:VisualElement class="row">
-          <ui:Button name="workshopButton" class="button button--split">
+          <ui:Button name="workshopButton" class="button button--primary button--split button--last">
             <ui:VisualElement class="button__icon icon-workshop" picking-mode="Ignore" />
-            <ui:Label text="Atölye" picking-mode="Ignore" />
+            <ui:Label text="Atölyeye geç" picking-mode="Ignore" />
           </ui:Button>
           <ui:Button name="replayButton" class="button button--split button--last">
             <ui:VisualElement class="button__icon icon-restart" picking-mode="Ignore" />

@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf9d455de4bf8194587b3a9b7176cf73, type: 3}
+  m_Name: Upgrade_Chassis
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.UpgradeDefinition
+  category: 2
+  displayName: "\u015Easi"
+  effectName: "Darbe hakk\u0131"
+  iconClass: icon-armor
+  levels:
+  - value: 0
+    goldCost: 0
+    ironCost: 0
+    note: 
+  - value: 1
+    goldCost: 120
+    ironCost: 3
+    note: "Her \xE7arpmada bir seviye k\u0131r\u0131l\u0131r"
+  - value: 2
+    goldCost: 300
+    ironCost: 5
+    note: "Her \xE7arpmada bir seviye k\u0131r\u0131l\u0131r"
+  - value: 3
+    goldCost: 600
+    ironCost: 9
+    note: "Her \xE7arpmada bir seviye k\u0131r\u0131l\u0131r"
