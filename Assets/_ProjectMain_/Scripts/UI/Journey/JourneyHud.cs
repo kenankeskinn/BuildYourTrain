@@ -18,6 +18,11 @@ namespace BuildYourTrain.UI
         [Header("Settings")]
         [SerializeField] private float lowFuelRatio = 0.25f;
         [SerializeField] private float resultDelay = 1.2f;
+        [SerializeField] private float rewindPulseInterval = 0.45f;
+
+        private Button rewindButton;
+        private VisualElement rewindDim;
+        private VisualElement rewindTime;
 
         private VisualElement fuel;
         private VisualElement fuelFill;
@@ -33,10 +38,17 @@ namespace BuildYourTrain.UI
         private Label powerTime;
         private VisualElement routeDone;
         private VisualElement routeTrain;
+        private VisualElement special;
+        private VisualElement specialLeft;
+        private VisualElement specialRight;
+        private TrackSegment shownSpecial;
 
         private void OnEnable()
         {
             VisualElement root = document.rootVisualElement;
+            special = root.Q("special");
+            specialLeft = root.Q("specialLeft");
+            specialRight = root.Q("specialRight");
             fuel = root.Q("fuel");
             fuelFill = root.Q("fuelFill");
             iron = root.Q("iron");
@@ -45,6 +57,10 @@ namespace BuildYourTrain.UI
             cargoValue = root.Q<Label>("cargoValue");
             armor = root.Q("armor");
             armorValue = root.Q<Label>("armorValue");
+            rewindButton = root.Q<Button>("rewindButton");
+            rewindDim = root.Q("rewindDim");
+            rewindTime = root.Q("rewindTime");
+            rewindButton.clicked += journey.UseRewind;
             power = root.Q("power");
             powerFill = root.Q("powerFill");
             powerName = root.Q<Label>("powerName");
@@ -68,6 +84,39 @@ namespace BuildYourTrain.UI
             journey.Completed -= ScheduleResult;
         }
 
+        private void UpdateSpecialSwitch()
+        {
+            TrackSegment segment = journey.SpecialSegment;
+
+            if (segment != shownSpecial)
+            {
+                shownSpecial = segment;
+                special.style.display = segment == null ? DisplayStyle.None : DisplayStyle.Flex;
+                if (segment != null) ShowSpecialIcons(segment.Fork);
+            }
+
+            if (segment == null) return;
+
+            specialLeft.EnableInClassList("special__side--selected", segment.Side == TrackSide.Left);
+            specialRight.EnableInClassList("special__side--selected", segment.Side == TrackSide.Right);
+        }
+
+        private void ShowSpecialIcons(LevelDefinition.Fork fork)
+        {
+            for (int i = 0; i < fork.ContentCount; i++)
+            {
+                SetIcon(specialLeft[i], fork.GetContent(TrackSide.Left, i));
+                SetIcon(specialRight[i], fork.GetContent(TrackSide.Right, i));
+            }
+        }
+
+        private void SetIcon(VisualElement icon, BranchContent content)
+        {
+            icon.ClearClassList();
+            icon.AddToClassList("special__icon");
+            icon.AddToClassList(ContentIcons.GetClass(content));
+        }
+
         private void Start()
         {
             UpdateCounters();
@@ -75,11 +124,26 @@ namespace BuildYourTrain.UI
 
         private void Update()
         {
+            UpdateSpecialSwitch();
             fuelFill.style.width = Length.Percent(journey.FuelRatio * 100f);
             fuel.EnableInClassList("fuel--low", journey.FuelRatio <= lowFuelRatio);
             routeDone.style.width = Length.Percent(journey.Progress * 100f);
             routeTrain.style.left = Length.Percent(journey.Progress * 100f);
             if (powerUps.Duration > 0f) UpdatePowerTime();
+            UpdateRewind();
+        }
+
+        private void UpdateRewind()
+        {
+            bool isOffered = journey.IsRewindOffered;
+            rewindDim.style.display = isOffered ? DisplayStyle.Flex : DisplayStyle.None;
+            rewindButton.EnableInClassList("rewind--offer", isOffered);
+            if (isOffered) rewindTime.style.width = Length.Percent(journey.RewindOfferRatio * 100f);
+
+            bool canRewind = journey.CanRewind;
+            rewindButton.SetEnabled(canRewind);
+            bool isPulsing = canRewind && Mathf.Repeat(Time.unscaledTime, rewindPulseInterval * 2f) < rewindPulseInterval;
+            rewindButton.EnableInClassList("rewind--pulse", isPulsing);
         }
 
         private void UpdatePowerTime()
@@ -91,12 +155,13 @@ namespace BuildYourTrain.UI
         private void ShowPowerUp()
         {
             BranchContent active = powerUps.Active;
-            power.style.display = active == BranchContent.None ? DisplayStyle.None : DisplayStyle.Flex;
+            bool isRewind = active == BranchContent.Rewind;
+            rewindButton.style.display = isRewind ? DisplayStyle.Flex : DisplayStyle.None;
+            power.style.display = active == BranchContent.None || isRewind ? DisplayStyle.None : DisplayStyle.Flex;
             power.EnableInClassList("power--turbo", active == BranchContent.Turbo);
             power.EnableInClassList("power--magnet", active == BranchContent.Magnet);
             power.EnableInClassList("power--shield", active == BranchContent.Shield);
             power.EnableInClassList("power--cargo", active == BranchContent.CargoGuard);
-            power.EnableInClassList("power--rewind", active == BranchContent.Rewind);
             power.EnableInClassList("power--ending", powerUps.IsEnding);
             powerName.text = GetName(active);
             powerTime.text = "Hazır";
@@ -129,7 +194,7 @@ namespace BuildYourTrain.UI
 
         private void OpenPauseMenu()
         {
-            if (journey.IsFailed || journey.IsCompleted) return;
+            if (journey.IsFailed || journey.IsCompleted || journey.IsRewindOffered) return;
 
             journey.Pause();
             pauseMenu.SetActive(true);

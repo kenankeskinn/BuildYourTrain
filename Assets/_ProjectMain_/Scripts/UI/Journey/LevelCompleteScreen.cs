@@ -36,13 +36,12 @@ namespace BuildYourTrain.UI
 
             root.Q("goals").style.display = DisplayStyle.None;
             root.Q("goalsDivider").style.display = DisplayStyle.None;
-            root.Q("unlock").style.display = DisplayStyle.None;
-            root.Q("nextButton").style.display = DisplayStyle.None;
-            root.Q("replayButton").style.display = DisplayStyle.None;
+            root.Q("unlock").style.display = journey.HasOpenedLine ? DisplayStyle.Flex : DisplayStyle.None;
 
             sortByValue.clicked += ShowByValue;
             sortByOrder.clicked += ShowByOrder;
             root.Q<Button>("workshopButton").clicked += OpenWorkshop;
+            root.Q<Button>("mapButton").clicked += journey.OpenMap;
 
             ShowByValue();
         }

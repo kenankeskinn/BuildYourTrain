@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36815eb9b1307a54780b1aefc546b85f, type: 3}
+  m_Name: RailMap
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.RailMap
+  stations:
+  - name: "Ye\u015Filova"
+    arrivalTitle: "Ye\u015Filova'ya vard\u0131n"
+    position: {x: 66, y: 85}
+  - name: "K\xF6pr\xFCba\u015F\u0131"
+    arrivalTitle: "K\xF6pr\xFCba\u015F\u0131'na vard\u0131n"
+    position: {x: 24, y: 60}
+  - name: "De\u011Firmen\xF6n\xFC"
+    arrivalTitle: "De\u011Firmen\xF6n\xFC'ne vard\u0131n"
+    position: {x: 74, y: 45}
+  - name: "Bozk\u0131r"
+    arrivalTitle: "Bozk\u0131r'a vard\u0131n"
+    position: {x: 26, y: 20}
+  - name: "Da\u011F Ge\xE7idi"
+    arrivalTitle: "Da\u011F Ge\xE7idi'ne vard\u0131n"
+    position: {x: 76, y: 13}
+  lines:
+  - level: {fileID: 11400000, guid: a956c04f452f4904f818ead879757390, type: 2}
+    first: 0
+    second: 1
+  - level: {fileID: 11400000, guid: 69c24b120f1fe0640aea3b5ed96f5f5b, type: 2}
+    first: 1
+    second: 2
+  - level: {fileID: 11400000, guid: 72b5ef25de49c894c8c5964ddb5fb7b9, type: 2}
+    first: 2
+    second: 0
+  - level: {fileID: 0}
+    first: 1
+    second: 3
+  - level: {fileID: 0}
+    first: 2
+    second: 4
+  - level: {fileID: 0}
+    first: 3
+    second: 4

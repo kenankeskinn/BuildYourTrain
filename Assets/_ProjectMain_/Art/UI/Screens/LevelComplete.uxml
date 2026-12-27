@@ -70,20 +70,16 @@
       <ui:VisualElement class="actions">
         <ui:VisualElement name="unlock" class="unlock">
           <ui:VisualElement class="unlock__icon icon-unlock" />
-          <ui:Label text="3. bölüm açıldı" />
+          <ui:Label text="Haritada yeni hat açıldı" />
         </ui:VisualElement>
-        <ui:Button name="nextButton" class="button button--primary">
-          <ui:VisualElement class="button__icon icon-arrow-right" picking-mode="Ignore" />
-          <ui:Label text="Sonraki bölüm" picking-mode="Ignore" />
-        </ui:Button>
         <ui:VisualElement class="row">
-          <ui:Button name="workshopButton" class="button button--primary button--split button--last">
+          <ui:Button name="workshopButton" class="button button--primary button--split">
             <ui:VisualElement class="button__icon icon-workshop" picking-mode="Ignore" />
-            <ui:Label text="Atölyeye geç" picking-mode="Ignore" />
+            <ui:Label text="Atölye" picking-mode="Ignore" />
           </ui:Button>
-          <ui:Button name="replayButton" class="button button--split button--last">
-            <ui:VisualElement class="button__icon icon-restart" picking-mode="Ignore" />
-            <ui:Label text="Tekrar oyna" picking-mode="Ignore" />
+          <ui:Button name="mapButton" class="button button--split button--last result__map">
+            <ui:VisualElement class="button__icon icon-map" picking-mode="Ignore" />
+            <ui:Label text="Harita" picking-mode="Ignore" />
           </ui:Button>
         </ui:VisualElement>
       </ui:VisualElement>

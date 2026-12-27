@@ -182,7 +182,7 @@ Güçlendirmeler alınır alınmaz çalışır; güçlendirme butonu yoktur. Gir
 - Seçili yön makasın üzerinde okla gösterilir ve oyuncu değiştirene kadar aynı kalır.
 - Lokomotif makasa çok yaklaştığında makas kilitlenir; kilit görsel olarak belli edilir.
 - Kollardaki kaynak ve engeller önceden görünür.
-- Ara sıra daha uzun kollu **özel makaslar** gelir; kolların ne sunduğu büyük ikonlarla gösterilir (ör. çok kaynaklı uzun yol ya da az kömür harcatan kısa yol).
+- Ara sıra daha uzun kollu **özel makaslar** gelir; her kolda art arda üç içerik bulunur. Makasa yaklaşırken kolların ne sunduğu ekranın altında büyük ikonlarla, seçili kol vurgulanarak gösterilir (ör. güvenli ve kömürlü kol ya da değerli kasalı ama engelli kol).
 
 ## 4.5 Kontrol Tasarım İlkeleri
 
@@ -461,7 +461,7 @@ Geçici güçlendirmeler ray üzerinden toplanır ve **alınır alınmaz çalı�
 | Turbo Buhar | Kısa süre hızlanır ve önündeki engelleri parçalar | Bitince kısa bir koruma süresi verilir |
 | Mıknatıs | Seçilmeyen koldaki kaynakları da çeker | Kapasite sınırını kaldırmaz |
 | Koruma Kalkanı | Bir çarpışmayı engeller | Kullanılana kadar veya süresi dolana kadar kalır |
-| Zamanı Geri Sarma | Vagon koparan veya bölümü bitiren çarpışmada treni son birkaç saniyenin başına döndürür | Bir kez çalışır; kopan vagon ve yükü geri gelir |
+| Zamanı Geri Sarma | Oyuncu düğmeye dokununca treni son birkaç saniyenin başına döndürür | Bir kez çalışır. Vagon koparacak veya bölümü bitirecek çarpışmada oyun 3 sn durur ve düğme ortaya gelir; dokunulmazsa darbe uygulanır |
 | Yük Koruması | Süre boyunca kopan vagonun yükü güvene alınır ve istasyonda teslim edilir | Son vagon doluyken değerlidir |
 
 Süreler: Turbo 4 sn (hız ×1,5), Mıknatıs 8 sn, Koruma Kalkanı 15 sn, Yük Koruması 12 sn. Zamanı Geri Sarma kullanılana kadar bekler ve treni en fazla 3,5 saniye geri götürür.
@@ -499,7 +499,7 @@ Bir çarpışmada koruma şu sırayla uygulanır:
 2. Koruma kalkanı varsa darbeyi karşılar.
 3. En arkadaki vagon zırhlıysa ve hakkını kullanmadıysa darbeyi emer.
 4. Şasi darbe hakkı varsa bir şasi seviyesi kalıcı olarak kırılır.
-5. Zamanı Geri Sarma aktifse tren geri sarılır ve güçlendirme biter.
+5. Zamanı Geri Sarma hazırsa oyuncuya 3 sn süre verilir; dokunursa tren geri sarılır ve güçlendirme biter, dokunmazsa güçlendirme saklanır.
 6. Aksi hâlde en arkadaki vagon kopar.
 7. Vagon yoksa bölüm başarısız olur.
 
@@ -538,6 +538,9 @@ Bölümler düz bir liste değil, istasyonları birbirine bağlayan dallanan bir
 
 - Açık hatlarla ulaşılabilen istasyonlar aydınlık, diğerleri soluk görünür.
 - Bir istasyon seçildiğinde oraya giden en kısa rota çizilir.
+- "Yola çık" rotadaki ilk hattın bölümünü başlatır; tren vardığı istasyonda kalır ve sonraki rota oradan hesaplanır.
+- Bir bölüm ilk kez bitirildiğinde sıradaki hat açılır.
+- İlk sürümde üç hat (Yeşilova, Köprübaşı, Değirmenönü) oynanabilir; Bozkır ve Dağ Geçidi soluk görünür.
 
 ### Skor tablosu
 
@@ -705,7 +708,7 @@ En yakın zamanlı olay Heap'in tepesinde tutulur. Geçersiz kalan olaylar (ör.
 - `StationGraph`
 - `RoutePlanner`: BFS ile ulaşılabilen istasyonları, Dijkstra ile en kısa rotayı bulur.
 
-BFS kuyruk olarak `Queue`, Dijkstra öncelik kuyruğu olarak `MinHeap` kullanır; `MinHeap` öncelik güncellemeyi desteklemelidir.
+BFS kuyruk olarak `Queue`, Dijkstra öncelik kuyruğu olarak `MinHeap` kullanır; daha kısa bir yol bulunduğunda istasyon heap'e yeniden eklenir, ziyaret edilmiş istasyonun eski kaydı atlanır.
 
 **Karmaşıklık hedefi:** BFS O(V + E); Dijkstra O((V + E) log V). Hız, testte üretilen 200 istasyon ve 600 hatlık haritayla ölçülür (hedef 1 ms altı).
 

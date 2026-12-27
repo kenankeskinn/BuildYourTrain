@@ -33,13 +33,35 @@
       <ui:VisualElement class="power__icon power__magnet icon-magnet" picking-mode="Ignore" />
       <ui:VisualElement class="power__icon power__shield icon-shield" picking-mode="Ignore" />
       <ui:VisualElement class="power__icon power__cargo icon-cargo-guard" picking-mode="Ignore" />
-      <ui:VisualElement class="power__icon power__rewind icon-rewind" picking-mode="Ignore" />
       <ui:Label name="powerName" class="power__name" text="Mıknatıs" picking-mode="Ignore" />
       <ui:Label name="powerTime" class="power__time" text="6 sn" picking-mode="Ignore" />
       <ui:VisualElement class="power__bar" picking-mode="Ignore">
         <ui:VisualElement name="powerFill" class="power__fill" picking-mode="Ignore" />
       </ui:VisualElement>
     </ui:VisualElement>
+    <ui:VisualElement name="special" class="special" picking-mode="Ignore">
+      <ui:VisualElement name="specialLeft" class="special__side" picking-mode="Ignore">
+        <ui:VisualElement class="special__icon" picking-mode="Ignore" />
+        <ui:VisualElement class="special__icon" picking-mode="Ignore" />
+        <ui:VisualElement class="special__icon" picking-mode="Ignore" />
+      </ui:VisualElement>
+      <ui:VisualElement name="specialRight" class="special__side" picking-mode="Ignore">
+        <ui:VisualElement class="special__icon" picking-mode="Ignore" />
+        <ui:VisualElement class="special__icon" picking-mode="Ignore" />
+        <ui:VisualElement class="special__icon" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="rewindDim" class="rewind-dim">
+      <ui:Label class="rewind-dim__title" text="Çarpışma!" picking-mode="Ignore" />
+      <ui:Label class="rewind-dim__text" text="Hasar almadan geri sar" picking-mode="Ignore" />
+      <ui:VisualElement class="rewind-dim__bar" picking-mode="Ignore">
+        <ui:VisualElement name="rewindTime" class="rewind-dim__fill" picking-mode="Ignore" />
+      </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:Button name="rewindButton" class="rewind">
+      <ui:VisualElement class="rewind__icon icon-rewind" picking-mode="Ignore" />
+      <ui:Label class="rewind__label" text="Dokun: Geri Sar" picking-mode="Ignore" />
+    </ui:Button>
     <ui:VisualElement class="route" picking-mode="Ignore">
       <ui:VisualElement class="route__line" picking-mode="Ignore">
         <ui:VisualElement name="routeDone" class="route__done" picking-mode="Ignore" />

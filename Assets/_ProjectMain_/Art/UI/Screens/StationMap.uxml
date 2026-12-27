@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+  <ui:Style src="../Styles/Theme.uss" />
+  <ui:Style src="StationMap.uss" />
+  <ui:VisualElement name="stationMap" class="screen map">
+    <ui:Label class="title map__title" text="İstasyon Haritası" />
+    <ui:VisualElement name="canvas" class="map__canvas" />
+    <ui:VisualElement class="map__sheet">
+      <ui:Label name="stationName" class="title" text="Köprübaşı" />
+      <ui:Label name="routeInfo" class="detail map__route" text="1. bölüm, 432 m" />
+      <ui:Button name="departButton" class="button button--primary">
+        <ui:VisualElement class="button__icon icon-arrow-right" picking-mode="Ignore" />
+        <ui:Label text="Yola çık" picking-mode="Ignore" />
+      </ui:Button>
+    </ui:VisualElement>
+  </ui:VisualElement>
+</ui:UXML>

@@ -17,39 +17,75 @@ MonoBehaviour:
   forks:
   - left: 3
     right: 2
+    moreLeft: 
+    moreRight: 
   - left: 6
     right: 1
+    moreLeft: 
+    moreRight: 
   - left: 2
     right: 3
+    moreLeft: 
+    moreRight: 
   - left: 1
     right: 7
+    moreLeft: 
+    moreRight: 
   - left: 10
     right: 8
+    moreLeft: 
+    moreRight: 
   - left: 1
     right: 2
+    moreLeft: 
+    moreRight: 
   - left: 4
     right: 1
+    moreLeft: 
+    moreRight: 
   - left: 6
     right: 3
+    moreLeft: 
+    moreRight: 
   - left: 11
     right: 12
+    moreLeft: 
+    moreRight: 
   - left: 8
     right: 1
+    moreLeft: 
+    moreRight: 
   - left: 5
     right: 7
+    moreLeft: 
+    moreRight: 
   - left: 13
     right: 6
+    moreLeft: 
+    moreRight: 
   - left: 2
     right: 1
+    moreLeft: 
+    moreRight: 
   - left: 7
     right: 1
+    moreLeft: 
+    moreRight: 
   - left: 9
     right: 1
+    moreLeft: 
+    moreRight: 
   - left: 6
     right: 4
+    moreLeft: 
+    moreRight: 
   - left: 1
     right: 8
+    moreLeft: 
+    moreRight: 
   - left: 7
     right: 1
-  arrivalTitle: "K\xF6pr\xFCba\u015F\u0131'na vard\u0131n"
+    moreLeft: 
+    moreRight: 
   completionReward: 100
+  speedBonus: 0

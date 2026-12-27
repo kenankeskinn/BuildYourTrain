@@ -19,7 +19,7 @@ namespace BuildYourTrain.UI
             root.Q<Label>("wagonsLost").text = journey.WagonsLost.ToString();
             root.Q<Label>("cratesLost").text = journey.CratesLost.ToString();
             root.Q("workshopButton").style.display = DisplayStyle.None;
-            root.Q("mapButton").style.display = DisplayStyle.None;
+            root.Q<Button>("mapButton").clicked += journey.OpenMap;
             root.Q<Button>("retryButton").clicked += journey.Restart;
         }
     }

@@ -147,7 +147,7 @@ namespace BuildYourTrain.Gameplay
 
         public int GetCrateCapacity()
         {
-            int capacity = 0;
+            int capacity = securedCrates.Count;
 
             for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
             {
@@ -159,7 +159,7 @@ namespace BuildYourTrain.Gameplay
 
         public int GetIronCapacity()
         {
-            int capacity = 0;
+            int capacity = securedIron;
 
             for (DLNode<Wagon> node = wagons.Head; node != null; node = node.next)
             {
