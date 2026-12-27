@@ -32,6 +32,73 @@
     opacity: 0.4;
 }
 
+.scores {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    padding: 48px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(30, 42, 62, 0.55);
+}
+
+.scores__title,
+.scores__hint {
+    -unity-text-align: middle-center;
+}
+
+.scores__hint {
+    margin: 8px 0 24px 0;
+}
+
+.score {
+    flex-direction: row;
+    align-items: center;
+    height: 80px;
+    padding: 0 20px;
+    border-bottom-width: 2px;
+    border-bottom-color: var(--line);
+}
+
+.score--first {
+    background-color: var(--secondary);
+    border-radius: 14px;
+}
+
+.score__rank {
+    width: 90px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.score__level {
+    flex-grow: 1;
+}
+
+.score__value {
+    font-size: 44px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.score__coin {
+    width: 40px;
+    height: 40px;
+    margin-left: 12px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.score__empty {
+    padding: 40px 0;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.scores__close {
+    margin-top: 36px;
+}
+
 .badge {
     position: absolute;
     width: 76px;

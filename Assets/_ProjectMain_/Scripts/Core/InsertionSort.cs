@@ -4,13 +4,18 @@ namespace BuildYourTrain.Core
     {
         public void Sort<T>(T[] arr, int[] keys)
         {
-            for (int i = 1; i < arr.Length; i++)
+            Sort(arr, keys, 0, arr.Length);
+        }
+
+        public void Sort<T>(T[] arr, int[] keys, int start, int end)
+        {
+            for (int i = start + 1; i < end; i++)
             {
                 T current = arr[i];
                 int currentKey = keys[i];
                 int j = i - 1;
 
-                while (j >= 0 && keys[j] > currentKey)
+                while (j >= start && keys[j] > currentKey)
                 {
                     arr[j + 1] = arr[j];
                     keys[j + 1] = keys[j];

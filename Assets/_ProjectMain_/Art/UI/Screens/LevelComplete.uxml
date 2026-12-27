@@ -22,6 +22,7 @@
             <ui:VisualElement class="sort">
               <ui:Button name="sortByValue" class="sort__option sort__option--selected" text="Değer" />
               <ui:Button name="sortByOrder" class="sort__option" text="Toplanma" />
+              <ui:Button name="topFive" class="sort__option" text="İlk 5" />
             </ui:VisualElement>
           </ui:VisualElement>
           <ui:VisualElement name="crates" class="crates" />

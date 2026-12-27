@@ -164,6 +164,7 @@ namespace BuildYourTrain.Gameplay
             HasOpenedLine = isFirstCompletion && map.FindLine(track.Level.Number + 1) >= 0;
             upgrades.Progress.Station = Itinerary.Destination;
             Bank(Manifest.Gold + CompletionReward);
+            ScoreStorage.Record(new ScoreEntry(Manifest.Gold, track.Level.Number));
             Completed?.Invoke();
         }
 

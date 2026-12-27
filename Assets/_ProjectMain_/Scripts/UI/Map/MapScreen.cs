@@ -40,6 +40,7 @@ namespace BuildYourTrain.UI
             routeInfo = root.Q<Label>("routeInfo");
             departButton = root.Q<Button>("departButton");
             departButton.clicked += Depart;
+            new ScorePanel(root);
 
             progress = ProgressStorage.Load();
             planner = new RoutePlanner(map.CreateGraph(progress.HighestCompletedLevel));

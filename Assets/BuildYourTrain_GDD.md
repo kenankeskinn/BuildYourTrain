@@ -544,7 +544,7 @@ Bölümler düz bir liste değil, istasyonları birbirine bağlayan dallanan bir
 
 ### Skor tablosu
 
-Tamamlanan yolculuklar teslim edilen yükün değerine göre puan alır ve haritadan açılan yerel skor tablosunda sıralanır.
+Tamamlanan yolculuklar teslim edilen yükün değerine göre puan alır ve haritadan açılan yerel skor tablosunda sıralanır. Tablo en iyi 10 yolculuğu tutar; bölüm sonu ekranında en değerli beş kasa "İlk 5" sekmesiyle görülür.
 
 ## 12.2 Yolculuk HUD'ı
 

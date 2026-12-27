@@ -16,6 +16,7 @@ namespace BuildYourTrain.UI
         private VisualElement crates;
         private Button sortByValue;
         private Button sortByOrder;
+        private Button topFive;
 
         private void OnEnable()
         {
@@ -38,8 +39,10 @@ namespace BuildYourTrain.UI
             root.Q("goalsDivider").style.display = DisplayStyle.None;
             root.Q("unlock").style.display = journey.HasOpenedLine ? DisplayStyle.Flex : DisplayStyle.None;
 
+            topFive = root.Q<Button>("topFive");
             sortByValue.clicked += ShowByValue;
             sortByOrder.clicked += ShowByOrder;
+            topFive.clicked += ShowTopFive;
             root.Q<Button>("workshopButton").clicked += OpenWorkshop;
             root.Q<Button>("mapButton").clicked += journey.OpenMap;
 
@@ -54,20 +57,27 @@ namespace BuildYourTrain.UI
 
         private void ShowByValue()
         {
-            Select(sortByValue, sortByOrder);
+            Select(sortByValue);
             ShowCrates(manifest.ByValue());
         }
 
         private void ShowByOrder()
         {
-            Select(sortByOrder, sortByValue);
+            Select(sortByOrder);
             ShowCrates(manifest.InPickupOrder());
         }
 
-        private void Select(Button selected, Button other)
+        private void ShowTopFive()
         {
-            selected.AddToClassList("sort__option--selected");
-            other.RemoveFromClassList("sort__option--selected");
+            Select(topFive);
+            ShowCrates(manifest.MostValuable(5));
+        }
+
+        private void Select(Button selected)
+        {
+            sortByValue.EnableInClassList("sort__option--selected", selected == sortByValue);
+            sortByOrder.EnableInClassList("sort__option--selected", selected == sortByOrder);
+            topFive.EnableInClassList("sort__option--selected", selected == topFive);
         }
 
         private void ShowCrates(BranchContent[] contents)
