@@ -1,0 +1,7 @@
+{
+    "name": "BuildYourTrain.Core",
+    "rootNamespace": "BuildYourTrain.Core",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
