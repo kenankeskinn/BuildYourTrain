@@ -15,7 +15,7 @@ namespace BuildYourTrain.UI
             VisualElement root = document.rootVisualElement;
             root.Q<Label>("levelName").text = journey.LevelName;
             root.Q("goals").style.display = DisplayStyle.None;
-            root.Q("mapButton").style.display = DisplayStyle.None;
+            root.Q<Button>("mapButton").clicked += journey.OpenMap;
             root.Q<Button>("resumeButton").clicked += Resume;
             root.Q<Button>("restartButton").clicked += journey.Restart;
         }

@@ -36,6 +36,17 @@ namespace BuildYourTrain.Tests
         }
 
         [Test]
+        public void LongBranch_StaysFullUntilExtendedMerge()
+        {
+            const float extension = TrackGeometry.LongBranchExtension;
+            float full = TrackGeometry.BranchOffset;
+
+            Assert.That(TrackGeometry.GetOffset(8f, TrackSide.Right, extension), Is.EqualTo(full).Within(1e-5f));
+            Assert.That(TrackGeometry.GetOffset(12f + extension, TrackSide.Right, extension), Is.EqualTo(full).Within(1e-5f));
+            Assert.That(TrackGeometry.GetOffset(20f + extension, TrackSide.Right, extension), Is.EqualTo(0f).Within(1e-5f));
+        }
+
+        [Test]
         public void Switch_TogglesBetweenSides()
         {
             var state = new SwitchState();

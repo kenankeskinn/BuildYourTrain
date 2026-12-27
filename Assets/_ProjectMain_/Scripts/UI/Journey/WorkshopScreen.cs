@@ -29,7 +29,7 @@ namespace BuildYourTrain.UI
             VisualElement root = document.rootVisualElement;
             gold = root.Q<Label>("goldBalance");
             iron = root.Q<Label>("ironBalance");
-            root.Q<Button>("departButton").clicked += journey.Restart;
+            root.Q<Button>("departButton").clicked += journey.OpenMap;
             hud.rootVisualElement.style.display = DisplayStyle.None;
 
             journey.EnterWorkshop();

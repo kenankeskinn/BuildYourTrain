@@ -220,8 +220,7 @@
 .power--turbo .power__turbo,
 .power--magnet .power__magnet,
 .power--shield .power__shield,
-.power--cargo .power__cargo,
-.power--rewind .power__rewind {
+.power--cargo .power__cargo {
     display: flex;
 }
 
@@ -232,6 +231,134 @@
 .power--ending .power__fill {
     width: 18%;
     background-color: #ef4a38;
+}
+
+.rewind-dim {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    padding-top: 520px;
+    background-color: rgba(30, 42, 62, 0.65);
+}
+
+.rewind-dim__title {
+    font-size: 96px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.rewind-dim__text {
+    font-size: 44px;
+}
+
+.rewind-dim__bar {
+    width: 520px;
+    height: 32px;
+    margin-top: 40px;
+    padding: 6px;
+    background-color: var(--track);
+    border-radius: 16px;
+}
+
+.rewind-dim__fill {
+    height: 100%;
+    background-color: var(--primary);
+    border-radius: 10px;
+}
+
+.rewind {
+    display: none;
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    width: 280px;
+    margin: 0;
+    padding: 0;
+    translate: 0 -50%;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    transition-property: scale;
+    transition-duration: 0.45s;
+}
+
+.rewind:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.rewind__icon {
+    width: 220px;
+    height: 220px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.rewind__label {
+    margin-top: 8px;
+    padding: 10px 20px;
+    color: var(--text);
+    font-size: 34px;
+    text-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    -unity-font-definition: var(--font-heavy);
+    background-color: var(--primary);
+    border-radius: 14px;
+}
+
+.rewind--pulse {
+    scale: 1.14;
+}
+
+.rewind:disabled {
+    opacity: 0.45;
+}
+
+.rewind--offer {
+    left: 50%;
+    right: auto;
+    top: 58%;
+    width: 440px;
+    translate: -50% 0;
+}
+
+.rewind--offer .rewind__icon {
+    width: 360px;
+    height: 360px;
+}
+
+.rewind--offer .rewind__label {
+    font-size: 48px;
+}
+
+.special {
+    display: none;
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    bottom: 200px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.special__side {
+    flex-direction: row;
+    padding: 14px;
+    background-color: rgba(247, 249, 251, 0.75);
+    border-width: 8px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 24px;
+}
+
+.special__side--selected {
+    background-color: var(--surface);
+    border-color: var(--primary);
+}
+
+.special__icon {
+    width: 132px;
+    height: 132px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .route__line {

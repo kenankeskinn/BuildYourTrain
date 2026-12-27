@@ -25,6 +25,8 @@ namespace BuildYourTrain.Gameplay
 
         public event Action Ended;
 
+        public bool HasHistory => !snapshots.IsEmpty();
+
         private void Awake()
         {
             snapshots = new RingBuffer<JourneySnapshot>(Mathf.CeilToInt(duration / recordInterval));

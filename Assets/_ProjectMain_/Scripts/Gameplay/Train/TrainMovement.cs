@@ -48,7 +48,7 @@ namespace BuildYourTrain.Gameplay
         private void Update()
         {
             if (isKnockedBack) SlideBack();
-            else if (IsDriving) Drive();
+            else if (IsDriving && Time.deltaTime > 0f) Drive();
 
             chain.Follow(distance, currentSpeed);
         }

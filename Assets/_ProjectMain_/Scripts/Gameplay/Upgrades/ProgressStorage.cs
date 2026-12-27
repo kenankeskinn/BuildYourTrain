@@ -9,13 +9,15 @@ namespace BuildYourTrain.Gameplay
         private const string GoldKey = "Progress.Gold";
         private const string IronKey = "Progress.Iron";
         private const string CompletedLevelKey = "Progress.CompletedLevel";
-        private const string UpgradeKey = "Progress.Upgrade.";
+        private const string StationKey = "Progress.Station";
+        private const string UpgradeKey= "Progress.Upgrade.";
         private const string WagonOrderKey = "Progress.WagonOrder";
 
         public static PlayerProgress Load()
         {
             var progress = new PlayerProgress(
                 PlayerPrefs.GetInt(GoldKey), PlayerPrefs.GetInt(IronKey), PlayerPrefs.GetInt(CompletedLevelKey));
+            progress.Station = PlayerPrefs.GetInt(StationKey, progress.HighestCompletedLevel);
 
             foreach (UpgradeCategory category in Enum.GetValues(typeof(UpgradeCategory)))
             {
@@ -33,6 +35,7 @@ namespace BuildYourTrain.Gameplay
             PlayerPrefs.SetInt(GoldKey, progress.Gold);
             PlayerPrefs.SetInt(IronKey, progress.Iron);
             PlayerPrefs.SetInt(CompletedLevelKey, progress.HighestCompletedLevel);
+            PlayerPrefs.SetInt(StationKey, progress.Station);
 
             foreach (UpgradeCategory category in Enum.GetValues(typeof(UpgradeCategory)))
             {

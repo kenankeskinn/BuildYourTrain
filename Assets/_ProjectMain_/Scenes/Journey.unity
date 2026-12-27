@@ -1624,6 +1624,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3072b791c275e9146a24a5ff4515fdc3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.Journey
+  map: {fileID: 11400000, guid: ad80f5ca1e8007a459e8e29dd7c675fe, type: 2}
   track: {fileID: 1900251781}
   movement: {fileID: 492245570}
   chain: {fileID: 492245571}
@@ -5468,12 +5469,12 @@ MonoBehaviour:
   - {fileID: 90247416}
   - {fileID: 611577414}
   - {fileID: 826339943}
-  level: {fileID: 11400000, guid: a956c04f452f4904f818ead879757390, type: 2}
+  map: {fileID: 11400000, guid: ad80f5ca1e8007a459e8e29dd7c675fe, type: 2}
   station: {fileID: 751265360}
   firstSwitchDistance: 24
   lockDistance: 4
   keepBehindDistance: 62
-  contentDistance: 8.2
+  specialWarningDistance: 48
 --- !u!4 &1900251782
 Transform:
   m_ObjectHideFlags: 0

@@ -9,15 +9,15 @@ namespace BuildYourTrain.Core
         public const float MergeLength = 8f;
         public const float ConnectorLength = 4f;
         public const float SegmentLength = SplitLength + BranchLength + MergeLength + ConnectorLength;
+        public const float LongBranchExtension = 24f;
         public const float BranchOffset = 2f;
 
-        private const float MergeStart = SplitLength + BranchLength;
-
-        public static float GetOffset(float distance, TrackSide side)
+        public static float GetOffset(float distance, TrackSide side, float extension = 0f)
         {
-            float spread = distance < MergeStart
+            float mergeStart = SplitLength + BranchLength + extension;
+            float spread = distance < mergeStart
                 ? SmoothStep(distance / SplitLength)
-                : SmoothStep(1f - (distance - MergeStart) / MergeLength);
+                : SmoothStep(1f - (distance - mergeStart) / MergeLength);
 
             return (int)side * BranchOffset * spread;
         }

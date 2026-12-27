@@ -17,6 +17,7 @@ namespace BuildYourTrain.Core
         public int Gold { get; private set; }
         public int Iron { get; private set; }
         public int HighestCompletedLevel { get; private set; }
+        public int Station { get; set; }
         public int[] WagonOrder { get; set; } = new int[0];
 
         public int GetUpgradeLevel(UpgradeCategory category)
