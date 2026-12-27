@@ -12,7 +12,7 @@ namespace BuildYourTrain.Editor
         private const string MaterialFolderName = "Materials";
         private const string MaterialFolder = ArtFolder + "/" + MaterialFolderName;
         private const string MaterialPath = MaterialFolder + "/Palette.mat";
-        private const string ShaderName = "Universal Render Pipeline/Lit";
+        private const string ShaderName = "BuildYourTrain/FlatPastel";
         private const string SourceMaterialName = "Palette";
 
         private void OnPreprocessTexture()
@@ -74,7 +74,6 @@ namespace BuildYourTrain.Editor
 
             var material = new Material(shader) { enableInstancing = true };
             material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(PalettePath));
-            material.SetFloat("_Smoothness", 0.15f);
             AssetDatabase.CreateAsset(material, MaterialPath);
             AssetDatabase.SaveAssets();
             AssetDatabase.ImportAsset(ModelFolder, ImportAssetOptions.ImportRecursive | ImportAssetOptions.ForceUpdate);

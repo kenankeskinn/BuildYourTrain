@@ -76,6 +76,7 @@ Bu arka plan, orijinal *Iron Caravan* sunumundaki demiryolu ve şehirleri yenide
 
 - Stil: tombul, oyuncak gibi formlar, hafif pahlı kenarlar, düz gölgeleme, sıcak ve canlı renkler.
 - Tüm modeller tek renk paleti dokusunu (`Art/Textures/Palette.png`) ve tek materyali (`Art/Materials/Palette.mat`) paylaşır.
+- Çizim tarzı düz pasteldir: materyaller `Art/Shaders/FlatPastel.shader` kullanır; gölgeler tek tonlu ve renklidir, uzak mesafe pastel sisle erir.
 - `Palette.mat` dosyasını ve içe aktarma ayarlarını `Scripts/Editor/Art/ModelImportSettings.cs` kurar.
 - FBX dosyaları `Assets/_ProjectMain_/Art/Models/` altındadır.
 - Kaynak dosyalar `Assets` dışında, proje kökündeki `ArtSource/` klasöründedir. Modeller `build_models.py` ile Blender'da yeniden üretilebilir.
