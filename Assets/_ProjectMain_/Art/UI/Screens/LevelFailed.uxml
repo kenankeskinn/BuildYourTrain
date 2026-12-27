@@ -24,14 +24,14 @@
             <ui:VisualElement class="stat">
               <ui:VisualElement class="row">
                 <ui:VisualElement class="icon icon-wagon" />
-                <ui:Label class="stat__value" text="2" />
+                <ui:Label name="wagonsLost" class="stat__value" text="2" />
               </ui:VisualElement>
               <ui:Label class="stat__name" text="Kopan vagon" />
             </ui:VisualElement>
             <ui:VisualElement class="stat stat--last">
               <ui:VisualElement class="row">
                 <ui:VisualElement class="icon icon-crate-common" />
-                <ui:Label class="stat__value" text="3" />
+                <ui:Label name="cratesLost" class="stat__value" text="3" />
               </ui:VisualElement>
               <ui:Label class="stat__name" text="Kayıp kasa" />
             </ui:VisualElement>

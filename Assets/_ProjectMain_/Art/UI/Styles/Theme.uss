@@ -60,6 +60,56 @@
     flex-shrink: 1;
 }
 
+.dialog {
+    width: 100%;
+    max-width: 940px;
+    flex-shrink: 1;
+}
+
+.dialog > .panel {
+    padding-top: 100px;
+}
+
+.sign {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    padding: 14px 56px 18px 56px;
+    translate: -50% -50%;
+    background-color: var(--text);
+    border-radius: 24px;
+}
+
+.sign--alert {
+    background-color: var(--alert);
+}
+
+.sign__title {
+    color: var(--text-hud);
+    font-size: 60px;
+    -unity-font-definition: var(--font-heavy);
+}
+
+.inset {
+    margin-top: 28px;
+    padding: 24px 28px;
+    background-color: var(--secondary);
+    border-radius: 18px;
+}
+
+.subtitle {
+    color: var(--text-soft);
+    white-space: normal;
+}
+
+.icon {
+    width: 64px;
+    height: 64px;
+    margin-right: 14px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
 .header {
     flex-direction: row;
     align-items: center;
@@ -215,6 +265,10 @@
 
 .icon-coal {
     background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/Models/coal.png");
+}
+
+.icon-crash {
+    background-image: url("project://database/Assets/_ProjectMain_/Art/UI/Icons/crash.svg");
 }
 
 .icon-crate-common {

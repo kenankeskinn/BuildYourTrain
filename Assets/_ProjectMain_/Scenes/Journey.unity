@@ -456,6 +456,77 @@ Transform:
   m_Children: []
   m_Father: {fileID: 439566116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &239307553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 239307554}
+  - component: {fileID: 239307556}
+  - component: {fileID: 239307555}
+  m_Layer: 0
+  m_Name: LevelFailed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &239307554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239307553}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1692748907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &239307555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239307553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1924ba384b9b1049b904f8dbba4f176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.UI::BuildYourTrain.UI.LevelFailedScreen
+  document: {fileID: 239307556}
+  journey: {fileID: 439566117}
+--- !u!114 &239307556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239307553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: f1efeee5f69753c419b9fef4a664c88c, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: e8c02870bc148d84fa187fe40325e592, type: 3}
+  m_SortingOrder: 3
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+  m_GenerateAccessibilityHierarchy: 1
 --- !u!1001 &242515463
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -839,7 +910,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.27958763, y: 0, z: 0, w: 0.9601202}
-  m_LocalPosition: {x: 0, y: 13.828659, z: -14.730682}
+  m_LocalPosition: {x: 0, y: 16.244621, z: -18.527145}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -976,6 +1047,62 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c3a343fefafe10c439f5cd7690ee1dcd, type: 3}
   m_PrefabInstance: {fileID: 375571812}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &384147010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 384147011}
+  - component: {fileID: 384147012}
+  m_Layer: 0
+  m_Name: LevelComplete
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &384147011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384147010}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1692748907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &384147012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384147010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: f1efeee5f69753c419b9fef4a664c88c, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: fe8a1cb4638de7f41bfdb5279f8c383e, type: 3}
+  m_SortingOrder: 2
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+  m_GenerateAccessibilityHierarchy: 1
 --- !u!1001 &389655167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1186,6 +1313,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 439566116}
+  - component: {fileID: 439566117}
   m_Layer: 0
   m_Name: Journey
   m_TagString: Untagged
@@ -1211,6 +1339,24 @@ Transform:
   - {fileID: 492245569}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &439566117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 439566115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3072b791c275e9146a24a5ff4515fdc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.Journey
+  track: {fileID: 1900251781}
+  movement: {fileID: 492245570}
+  chain: {fileID: 492245571}
+  tapInput: {fileID: 177266950}
+  locomotiveFuelCapacity: 60
+  fuelPerCoal: 20
 --- !u!1001 &488540844
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1318,6 +1464,7 @@ Transform:
   m_Children:
   - {fileID: 1705154517}
   - {fileID: 1730972415}
+  - {fileID: 1511218622}
   - {fileID: 1724947957}
   m_Father: {fileID: 439566116}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1338,6 +1485,11 @@ MonoBehaviour:
   chain: {fileID: 492245571}
   speed: 8
   halfWheelBase: 0.95
+  fuelPerMeter: 0.5
+  coastDeceleration: 1.5
+  recoverAcceleration: 6
+  knockbackSpeed: 7
+  knockbackDeceleration: 12
 --- !u!114 &492245571
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1353,6 +1505,7 @@ MonoBehaviour:
   track: {fileID: 1900251781}
   startingWagons:
   - {fileID: 1730972416}
+  - {fileID: 1511218623}
   - {fileID: 1724947958}
   locomotiveBackLength: 1.75
   detachedDeceleration: 6
@@ -1839,6 +1992,80 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 632711317efd4a049bab6c536666cbe8, type: 3}
   m_PrefabInstance: {fileID: 708187105}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &736102599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 736102600}
+  - component: {fileID: 736102602}
+  - component: {fileID: 736102601}
+  m_Layer: 0
+  m_Name: JourneyHUD
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &736102600
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736102599}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1692748907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &736102601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736102599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd24badb1cfb481419c1f49ad9ed0824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.UI::BuildYourTrain.UI.JourneyHud
+  document: {fileID: 736102602}
+  journey: {fileID: 439566117}
+  pauseMenu: {fileID: 1697160724}
+  levelFailed: {fileID: 239307553}
+  lowFuelRatio: 0.25
+--- !u!114 &736102602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 736102599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: f1efeee5f69753c419b9fef4a664c88c, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: fbe8ac4b36a9af4469952992b177db64, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+  m_GenerateAccessibilityHierarchy: 1
 --- !u!1001 &774950425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3134,6 +3361,79 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4567887634534606395, guid: 7afb06fe51c8fb04583110487eb2e61d, type: 3}
   m_PrefabInstance: {fileID: 1478677019}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1511218621
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 492245569}
+    m_Modifications:
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.65
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 715372132337653077, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+      propertyPath: m_Name
+      value: Wagon_Mining
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+--- !u!4 &1511218622 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 190931871826399215, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+  m_PrefabInstance: {fileID: 1511218621}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1511218623 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4354543581974490602, guid: 61e210929bc28534ea0727c8158d077a, type: 3}
+  m_PrefabInstance: {fileID: 1511218621}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: edaffdc2254f1cd47b1b7e6c9d9ec00a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.Gameplay::BuildYourTrain.Gameplay.Wagon
 --- !u!1001 &1612557856
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3282,6 +3582,112 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: c3a343fefafe10c439f5cd7690ee1dcd, type: 3}
   m_PrefabInstance: {fileID: 1674577442}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1692748906
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1692748907}
+  m_Layer: 0
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1692748907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692748906}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 736102600}
+  - {fileID: 1697160725}
+  - {fileID: 384147011}
+  - {fileID: 239307554}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1697160724
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1697160725}
+  - component: {fileID: 1697160727}
+  - component: {fileID: 1697160726}
+  m_Layer: 0
+  m_Name: PauseMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1697160725
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697160724}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1692748907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1697160726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697160724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 961011e4016500443858331222ee110f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BuildYourTrain.UI::BuildYourTrain.UI.PauseMenu
+  document: {fileID: 1697160727}
+  journey: {fileID: 439566117}
+--- !u!114 &1697160727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697160724}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: f1efeee5f69753c419b9fef4a664c88c, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 60727ce22e1274149b735e545ef09dec, type: 3}
+  m_SortingOrder: 1
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+  m_GenerateAccessibilityHierarchy: 1
 --- !u!1001 &1705154516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3362,7 +3768,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3547368830029553310, guid: 63db575c5a4ca0d45a6a600ce989b096, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -5.6499996
+      value: -8.25
       objectReference: {fileID: 0}
     - target: {fileID: 3547368830029553310, guid: 63db575c5a4ca0d45a6a600ce989b096, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3738,9 +4144,11 @@ MonoBehaviour:
   - {fileID: 1007596935}
   - {fileID: 1478677020}
   - {fileID: 90247416}
+  level: {fileID: 11400000, guid: a956c04f452f4904f818ead879757390, type: 2}
   firstSwitchDistance: 24
   lockDistance: 4
   keepBehindDistance: 20
+  contentDistance: 8.2
 --- !u!4 &1900251782
 Transform:
   m_ObjectHideFlags: 0
@@ -4257,3 +4665,4 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 832575519}
   - {fileID: 439566116}
+  - {fileID: 1692748907}
