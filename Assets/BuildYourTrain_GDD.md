@@ -1,8 +1,8 @@
 # BUILD YOUR TRAIN
 ## Game Design Document (GDD)
 
-**Sürüm:** 0.4 — Model kapsamı ve sanat üretimi kararları  
-**Tarih:** 26 Aralık 2026  
+**Sürüm:** 0.5 — Ders sunumundaki tüm veri yapıları ve algoritmalar eşlendi  
+**Tarih:** 27 Aralık 2026  
 **Proje türü:** Üniversite teknik proje + yayınlanabilir mobil oyun hedefi  
 **Hedef platform:** Android  
 **Oyun motoru:** Unity 6.7 LTS / URP / C#  
@@ -19,7 +19,7 @@
 
 ## 1.1 High Concept
 
-Oyuncu eski ve küçük bir buharlı lokomotifle yola çıkar. Tren tek ray üzerinde ilerler, yol sık sık ikiye ayrılır ve oyuncu parmağını sağa veya sola kaydırarak öndeki makası çevirir. Hangi koldan gideceğine karar vererek kömür, demir ve yük kasaları toplar, engellerden kaçar. Engele çarparsa en arkadaki vagonu kopar. İstasyona ulaştırılan yük kasaları altına dönüştürülür. Kazanılan altın ve toplanan demir ile lokomotif ve vagonlar kalıcı olarak geliştirilir.
+Oyuncu eski ve küçük bir buharlı lokomotifle yola çıkar. Tren tek ray üzerinde ilerler, yol sık sık ikiye ayrılır ve oyuncu makasın koluna veya yön okuna dokunarak makası çevirir. Hangi koldan gideceğine karar vererek kömür, demir ve yük kasaları toplar, engellerden kaçar. Engele çarparsa en arkadaki vagonu kopar. İstasyona ulaştırılan yük kasaları altına dönüştürülür. Kazanılan altın ve toplanan demir ile lokomotif ve vagonlar kalıcı olarak geliştirilir.
 
 Her yeni bölüm oyuncuya daha uzun, daha değerli ve daha tehlikeli bir rota sunar. Temel motivasyon, başlangıçtaki küçük treni zamanla uzun, güçlü ve kişiselleştirilmiş bir demiryolu aracına dönüştürmektir.
 
@@ -33,7 +33,7 @@ Her yeni bölüm oyuncuya daha uzun, daha değerli ve daha tehlikeli bir rota su
 - **İkincil tür:** Hybrid Casual / Light Tycoon
 - **Oturum yapısı:** Kısa, tamamlanabilir bölümler
 - **Ana deneyim:** Yolculuk sırasında anlık kararlar + istasyonda kalıcı gelişim
-- **Kontrol karmaşıklığı:** Düşük; tek elle, yalnızca sağa/sola kaydırarak makas çevirme
+- **Kontrol karmaşıklığı:** Düşük; tek elle, yalnızca makasa dokunarak yön değiştirme
 
 Oyun klasik bir tren simülasyonu veya ayrıntılı bir demiryolu yönetim oyunu değildir. Oyuncudan gerçekçi tren sürüşü, sinyal yönetimi veya ray inşası beklenmez. Amaç, kolay öğrenilen bir yolculuk oynanışını uzun vadeli tren geliştirme motivasyonuyla birleştirmektir.
 
@@ -45,7 +45,7 @@ Oyun klasik bir tren simülasyonu veya ayrıntılı bir demiryolu yönetim oyunu
 4. **Her yükseltme kazandırır:** Hiçbir satın alma oyunu oyuncu için zorlaştırmaz.
 5. **Kısa ama anlamlı bölümler:** Her yolculuk net bir başlangıca, hedefe ve ödüle sahip olmalıdır.
 6. **Basit ekonomi:** Yalnızca üç toplanabilir kaynak bulunur.
-7. **Teknik gerekliliklerin doğal kullanımı:** Linked List, Queue, Stack, Sorting ve Heap oyunun sistemlerini destekleyen gerçek bileşenler olmalıdır.
+7. **Teknik gerekliliklerin doğal kullanımı:** Linked List, Queue, Stack, Ring Buffer, Heap, Graph ve Sorting oyunun sistemlerini destekleyen gerçek bileşenler olmalıdır.
 
 ---
 
@@ -170,8 +170,7 @@ Geliştirme ve testte düşük ve orta seviye cihazları gözeten bir performans
 
 | Girdi | Eylem |
 |---|---|
-| Sola kaydırma | Sıradaki makası sola çevirir |
-| Sağa kaydırma | Sıradaki makası sağa çevirir |
+| Makas koluna veya yön okuna dokunuş | O makası diğer yöne çevirir |
 | Duraklat butonu | Oyunu duraklatır ve menüyü açar |
 
 Güçlendirmeler alınır alınmaz çalışır; güçlendirme butonu yoktur. Girdiler yeni Input System ile bir `.inputactions` dosyasından okunur.
@@ -190,7 +189,7 @@ Güçlendirmeler alınır alınmaz çalışır; güçlendirme butonu yoktur. Gir
 - Oyuncu temel kontrolü ilk 30 saniye içinde öğrenebilmelidir.
 - Yolculukta duraklatma dışında buton bulunmaz.
 - Karar vermek için yeterli süre tanınmalıdır.
-- Kaydırma, ekranın her yerinden algılanmalıdır.
+- Makasın dokunma alanı görünen koldan ve oktan geniş tutulmalıdır.
 - Makas ve yön oku girdiye hemen tepki vermelidir.
 
 ---
@@ -394,6 +393,9 @@ Bu yüzden **vagon sırası önemlidir:** oyuncu korumak istediği vagonu öne, 
 - Depodaki vagonu trene takabilir, takılı vagonu depoya alabilir ve sırayı değiştirebilir.
 - Takma, çıkarma ve sıralama işlemleri Undo/Redo ile geri alınabilir. Satın alma geri alınmaz.
 - Vagon düzeni değiştiğinde takip mesafeleri ve görsel bağlantılar yeniden hesaplanır.
+- **Otomatik Diz** vagonları koruma önceliğine göre sıralar; zırhlı vagon sona gider.
+- **Ters Çevir** vagon sırasını baştan sona çevirir.
+- Otomatik Diz ve Ters Çevir de Undo/Redo ile geri alınabilir.
 
 ## 8.6 Tren Görsel Gelişimi
 
@@ -451,6 +453,7 @@ Geçici güçlendirmeler ray üzerinden toplanır ve **alınır alınmaz çalı�
 | Turbo Buhar | Kısa süre hızlanır ve önündeki engelleri parçalar | Bitince kısa bir koruma süresi verilir |
 | Mıknatıs | Seçilmeyen koldaki kaynakları da çeker | Kapasite sınırını kaldırmaz |
 | Koruma Kalkanı | Bir çarpışmayı engeller | Kullanılana kadar veya süresi dolana kadar kalır |
+| Zamanı Geri Sarma | Vagon koparan veya bölümü bitiren çarpışmada treni son birkaç saniyenin başına döndürür | Bir kez çalışır; kopan vagon ve yükü geri gelir |
 | Yük Koruması | Süre boyunca kopan vagonun yükü diğer vagonlardaki boş yere aktarılır | Çok yük taşırken değerlidir |
 
 ## 10.2 Kullanım Kuralları
@@ -486,8 +489,9 @@ Bir çarpışmada koruma şu sırayla uygulanır:
 2. Koruma kalkanı varsa darbeyi karşılar.
 3. En arkadaki vagon zırhlıysa ve hakkını kullanmadıysa darbeyi emer.
 4. Şasi darbe hakkı varsa bir hak harcanır.
-5. Aksi hâlde en arkadaki vagon kopar.
-6. Vagon yoksa bölüm başarısız olur.
+5. Zamanı Geri Sarma aktifse tren geri sarılır ve güçlendirme biter.
+6. Aksi hâlde en arkadaki vagon kopar.
+7. Vagon yoksa bölüm başarısız olur.
 
 Her darbeden sonra kısa bir dokunulmazlık süresi verilir; art arda engeller treni bir anda dağıtmamalıdır.
 
@@ -518,6 +522,17 @@ Her darbeden sonra kısa bir dokunulmazlık süresi verilir; art arda engeller t
 5. Bölüm Sonucu
 6. Geliştirme / Ödül değerlendirmesi
 
+### İstasyon haritası
+
+Bölümler düz bir liste değil, istasyonları birbirine bağlayan dallanan bir demiryolu ağıdır. Her hat bir bölümdür.
+
+- Açık hatlarla ulaşılabilen istasyonlar aydınlık, diğerleri soluk görünür.
+- Bir istasyon seçildiğinde oraya giden en kısa rota çizilir.
+
+### Skor tablosu
+
+Tamamlanan yolculuklar teslim edilen yükün değerine göre puan alır ve haritadan açılan yerel skor tablosunda sıralanır.
+
 ## 12.2 Yolculuk HUD'ı
 
 | Bölge | Bileşen |
@@ -527,7 +542,7 @@ Her darbeden sonra kısa bir dokunulmazlık süresi verilir; art arda engeller t
 | Üst bölümün altı | Demir miktarı, yük kasası sayısı / kapasite |
 | Üst bölümün altı | Aktif güçlendirme simgesi ve kalan süre, şasi darbe hakkı |
 | Dünya içinde | Sıradaki makasın yön oku ve kilit durumu |
-| Alt | Boş; kaydırma ve tren görünümü için |
+| Alt | Boş; dokunma ve tren görünümü için |
 
 Ayrı bir dayanıklılık göstergesi yoktur; trenin kalan vagonları bunu gösterir.
 
@@ -543,6 +558,7 @@ Ayrı bir dayanıklılık göstergesi yoktur; trenin kalan vagonları bunu göst
 ## 12.4 Bölüm Sonu Ekranı
 
 - Teslim edilen yük manifestosu (değere veya toplanma sırasına göre sıralanabilir).
+- En değerli beş kasa.
 - Kazanılan altın ve toplanan demir.
 - Kaybedilen vagon ve kasa sayısı.
 - Ana ve isteğe bağlı hedeflerin durumu.
@@ -588,6 +604,8 @@ Temel operasyonlar:
 - `InsertAfter(node, wagon)`: Seçili vagonun arkasına vagon ekler.
 - `Remove(node)`: Vagonu zincirden çıkarır.
 - `MoveAfter(node, targetNode)`: Atölyede sıra değişikliğini uygular.
+- `SplitAfter(node)` ve `Concat(other)`: Kopan bölümü ayırır, bölüm sonunda geri bağlar.
+- `Reverse()`: Atölyedeki Ters Çevir.
 
 **Neden Linked List?** Zincir sık sık uzayıp kısalır ve vagonlar araya eklenebilir. Ekleme ve çıkarmada yalnızca komşu düğümlerin bağlantıları güncellenir.
 
@@ -602,11 +620,10 @@ Sınıflar:
 - `Queue<T>` (projede mevcut, düğüm tabanlı)
 - `TrackEventQueue`
 - `TrackSpawnEvent`
-- `RingBuffer<T>` (ray parçalarını geri dönüştürmek için)
 
-Bölüm başında olaylar kuyruğa eklenir. Tren ilgili mesafeye yaklaştığında sıradaki olay çıkarılır ve yerleştirilir. Geride kalan ray parçaları `RingBuffer` ile öne taşınarak yeniden kullanılır.
+Bölüm başında olaylar kuyruğa eklenir. Tren ilgili mesafeye yaklaştığında sıradaki olay çıkarılır ve yerleştirilir. Geride kalan ray parçaları da bir `Queue` ile öne taşınarak yeniden kullanılır.
 
-**Karmaşıklık hedefi:** Enqueue, Dequeue ve RingBuffer erişimi O(1).
+**Karmaşıklık hedefi:** Enqueue ve Dequeue O(1).
 
 ## 13.4 Stack — Atölye Undo / Redo
 
@@ -614,7 +631,7 @@ Bölüm başında olaylar kuyruğa eklenir. Tren ilgili mesafeye yaklaştığın
 
 Sınıflar:
 
-- `Stack<T>` (projede mevcut, düğüm tabanlı)
+- `Stack<T>` (projede mevcut, düğüm tabanlı; ekran geçmişinde de kullanılır)
 - `ITrainEditCommand`
 - `TrainEditHistory`
 
@@ -623,6 +640,8 @@ Sınıflar:
 - `AttachWagonCommand` (depodan trene)
 - `RemoveWagonCommand` (trenden depoya)
 - `MoveWagonCommand`
+- `ReverseTrainCommand`
+- `AutoArrangeCommand`
 
 Yeni bir düzenleme yapıldığında komut `UndoStack`'e eklenir ve `RedoStack` temizlenir. Undo son komutu geri alıp `RedoStack`'e taşır; Redo tekrar uygular. Satın alma işlemleri komut geçmişine girmez.
 
@@ -636,6 +655,9 @@ Yeni bir düzenleme yapıldığında komut `UndoStack`'e eklenir ve `RedoStack` 
 
 - `InsertionSort`: Küçük veya neredeyse sıralı listeler (yükseltme listesi).
 - `MergeSort`: Kararlı sıralama gereken yük manifestosu.
+- Bağlı liste üzerinde `MergeSort`: Atölyedeki Otomatik Diz; vagonları kopyalamadan düğümleri yeniden bağlar.
+- Hibrit `QuickSort`: Skor tablosu.
+- Heap ile kısmi sıralama: En değerli beş kasa; O(n log k).
 
 Sıralama seçenekleri:
 
@@ -666,28 +688,51 @@ En yakın zamanlı olay Heap'in tepesinde tutulur. Geçersiz kalan olaylar (ör.
 
 **Karmaşıklık hedefi:** Push ve Pop O(log n); en yakın olayı görme O(1).
 
-## 13.7 Veri Yapısı Eşleştirme Özeti
+## 13.7 Ring Buffer — Zamanı Geri Sarma
+
+**Kullanım alanı:** Yolculuk sırasında trenin son birkaç saniyelik durumunu sabit bellekle saklamak.
+
+- `RewindBuffer<T>`: Sabit kapasiteli iki uçlu halka. Doluyken en eski kaydın üzerine yazar, geri sararken en yeniyi verir.
+- `TimeRewind`: Mesafe, makas seçimleri, yakıt, vagon ve yük durumunu kaydeder ve geri yükler.
+
+**Karmaşıklık hedefi:** Kayıt ekleme ve geri alma O(1); yolculuk sırasında bellek ayırımı yok.
+
+## 13.8 Graph — İstasyon Haritası
+
+**Kullanım alanı:** İstasyonlar düğüm, hatlar (bölümler) uzunluğu olan kenarlardır.
+
+- `StationGraph`
+- `RoutePlanner`: BFS ile ulaşılabilen istasyonları, Dijkstra ile en kısa rotayı bulur.
+
+BFS kuyruk olarak `Queue`, Dijkstra öncelik kuyruğu olarak `MinHeap` kullanır; `MinHeap` öncelik güncellemeyi desteklemelidir.
+
+**Karmaşıklık hedefi:** BFS O(V + E); Dijkstra O((V + E) log V). Hız, testte üretilen 200 istasyon ve 600 hatlık haritayla ölçülür (hedef 1 ms altı).
+
+## 13.9 Veri Yapısı Eşleştirme Özeti
 
 | Veri yapısı | Oyun sistemi | Oyuncuya görünen karşılık |
 |---|---|---|
 | Doubly Linked List | `TrainChain` | Vagon takma, sıralama ve kopma |
-| Queue | `TrackEventQueue` | Bölüm diziliminin sırayla ortaya çıkması |
+| Queue | `TrackEventQueue`, `TrackStreamer` | Bölüm diziliminin ve rayların sırayla ortaya çıkması |
 | Stack | `TrainEditHistory` | Atölyede Undo / Redo |
-| Sorting | `UpgradeBoard`, `CargoManifest` | Yükseltme ve yük listesini sıralama |
-| Heap | `EventScheduler` | Güçlendirme süreleri ve uyarılar |
+| Ring Buffer | `TimeRewind` | Zamanı Geri Sarma |
+| Sorting | `UpgradeBoard`, `CargoManifest`, `ScoreBoard`, `TrainChain` | Yükseltme, yük ve skor listeleri; Otomatik Diz |
+| Heap | `EventScheduler`, `CargoManifest` | Güçlendirme süreleri, uyarılar ve en değerli beş kasa |
+| Graph (BFS, Dijkstra) | `RoutePlanner` | İstasyon haritasında ulaşılabilirlik ve en kısa rota |
 
 Kod konumu: `Assets/_ProjectMain_/Scripts/Core/DataStructures/`
 
-## 13.8 Test Gereksinimleri
+## 13.10 Test Gereksinimleri
 
-Testler için Unity Test Framework paketi gerekir; projede henüz kurulu değildir ve eklenmeden önce ekip onayı alınır.
+Testler Unity Test Framework ile yazılır ve `Scripts/Tests/` altındadır. `Core` ayrı bir assembly'dir ve Unity'ye bağımlı değildir.
 
 ### EditMode Testleri
 
 - Linked List ekleme ve çıkarma sonrası bağlantılar doğru mu?
 - Tek elemanlı ve boş listede Remove / RemoveLast güvenli mi?
 - Queue sırayı koruyor mu; boşaltılıp yeniden doldurulunca doğru çalışıyor mu?
-- RingBuffer indeksleri döndüğünde sıra korunuyor mu?
+- RewindBuffer doluyken en eski kaydı mı siliyor, geri sararken en yeniyi mi veriyor?
+- BFS ulaşılamayan istasyonu dışarıda bırakıyor mu; Dijkstra en kısa rotayı buluyor mu?
 - Stack boşken Pop doğru davranıyor mu?
 - Undo ardından Redo vagon sırasını tam olarak geri getiriyor mu?
 - Sorting eşit değerlerde kararlı mı (Merge Sort)?
@@ -697,7 +742,7 @@ Testler için Unity Test Framework paketi gerekir; projede henüz kurulu değild
 ### PlayMode Testleri
 
 - Vagonlar lokomotifin girdiği koldan, doğru mesafede geçiyor mu?
-- Makas kilitlendikten sonra yapılan kaydırma bir sonraki makasa uygulanıyor mu?
+- Makas kilitlendikten sonra o makasa yapılan dokunuş yok sayılıyor mu?
 - Çarpışmada yalnızca en arkadaki vagon kopuyor ve yükü düşüyor mu?
 - Kömür bitince tren duruyor, süzülürken kömür alınınca devam ediyor mu?
 - Kaynak toplama kapasite sınırlarına uyuyor mu?
@@ -724,6 +769,7 @@ Assets/
 │       ├── Gameplay/
 │       ├── UI/
 │       ├── Editor/
+│       ├── Tests/      (EditMode, PlayMode)
 │       └── OneShots/
 └── AssetPacks/
 
@@ -757,7 +803,7 @@ Statik tanımlar ScriptableObject içinde tutulmalı; anlık yakıt, toplanan de
 ## 16.1 MVP İçeriği
 
 - Dikey ekranda, trenin arkasından bakan takip kamerası.
-- Otomatik ilerleyen lokomotif ve kaydırmayla makas çevirme.
+- Otomatik ilerleyen lokomotif ve makasa dokunarak yön değiştirme.
 - Ayrılıp birleşen çatallar ve en az bir özel makas.
 - Kömür, demir ve yük kasası toplama.
 - Yakıt tüketimi, süzülme ve durma davranışı.
@@ -769,7 +815,7 @@ Statik tanımlar ScriptableObject içinde tutulmalı; anlık yakıt, toplanan de
 - Basit engeller.
 - Atölye ve bölüm sonu ekranı.
 - İlk biyomda üç kısa bölüm.
-- Seçilen beş teknik konunun implementasyonu ve testleri.
+- Bölüm 13'teki veri yapıları ve algoritmaların implementasyonu ve testleri.
 
 Modeller dört vagon türü ve dört güçlendirme için de hazırdır (bkz. 2.5); oynanışta MVP için yukarıdaki en az sayılar yeterlidir.
 
@@ -795,9 +841,10 @@ Bunlar ancak temel oynanış doğrulandıktan sonra değerlendirilebilir.
 
 **Hedef:** Dikey ekranda lokomotifin raylar üzerinde ilerlemesi ve makastan kol seçmesi.
 
-- Test sahnesi, düz ve çatal ray parçaları (RingBuffer ile geri dönüşüm).
+- `Stack` ve `Queue` testleri.
+- `Journey` sahnesi, düz ve çatal ray parçaları (`Queue` ile geri dönüşüm).
 - Otomatik tren hareketi.
-- `.inputactions` ile kaydırma ve makas çevirme.
+- `.inputactions` ile makasa dokunma.
 - Kamera takibi.
 - İlk cihaz testi ve performans kontrolü.
 
@@ -828,6 +875,7 @@ Bunlar ancak temel oynanış doğrulandıktan sonra değerlendirilebilir.
 - Altın/demir maliyet sistemi.
 - Motor ve diğer ilk yükseltmeler.
 - Stack tabanlı Undo/Redo.
+- Otomatik Diz (bağlı liste üzerinde Merge Sort) ve Ters Çevir.
 - İlerlemenin kaydedilmesi.
 
 ## Sprint 5 — Güçlendirmeler, Özel Makaslar ve Zamanlayıcı
@@ -835,6 +883,7 @@ Bunlar ancak temel oynanış doğrulandıktan sonra değerlendirilebilir.
 **Hedef:** Bölüm içi karar çeşitliliği.
 
 - Heap tabanlı EventScheduler.
+- Ring buffer tabanlı Zamanı Geri Sarma.
 - Geçici güçlendirmeler.
 - Özel makaslar ve kol bilgilendirmesi.
 - Güçlendirme HUD'ı.
@@ -843,7 +892,8 @@ Bunlar ancak temel oynanış doğrulandıktan sonra değerlendirilebilir.
 
 **Hedef:** Baştan sona oynanabilir demo.
 
-- UpgradeBoard / CargoManifest ve sorting implementasyonları.
+- UpgradeBoard / CargoManifest / ScoreBoard ve sorting implementasyonları.
+- İstasyon haritası (BFS ve Dijkstra).
 - Üç tamamlanabilir bölüm.
 - UI ve ses geri bildirimleri.
 - EditMode / PlayMode testleri.
@@ -857,7 +907,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 
 ## 18.1 Oynanış Testleri
 
-- Oyuncu kaydırma kontrolünü açıklama olmadan anlayabiliyor mu?
+- Oyuncu dokunma kontrolünü açıklama olmadan anlayabiliyor mu?
 - Makas sıklığı ne sıkıcı ne de bunaltıcı mı?
 - Oyuncu hangi makasın çevrileceğini ve seçili yönü zamanında anlayabiliyor mu?
 - Vagonun neden koptuğunu ve sıranın önemini kavrıyor mu?
@@ -883,7 +933,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 | Risk | Etkisi | Önlem |
 |---|---|---|
 | Uzun tren dikey ekrana sığmaz | Kuyruk görünmez, kopma fark edilmez | En fazla 5 vagon; kopma efekti ve HUD bildirimi |
-| Kaydırma yanlış algılanır | Oyuncu haksız çarptığını düşünür | Kaydırma eşiğini cihazda test etmek |
+| Küçük makas hedefi ıskalanır | Oyuncu haksız çarptığını düşünür | Dokunma alanını geniş tutmak ve cihazda test etmek |
 | Vagonlar çatallarda doğal görünmez | Görsel kalite düşer | İz takibini Sprint 2'de erken prototiplemek |
 | Art arda çatallar okunmaz | Yanlış kol seçilir | Yön oku, net kol içerikleri, yeterli makas aralığı |
 | Tek hareket tekrara düşer | Oyun çabuk sıkar | Özel makaslar, yeni engeller ve güçlendirmelerle çeşitlendirmek |
@@ -922,7 +972,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 ## 21.1 Alınan Kararlar
 
 1. Dikey ekran, yalnızca Android.
-2. Tek ray ve sık makaslar; tek temel hareket kaydırarak makas çevirmek.
+2. Tek ray ve sık makaslar; tek temel hareket makasa dokunarak yön değiştirmek.
 3. Trenin arkasından yüksek açılı kamera.
 4. Çarpışmada en arkadaki vagon kopar; vagonsuz çarpışma bölümü bitirir.
 5. Kömürsüz tren süzülüp durur.
@@ -931,6 +981,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 8. İlk dikey dilim bir biyom ve üç kısa bölümden oluşur.
 9. Model kapsamı 31 temel model ve 9 lokomotif yükseltme parçasıdır: oynanış nesnelerinin tamamı ve Yeşil Vadi (bkz. 2.5).
 10. Modeller tek renk paleti dokusunu ve tek materyali paylaşır (bkz. 2.4).
+11. Ders sunumundaki veri yapıları ve algoritmaların tamamı oyunda kullanılır (bkz. 13.9).
 
 ## 21.2 Prototipte Belirlenecek Değerler
 
@@ -953,16 +1004,17 @@ Bu GDD, verilen *IRON CARAVAN — Unity-101 Technical Onboarding* sunumundaki te
 - **Sayfa 13:** Vagon zinciri için Doubly Linked List.
 - **Sayfa 14:** FIFO olay akışı için Queue.
 - **Sayfa 15:** Undo/Redo için Stack + Command.
+- **Sayfa 16:** Zamanı geri sarma için Ring Buffer.
 - **Sayfa 17:** Sorting algoritmaları.
-- **Sayfa 18:** Öncelikli olaylar için Min-Heap.
+- **Sayfa 18:** Öncelikli olaylar için Min-Heap; rota için BFS ve Dijkstra.
 - **Sayfa 19–20:** Unit testleri ve Git/ekip çalışma ilkeleri.
 
-Tüm sunum mekaniklerinin oyuna aktarılması hedeflenmez. Bu GDD, özellikle kullanılması kararlaştırılan Linked List, Queue, Stack, Sorting ve Heap sistemlerine odaklanır.
+Sunumdaki mekaniklerin aynısı oyuna aktarılmaz; veri yapıları ve algoritmaların tamamı bu oyunun kendi sistemlerinde kullanılır.
 
 ---
 
 # 23. GDD Kapanış Özeti
 
-**BuildYourTrain**, dikey ekranda oynanan renkli Low Poly bir Android arcade oyunudur. Oyuncu otomatik ilerleyen treninin önündeki makasları kaydırarak çevirir; doğru kolu seçip kömür, demir ve yük kasaları toplar, engellerden kaçar ve vagonlarını korur. İstasyona ulaştırdığı yüklerle altın kazanır, motorunu güçlendirip daha uzun bir tren kurar.
+**BuildYourTrain**, dikey ekranda oynanan renkli Low Poly bir Android arcade oyunudur. Oyuncu otomatik ilerleyen treninin önündeki makaslara dokunarak yön değiştirir; doğru kolu seçip kömür, demir ve yük kasaları toplar, engellerden kaçar ve vagonlarını korur. İstasyona ulaştırdığı yüklerle altın kazanır, motorunu güçlendirip daha uzun bir tren kurar.
 
-İlk geliştirme hedefi, üç kısa bölümden oluşan ve baştan sona oynanabilen bir dikey dilimdir. Bu sürüm temel döngüyü kanıtlamalı ve Linked List, Queue, Stack, Sorting ve Heap yapılarını gerçek oyun sistemlerinde kullanmalıdır.
+İlk geliştirme hedefi, üç kısa bölümden oluşan ve baştan sona oynanabilen bir dikey dilimdir. Bu sürüm temel döngüyü kanıtlamalı ve bölüm 13'teki veri yapıları ile algoritmaları gerçek oyun sistemlerinde kullanmalıdır.

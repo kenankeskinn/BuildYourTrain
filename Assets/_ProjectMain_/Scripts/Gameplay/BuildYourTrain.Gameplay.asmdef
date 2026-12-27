@@ -1,0 +1,10 @@
+{
+    "name": "BuildYourTrain.Gameplay",
+    "rootNamespace": "BuildYourTrain.Gameplay",
+    "references": [
+        "BuildYourTrain.Core",
+        "Unity.InputSystem"
+    ],
+    "autoReferenced": true,
+    "noEngineReferences": false
+}

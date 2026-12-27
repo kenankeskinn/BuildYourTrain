@@ -1,0 +1,54 @@
+{
+    "name": "TrainControls",
+    "maps": [
+        {
+            "name": "Journey",
+            "id": "6f1f0a52-3f0b-4b57-9a3f-2f8f0f4d7a01",
+            "actions": [
+                {
+                    "name": "Tap",
+                    "type": "Button",
+                    "id": "6f1f0a52-3f0b-4b57-9a3f-2f8f0f4d7a02",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Position",
+                    "type": "PassThrough",
+                    "id": "6f1f0a52-3f0b-4b57-9a3f-2f8f0f4d7a03",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "6f1f0a52-3f0b-4b57-9a3f-2f8f0f4d7a04",
+                    "path": "<Pointer>/press",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Tap",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "6f1f0a52-3f0b-4b57-9a3f-2f8f0f4d7a05",
+                    "path": "<Pointer>/position",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Position",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

@@ -1,5 +1,4 @@
 using System;
-using UnityEngine;
 
 namespace BuildYourTrain.Core.DataStructures
 {
@@ -36,18 +35,6 @@ namespace BuildYourTrain.Core.DataStructures
         public bool IsEmpty()
         {
             return top == null;
-        }
-
-        public void PrintAllValues()
-        {
-            if (top == null) throw new Exception("Stack is empty");
-
-            Node<T> nextNode = top;
-            for (int i = 0; i < count; i++)
-            {
-                Debug.Log(nextNode.value);
-                nextNode = nextNode.next;
-            }
         }
 
         public void Clear()
