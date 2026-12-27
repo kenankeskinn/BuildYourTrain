@@ -1,10 +1,10 @@
 # BUILD YOUR TRAIN
 ## Game Design Document (GDD)
 
-**Sürüm:** 0.5 — Ders sunumundaki tüm veri yapıları ve algoritmalar eşlendi  
+**Sürüm:** 0.1.0 — ilk oynanabilir sürümle eşitlendi  
 **Tarih:** 27 Aralık 2026  
 **Proje türü:** Üniversite teknik proje + yayınlanabilir mobil oyun hedefi  
-**Hedef platform:** Android  
+**Hedef platform:** Android (ilk testler Windows build'iyle yapılır)  
 **Oyun motoru:** Unity 6.7 LTS / URP / C#  
 **Görsel yön:** Renkli Low Poly 3D  
 **Ekran yönü:** Dikey (portrait)  
@@ -12,6 +12,21 @@
 **Oynanış yapısı:** Bölüm bazlı, sık makaslı kısa arcade yolculukları ve kalıcı tren geliştirme
 
 > Bu doküman, verilen *Iron Caravan — Unity-101 Technical Onboarding* sunumundaki tren ve veri yapıları temasını mobil odaklı bir oyuna dönüştüren GDD'dir. Denge değerleri prototip testleriyle netleştirilecektir.
+
+## v0.1.0 Kapsamı
+
+Sürümde bulunanlar: ana menü, istasyon haritası, üç bölüm, özel makaslar, üç vagon türü, atölye ve kalıcı geliştirmeler, beş geçici güçlendirme, skor tablosu ve bölüm sonu manifestosu.
+
+Sonraki sürümlere bırakılanlar (metinde anlatılsa bile oyunda **yoktur**):
+
+- Ses ve efektler (sesli uyarılar dahil).
+- Zırhlı Vagon (modeli hazır).
+- Vagon deposu; trenden vagon çıkarıp takma.
+- İsteğe bağlı bölüm görevleri.
+- Yeşil Vadi dışındaki bölgeler; yıkık köprü, kırık ray, sis ve kar engelleri.
+- Yük Sistemi ve Vagon Üretimi yükseltmeleri.
+- PlayMode testleri.
+- Android build'i ve mobil cihaz performans testi (v0.1.0 test amaçlı Windows build'idir).
 
 ---
 
@@ -129,8 +144,9 @@ Değerler Unity birimindedir (1 birim = 1 m). Modellerin önü +Z yönüne bakar
 
 ## 3.1 Platform
 
-- Yalnızca Android (en düşük sürüm: API 26)
-- Proje tek platformu hedefler; çoklu platform uyumluluğu için kod veya ayar eklenmez.
+- Hedef platform Android'dir (en düşük sürüm: API 26).
+- Başlangıç testleri için v0.1.0 Windows'a derlenir; pencere 540 × 960 dikey boyuttadır, fare tıklaması dokunuşun yerini tutar.
+- Çoklu platform uyumluluğu için kod eklenmez.
 
 Geliştirme ve testte düşük ve orta seviye cihazları gözeten bir performans hedefi belirlenmelidir.
 
@@ -145,6 +161,7 @@ Geliştirme ve testte düşük ve orta seviye cihazları gözeten bir performans
 - `Update` içinde gereksiz bellek ayırımı, LINQ ve string birleştirme yapılmamalıdır.
 - Referanslar `Awake` veya uygun başlatma anında alınmalı ve önbelleğe konmalıdır.
 - Önce Unity Profiler ile ölçüm yapılmalı, sonra optimizasyon uygulanmalıdır.
+- Ray parçaları yok edilmez; `Queue` ile öne taşınıp yeniden kullanılır.
 - Mobil pil tüketimi, ısınma ve uzun süreli oturum performansı test edilmelidir.
 
 ---
@@ -173,7 +190,7 @@ Geliştirme ve testte düşük ve orta seviye cihazları gözeten bir performans
 | Makas koluna veya yön okuna dokunuş | O makası diğer yöne çevirir |
 | Duraklat butonu | Oyunu duraklatır ve menüyü açar |
 
-Güçlendirmeler alınır alınmaz çalışır; güçlendirme butonu yoktur. Girdiler yeni Input System ile bir `.inputactions` dosyasından okunur.
+Güçlendirmeler alınır alınmaz çalışır; tek istisna Zamanı Geri Sarma'dır, ekrandaki düğmeyle kullanılır. Girdiler yeni Input System ile bir `.inputactions` dosyasından okunur.
 
 ## 4.4 Makaslar
 
@@ -187,7 +204,7 @@ Güçlendirmeler alınır alınmaz çalışır; güçlendirme butonu yoktur. Gir
 ## 4.5 Kontrol Tasarım İlkeleri
 
 - Oyuncu temel kontrolü ilk 30 saniye içinde öğrenebilmelidir.
-- Yolculukta duraklatma dışında buton bulunmaz.
+- Yolculukta duraklatma ve (güçlendirme alındığında) geri sarma dışında buton bulunmaz.
 - Karar vermek için yeterli süre tanınmalıdır.
 - Makasın dokunma alanı görünen koldan ve oktan geniş tutulmalıdır.
 - Makas ve yön oku girdiye hemen tepki vermelidir.
@@ -318,7 +335,7 @@ Süzülme süresi, hatayı düzeltme fırsatı verecek kadar uzun olmalıdır.
 
 ## 7.3 Demir — Geliştirme Malzemesi
 
-- Demir maden vagonunda taşınır; yük kasalarının yerini kullanmaz. Başlangıç kapasitesi 3'tür.
+- Demir maden vagonunda taşınır; yük kasalarının yerini kullanmaz. Her maden vagonu 2 demir taşır.
 - Demir toplandıkça vagondaki yığın büyür. Kapasite dolduğunda yeni demir alınamaz.
 - Maden vagonu koparsa içindeki demir kaybedilir.
 - Yolculuk bitince, başarısız olsa bile, trende kalan demir kalıcı envantere eklenir.
@@ -326,7 +343,7 @@ Süzülme süresi, hatayı düzeltme fırsatı verecek kadar uzun olmalıdır.
 
 ## 7.4 Yük Kasası — Teslimat ve Altın
 
-- Yük kasaları yük vagonlarında taşınır; her yük vagonu 3 kasa taşır, toplam kapasite takılı yük vagonlarına bağlıdır.
+- Yük kasaları yük vagonlarında taşınır; her yük vagonu 2 kasa taşır, toplam kapasite takılı yük vagonlarına bağlıdır.
 - Kasalar öndeki yük vagonundan başlayarak dolar.
 - Kapasite dolduğunda yeni kasa alınamaz.
 - Vagon koparsa içindeki kasalar kaybedilir.
@@ -396,8 +413,8 @@ Bu yüzden **vagon sırası önemlidir:** oyuncu korumak istediği vagonu öne, 
 
 - Oyuncu atölyede yük ve maden vagonlarını ayrı ayrı satın alabilir.
 - Vagon sırası atölyenin Vagonlar sekmesinde tutup sürükleyerek değiştirilir; ilk kopacak vagon işaretlenir ve sıra kaydedilir.
-- Depodaki vagonu trene takabilir, takılı vagonu depoya alabilir ve sırayı değiştirebilir.
-- Takma, çıkarma ve sıralama işlemleri Undo/Redo ile geri alınabilir. Satın alma geri alınmaz.
+- Satın alınan vagon trenin sonuna takılır.
+- Sıralama işlemleri Undo/Redo ile geri alınabilir. Satın alma geri alınmaz.
 - Vagon düzeni değiştiğinde takip mesafeleri ve görsel bağlantılar yeniden hesaplanır.
 - **Otomatik Diz** vagonları koruma önceliğine göre önden arkaya sıralar: kömür, yük, maden. Zırhlı vagon eklenirse sona gider.
 - **Ters Çevir** vagon sırasını baştan sona çevirir.
@@ -569,8 +586,8 @@ Ayrı bir dayanıklılık göstergesi yoktur; trenin kalan vagonları bunu göst
 ## 12.3 Atölye Ekranı
 
 - Tren 3D olarak ekranın üst bölümünde gösterilir; yatay kaydırmayla tamamı incelenebilir.
-- Takılı vagonlar ve depo alt bölümde listelenir.
-- Vagonlar seçilip takılabilir, çıkarılabilir ve sıralanabilir.
+- Takılı vagonlar Vagonlar sekmesinde listelenir.
+- Vagonlar sürüklenerek sıralanabilir.
 - Lokomotif yükseltmeleri kategori bazında listelenir; maliyet ve etki açıkça gösterilir.
 - Satın alma sonrasında tren modeli ve istatistikleri güncellenir.
 - Vagon düzenlemede Undo/Redo butonları bulunur.
@@ -581,7 +598,6 @@ Ayrı bir dayanıklılık göstergesi yoktur; trenin kalan vagonları bunu göst
 - En değerli beş kasa.
 - Kazanılan altın ve toplanan demir.
 - Kaybedilen vagon ve kasa sayısı.
-- Ana ve isteğe bağlı hedeflerin durumu.
 - Sonraki bölümün kilit durumu.
 
 ## 12.5 UX İlkeleri
@@ -615,7 +631,7 @@ Bu bölüm, dersin teknik hedefleriyle oyunun oynanış sistemlerini bağlar. Se
 - `DoublyLinkedList<T>`
 - `DLNode<T>` (mevcut tek yönlü `Node<T>` sınıfından ayrıdır)
 - `TrainChain`
-- `WagonRuntime`
+- `Wagon`
 
 Temel operasyonlar:
 
@@ -637,11 +653,10 @@ Temel operasyonlar:
 
 Sınıflar:
 
-- `Queue<T>` (projede mevcut, düğüm tabanlı)
-- `TrackEventQueue`
-- `TrackSpawnEvent`
+- `Queue<T>` (düğüm tabanlı)
+- `TrackStreamer`
 
-Bölüm başında olaylar kuyruğa eklenir. Tren ilgili mesafeye yaklaştığında sıradaki olay çıkarılır ve yerleştirilir. Geride kalan ray parçaları da bir `Queue` ile öne taşınarak yeniden kullanılır.
+Bölüm başında çatallar kuyruğa eklenir. Geride kalan ray parçası kuyruktan alınır, sıradaki çatalla öne yerleştirilir ve tekrar kuyruğa eklenir.
 
 **Karmaşıklık hedefi:** Enqueue ve Dequeue O(1).
 
@@ -651,10 +666,10 @@ Bölüm başında olaylar kuyruğa eklenir. Tren ilgili mesafeye yaklaştığın
 
 Sınıflar:
 
-- `Stack<T>` (projede mevcut, düğüm tabanlı; ekran geçmişinde de kullanılır)
+- `Stack<T>` (düğüm tabanlı; en kısa rotayı geri izlerken de kullanılır)
 - `EditHistory<T>`
 
-İki stack tutulur: `undoStack` ve `redoStack`. Sürükleme, Otomatik Diz ve Ters Çevir işlemlerinden önceki vagon sırası `undoStack`'e eklenir ve `redoStack` temizlenir. Undo şu anki sırayı `redoStack`'e taşıyıp önceki sırayı geri yükler; Redo bunun tersini yapar. Satın alma geri alınmaz ve geçmişi temizler.
+İki stack tutulur: `undoStack` ve `redoStack`. Sürükleme, Otomatik Diz ve Ters Çevir işlemlerinden önceki vagon sırası `undoStack`'e eklenir ve `redoStack` temizlenir. Undo şu anki sırayı `redoStack`'e taşıyıp önceki sırayı geri yükler; Redo bunun tersini yapar. Satın alma geri alınmaz; yeni vagon satın alınınca geçmiş temizlenir.
 
 **Karmaşıklık hedefi:** Push ve Pop O(1); sırayı geri yüklemek O(n).
 
@@ -688,14 +703,12 @@ Sıralama seçenekleri:
 - `EventScheduler`
 - `ScheduledEvent`
 
-Örnek olaylar:
+Zamanlanan olaylar:
 
 - Aktif güçlendirmenin bitişi ve bitiş uyarısı.
 - Darbe sonrası dokunulmazlığın bitişi.
-- Kömürsüz süzülmenin trenin duracağı ana ulaşması.
-- Makas kilitlenmesi ve özel makas uyarıları.
 
-En yakın zamanlı olay Heap'in tepesinde tutulur. Geçersiz kalan olaylar (ör. süzülürken kömür alınması) iptal edilebilmelidir.
+En yakın zamanlı olay Heap'in tepesinde tutulur. Geçersiz kalan olaylar (ör. yeni güçlendirme alınınca eskisinin bitişi) iptal edilir.
 
 **Karmaşıklık hedefi:** Push ve Pop O(log n); en yakın olayı görme O(1).
 
@@ -724,10 +737,10 @@ BFS kuyruk olarak `Queue`, Dijkstra öncelik kuyruğu olarak `MinHeap` kullanır
 | Veri yapısı | Oyun sistemi | Oyuncuya görünen karşılık |
 |---|---|---|
 | Doubly Linked List | `TrainChain` | Vagon takma, sıralama ve kopma |
-| Queue | `TrackEventQueue`, `TrackStreamer` | Bölüm diziliminin ve rayların sırayla ortaya çıkması |
-| Stack | `EditHistory` | Atölyede Undo / Redo |
+| Queue | `TrackStreamer`, `TrainChain`, `StationGraph`, `RoutePlanner` | Bölüm diziliminin ve rayların sırayla ortaya çıkması |
+| Stack | `EditHistory`, `RoutePlanner` | Atölyede Undo / Redo, rotanın çıkarılması |
 | Ring Buffer | `TimeRewind` | Zamanı Geri Sarma |
-| Sorting | `UpgradeBoard`, `CargoManifest`, `ScoreBoard`, `TrainChain` | Yükseltme, yük ve skor listeleri; Otomatik Diz |
+| Sorting | `WorkshopScreen`, `CargoManifest`, `ScoreBoard`, `TrainUpgrades` | Yükseltme, yük ve skor listeleri; Otomatik Diz |
 | Heap | `EventScheduler`, `CargoManifest` | Güçlendirme süreleri, uyarılar ve en değerli beş kasa |
 | Graph (BFS, Dijkstra) | `RoutePlanner` | İstasyon haritasında ulaşılabilirlik ve en kısa rota |
 
@@ -750,7 +763,7 @@ Testler Unity Test Framework ile yazılır ve `Scripts/Tests/` altındadır. `Co
 - Heap olayları doğru sırada çıkarıyor mu?
 - Çarpışma koruma sırası doğru uygulanıyor mu?
 
-### PlayMode Testleri
+### PlayMode Testleri (sonraki sürüm)
 
 - Vagonlar lokomotifin girdiği koldan, doğru mesafede geçiyor mu?
 - Makas kilitlendikten sonra o makasa yapılan dokunuş yok sayılıyor mu?
@@ -795,15 +808,13 @@ ArtSource/              (Assets dışında; .blend ve üretim betikleri)
 
 # 15. Veri Tabanlı Tasarım
 
-Aşağıdaki tanımların ScriptableObject tabanlı olması önerilir:
+ScriptableObject tabanlı tanımlar:
 
-- `WagonDefinition`: Vagon türü, kapasite veya bonus, maliyet, prefab ve görsel bilgiler.
 - `UpgradeDefinition`: Yükseltme adı, maliyeti, seviyesi ve etkisi.
-- `LevelDefinition`: Bölüm uzunluğu, tren hızı, çatal dizilimi ve kol içerikleri, hedef istasyon.
-- `ResourceDefinition`: Kaynak türü, ikon, değer seviyesi ve toplama efekti.
-- `PowerUpDefinition`: Güçlendirme türü, süresi, etki değeri ve prefab/ikon bilgisi.
+- `LevelDefinition`: Bölüm numarası, adı, çatal dizilimi ve kol içerikleri, ödül, hız bonusu.
+- `RailMap`: İstasyonlar ve hatlar.
 
-Statik tanımlar ScriptableObject içinde tutulmalı; anlık yakıt, toplanan demir, güçlendirme süresi ve vagonların mevcut durumu ayrı runtime sınıflarında saklanmalıdır.
+Vagon değerleri prefab'larda, güçlendirme süreleri `PowerUps` bileşeninde tutulur. Statik tanımlar ScriptableObject içinde tutulmalı; anlık yakıt, toplanan demir, güçlendirme süresi ve vagonların mevcut durumu ayrı runtime sınıflarında saklanmalıdır.
 
 ---
 
@@ -982,7 +993,7 @@ Bu proje için ilk aşamada ticari başarı rakamları belirlemek yerine oynanı
 
 ## 21.1 Alınan Kararlar
 
-1. Dikey ekran, yalnızca Android.
+1. Dikey ekran; hedef Android, ilk testler Windows.
 2. Tek ray ve sık makaslar; tek temel hareket makasa dokunarak yön değiştirmek.
 3. Trenin arkasından yüksek açılı kamera.
 4. Çarpışmada en arkadaki vagon kopar; vagonsuz çarpışma bölümü bitirir.
