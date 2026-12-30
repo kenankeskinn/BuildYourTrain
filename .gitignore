@@ -131,3 +131,6 @@ CLAUDE.local.md.meta
 
 # Art source files
 /ArtSource/
+
+# Claude planning documents
+/docs/superpowers/
