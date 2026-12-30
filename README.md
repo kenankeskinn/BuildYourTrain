@@ -1,6 +1,6 @@
 # Build Your Train
 
-Unity 6 ile yapılmış, dikey ekranda oynanan Low Poly bir tren arcade oyunu. Üniversite projesi olarak ders konusu veri yapılarını ve algoritmaları gerçek oyun sistemlerinde kullanır. Hedef platform **Android**; **0.1.0** sürümü testler için Windows'a derlenir.
+Unity 6.7 LTS ile yapılmış, dikey ekranda oynanan Low Poly bir tren arcade oyunu. Üniversite projesi olarak ders konusu veri yapılarını ve algoritmaları gerçek oyun sistemlerinde kullanır. Hedef platform **Android**; **0.1.0** sürümü testler için Windows'a derlenir.
 
 ## Oynanış
 
